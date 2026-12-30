@@ -1,0 +1,32 @@
+---
+import type { Story } from "../editions";
+
+interface Props {
+  story: Story;
+}
+
+const { headline, newsroom_count, discussion_url, discussion_points } = Astro.props.story;
+---
+
+<p class="note">
+  <a class="publisher" href={headline.url}>{headline.publisher}</a>
+  {newsroom_count > 1 && <span>Covered by {newsroom_count} newsrooms</span>}
+  {
+    discussion_url && (
+      <a href={discussion_url}>{discussion_points.toLocaleString("en")} points on Hacker News</a>
+    )
+  }
+</p>
+
+<style>
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.875rem;
+  }
+
+  .publisher {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

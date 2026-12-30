@@ -1,0 +1,21 @@
+---
+import FrontPage from "../components/FrontPage.astro";
+import { formatDate, newestFirst, type Edition } from "../editions";
+import Layout from "../layouts/Layout.astro";
+
+interface Props {
+  edition: Edition;
+}
+
+export async function getStaticPaths() {
+  const editions = await newestFirst();
+  return editions.map((edition) => ({ params: { date: edition.id }, props: { edition } }));
+}
+
+const { edition } = Astro.props;
+const date = formatDate(edition.data.date);
+---
+
+<Layout title={date} dateline={date}>
+  <FrontPage edition={edition} />
+</Layout>

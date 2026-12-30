@@ -1,0 +1,45 @@
+---
+import type { Link } from "../editions";
+
+interface Props {
+  links: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul>
+  {
+    links.map((link) => (
+      <li>
+        <span class="label">
+          {link.publisher}
+          {link.origin === "official" && <span class="official">Official source</span>}
+        </span>
+        <a href={link.url}>{link.title}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  li {
+    break-inside: avoid;
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .label {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .official {
+    color: var(--ink);
+  }
+
+  a {
+    font: 400 1.0625rem/1.35 var(--serif);
+  }
+</style>

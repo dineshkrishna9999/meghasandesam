@@ -1,0 +1,74 @@
+---
+import Masthead from "../components/Masthead.astro";
+import { pagePath } from "../editions";
+import { paper } from "../paper";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  dateline?: string;
+}
+
+const { title = paper.tagline, dateline } = Astro.props;
+const fullTitle = `${paper.name}: ${title}`;
+const shareImage = new URL(pagePath("share.png"), Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={paper.description} />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="icon" href={pagePath("favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={paper.name} href={pagePath("rss.xml")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={paper.description} />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Runs before the page is drawn, so a saved theme never flashes.
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    </script>
+  </head>
+  <body>
+    <Masthead dateline={dateline} />
+    <main class="page"><slot /></main>
+    <footer class="page note">
+      <p>
+        Headlines belong to their publishers and link to the original articles. {paper.name} is free
+        and <a href={paper.repository}>open source</a>.
+      </p>
+      <p>
+        <a href={pagePath("rss.xml")}>RSS feed</a>
+        <a href={`${paper.repository}/issues`}>Report a mistake</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 3rem;
+    padding-block: 1.25rem 2.5rem;
+    border-top: 3px double var(--ink);
+  }
+
+  footer a {
+    color: var(--accent);
+  }
+
+  footer p:last-child {
+    display: flex;
+    gap: 1.25rem;
+  }
+</style>

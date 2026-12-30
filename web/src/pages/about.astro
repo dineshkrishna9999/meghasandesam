@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { paper } from "../paper";
+
+const groups = [
+  { title: "Newsrooms", sources: paper.sources.filter(({ kind }) => kind === "newsroom") },
+  { title: "Official sources", sources: paper.sources.filter(({ kind }) => kind === "official") },
+];
+
+function homepage(source: (typeof paper.sources)[number]): string {
+  return source.site ? `https://${source.site}` : new URL(source.url).origin;
+}
+---
+
+<Layout title="How it works">
+  <div class="prose">
+    <h1>How it works</h1>
+    <p>
+      When something big happens in tech, many newsrooms write about it. {paper.name} counts them. The
+      more independent newsrooms cover a story, the higher it goes on the page.
+    </p>
+
+    <h2>How the page is made</h2>
+    <ol>
+      <li>Once a day, a program reads {paper.sources.length} sources and Hacker News.</li>
+      <li>It removes shopping deals, quizzes, reviews and guides.</li>
+      <li>It puts articles about the same event together, by comparing their words.</li>
+      <li>
+        It ranks each story. More newsrooms, an official source and fresh news move a story up.
+      </li>
+    </ol>
+
+    <h2>What it never does</h2>
+    <p>
+      It does not write or change headlines. Every headline is the publisher's own, and links to the
+      original article. It does not use AI. It does not track you or ask you to sign in.
+    </p>
+
+    <h2>What it can get wrong</h2>
+    <p>
+      The program compares words, so it can join two different stories, or miss that two are the same.
+      A story with many newsrooms is widely covered. That does not prove it is true. If you see a
+      mistake, please <a href={`${paper.repository}/issues`}>report it</a>.
+    </p>
+
+    {
+      groups.map((group) => (
+        <>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.sources.map((source) => (
+              <li>
+                <a href={homepage(source)}>{source.name}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+
+    <h2>Make your own newspaper</h2>
+    <p>
+      The code is free. Change one file to choose your own name, topics and sources.{" "}
+      <a href={paper.repository}>Get the code on GitHub</a>.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  ol {
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+
+  ol li + li {
+    margin-top: 0.5rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+</style>

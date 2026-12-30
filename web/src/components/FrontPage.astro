@@ -1,0 +1,210 @@
+---
+import type { Edition } from "../editions";
+import { paper } from "../paper";
+import Coverage from "./Coverage.astro";
+import StoryCard from "./StoryCard.astro";
+import StoryFacts from "./StoryFacts.astro";
+
+interface Props {
+  edition: Edition;
+}
+
+const TOP_STORIES = 3;
+const SECOND_ROW = 3;
+
+const { lead_style, stories, wire } = Astro.props.edition.data;
+const hasLead = lead_style !== "none";
+const lead = hasLead ? stories[0] : undefined;
+const others = stories.slice(hasLead ? 1 : 0);
+const top = others.slice(0, TOP_STORIES);
+const second = others.slice(TOP_STORIES, TOP_STORIES + SECOND_ROW);
+const rest = others.slice(TOP_STORIES + SECOND_ROW);
+
+const sections = paper.sections
+  .map(({ name }) => ({ name, stories: rest.filter((story) => story.section === name) }))
+  .filter((section) => section.stories.length > 0);
+
+const officialFirst = lead?.coverage.toSorted(
+  (a, b) => Number(b.origin === "official") - Number(a.origin === "official"),
+);
+---
+
+{
+  lead && (
+    <section class:list={["lead", lead_style]} aria-label="Top story">
+      <p class="label">Top story</p>
+      <h1>
+        <a href={lead.headline.url}>{lead.headline.title}</a>
+      </h1>
+      <StoryFacts story={lead} />
+    </section>
+  )
+}
+
+<div class:list={["top", { split: officialFirst }]}>
+  {
+    officialFirst && (
+      <section class="compare">
+        <h2 class="section-title">Same story, different headlines</h2>
+        <p class="note">See how each newsroom told it. Click any headline to read the original.</p>
+        <Coverage links={officialFirst} />
+      </section>
+    )
+  }
+  <section class="rail" aria-label="More top stories">
+    {top.map((story) => <StoryCard story={story} size="large" showSection />)}
+  </section>
+</div>
+
+{
+  second.length > 0 && (
+    <section class="row" aria-label="Other big stories">
+      {second.map((story) => (
+        <StoryCard story={story} size="large" showSection />
+      ))}
+    </section>
+  )
+}
+
+{
+  wire.length > 0 && (
+    <section class="wire">
+      <h2 class="section-title">Beyond the newsrooms</h2>
+      <p class="note">Official announcements, and links that are popular with developers.</p>
+      <div class="row">
+        {wire.map((story) => (
+          <StoryCard story={story} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<div class="sections">
+  {
+    sections.map((section) => (
+      <section>
+        <h2 class="section-title">{section.name}</h2>
+        {section.stories.map((story) => (
+          <StoryCard story={story} />
+        ))}
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .lead {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.75rem 1.5rem;
+  }
+
+  .lead h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .lead.banner h1 {
+    font-size: clamp(2.5rem, 7.4vw, 5.75rem);
+    line-height: 0.98;
+  }
+
+  .top {
+    padding-block: 1.5rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    gap: 3rem;
+    padding-top: 0;
+  }
+
+  .compare > .note {
+    margin-block: 0.125rem 0.75rem;
+  }
+
+  .compare :global(ul) {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .split .rail {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .split .rail > :global(*) {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .split .rail > :global(:first-child) {
+    border-top: 2px solid var(--ink);
+  }
+
+  .row,
+  .top:not(.split) .rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.75rem 2.5rem;
+  }
+
+  .row {
+    padding-block: 1.25rem 2rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .wire {
+    padding: 0 1.5rem 1.5rem;
+    background: var(--inset);
+  }
+
+  .wire .section-title {
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .wire .row {
+    padding-block: 1rem 0;
+    border-top: 0;
+  }
+
+  .sections {
+    columns: 3 18rem;
+    column-gap: 2.5rem;
+    padding-top: 2rem;
+  }
+
+  .sections section {
+    margin-bottom: 2rem;
+  }
+
+  .sections .section-title {
+    break-after: avoid;
+  }
+
+  .sections section > :global(article) {
+    padding-block: 0.875rem;
+  }
+
+  .sections section > :global(article + article) {
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (max-width: 60rem) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .compare :global(ul) {
+      columns: 1;
+    }
+  }
+</style>
