@@ -1,9 +1,11 @@
 import re
 import tomllib
+from datetime import datetime, timedelta
 from enum import StrEnum
 from functools import cached_property
 from pathlib import Path
 from typing import Self
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
@@ -47,6 +49,8 @@ class PaperConfig(_Settings):
     name_meaning: str | None = None
     url: HttpUrl
     repository: HttpUrl
+    timezone: ZoneInfo
+    press_hour: int = Field(ge=0, le=23)
     sections: tuple[Section, ...] = Field(min_length=1)
     sources: tuple[Source, ...] = Field(min_length=1)
 
@@ -61,6 +65,12 @@ class PaperConfig(_Settings):
             if source.section and source.section not in sections:
                 raise ValueError(f"{source.name} uses unknown section {source.section!r}")
         return self
+
+    def last_press_time(self, now: datetime) -> datetime:
+        """Return the most recent time that a paper was due."""
+        local = now.astimezone(self.timezone)
+        today = local.replace(hour=self.press_hour, minute=0, second=0, microsecond=0)
+        return today if local >= today else today - timedelta(days=1)
 
 
 def load_config(path: Path) -> PaperConfig:

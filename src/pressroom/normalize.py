@@ -29,15 +29,17 @@ def to_articles(
     source_of = {source.site: source for source in config.sources if source.site}
     for entry in entries:
         article = _from_entry(entry, config.sections)
-        if article and since <= article.published_at <= until:
+        if article and since <= article.published_at < until:
             articles.setdefault(canonical_url(article.url), article)
     for post in posts:
         key = canonical_url(post.url)
         discussion = Discussion(url=post.discussion_url, points=post.points)
         if key in articles:
             articles[key] = replace(articles[key], discussion=discussion)
-        elif found := _from_post(post, discussion, source_of.get(_host(post.url)), config.sections):
-            articles[key] = found
+        elif since <= post.published_at < until:
+            source = source_of.get(_host(post.url))
+            if found := _from_post(post, discussion, source, config.sections):
+                articles[key] = found
     return list(articles.values())
 
 

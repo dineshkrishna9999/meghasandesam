@@ -18,8 +18,11 @@ def _entry(
     return FeedEntry(found, title, url, NOW - timedelta(hours=age))
 
 
-def _post(title: str, url: str, points: int = 500) -> HackerNewsPost:
-    return HackerNewsPost(title, url, NOW, points, "https://news.ycombinator.com/item?id=1")
+def _post(title: str, url: str, points: int = 500, age: int = 1) -> HackerNewsPost:
+    published_at = NOW - timedelta(hours=age)
+    return HackerNewsPost(
+        title, url, published_at, points, "https://news.ycombinator.com/item?id=1"
+    )
 
 
 def _articles(
@@ -55,6 +58,17 @@ def test_old_and_future_articles_are_dropped(config: PaperConfig) -> None:
     old = _entry(config, "Engadget", "Hackers breach OpenAI", age=37)
     future = _entry(config, "Engadget", "Hackers breach Google", "https://example.com/b", age=-1)
     assert _articles(config, old, future) == []
+
+
+def test_old_hacker_news_posts_are_dropped(config: PaperConfig) -> None:
+    post = _post("Google discloses breach", "https://blog.google/security/post", age=37)
+    assert _articles(config, posts=(post,)) == []
+
+
+def test_an_article_is_never_in_two_editions(config: PaperConfig) -> None:
+    entry = _entry(config, "Engadget", "Hackers breach OpenAI", age=0)
+    assert _articles(config, entry) == []
+    assert len(to_articles([entry], [], config, NOW, NOW + timedelta(hours=1))) == 1
 
 
 def test_hearing_aids_are_not_policy(config: PaperConfig) -> None:

@@ -72,3 +72,8 @@ class Edition(_Published):
     lead_style: LeadStyle
     stories: tuple[Story, ...]
     wire: tuple[Story, ...]
+
+
+class Live(_Published):
+    built_at: datetime
+    stories: tuple[Story, ...]

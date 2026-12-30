@@ -4,7 +4,7 @@ from dataclasses import replace
 import pytest
 from conftest import NOW, MakeArticle
 
-from pressroom.edition import build_edition
+from pressroom.edition import build_edition, build_live
 from pressroom.models import Discussion, LeadStyle, Origin
 from pressroom.rank import count_newsrooms, rank_stories
 
@@ -76,6 +76,13 @@ def test_picture_is_credited_to_the_article_that_supplied_it(make_article: MakeA
     (story,) = build_edition([lead, other], NOW).stories
     assert story.image and story.image.publisher == "CNBC"
     assert str(story.image.article_url) == other.url
+
+
+def test_live_keeps_every_story(make_article: MakeArticle) -> None:
+    subjects = ("Oracle", "Citrix", "Adobe", "Zoom", "Slack", "Dell")
+    articles = [make_article(f"{subject} discloses outage", hours_old=1) for subject in subjects]
+    assert len(build_live(articles, NOW).stories) == len(subjects)
+    assert build_live([], NOW).stories == ()
 
 
 def test_an_empty_paper_is_not_printed() -> None:

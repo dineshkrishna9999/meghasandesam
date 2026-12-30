@@ -1,3 +1,6 @@
+from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
+
 import pytest
 from pydantic import ValidationError
 
@@ -20,6 +23,8 @@ def test_source_must_use_a_known_section() -> None:
                 "description": "All the news",
                 "url": "https://paper.example",
                 "repository": "https://code.example",
+                "timezone": "Asia/Kolkata",
+                "press_hour": 6,
                 "sections": [{"name": "AI", "keywords": ["ai"]}],
                 "sources": [
                     {
@@ -31,3 +36,18 @@ def test_source_must_use_a_known_section() -> None:
                 ],
             }
         )
+
+
+@pytest.mark.parametrize(
+    ("now", "paper"),
+    [
+        (datetime(2026, 12, 31, 0, 29, tzinfo=UTC), "2026-12-30T06:00:00+05:30"),
+        (datetime(2026, 12, 31, 0, 30, tzinfo=UTC), "2026-12-31T06:00:00+05:30"),
+        (datetime(2026, 12, 31, 20, 0, tzinfo=UTC), "2026-12-31T06:00:00+05:30"),
+    ],
+)
+def test_paper_is_due_at_the_local_press_hour(
+    config: PaperConfig, now: datetime, paper: str
+) -> None:
+    india = config.model_copy(update={"timezone": ZoneInfo("Asia/Kolkata"), "press_hour": 6})
+    assert india.last_press_time(now).isoformat() == paper

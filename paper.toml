@@ -8,6 +8,10 @@ name_meaning = "Telugu for “the message of the cloud”"
 url = "https://dineshkrishna9999.github.io/meghasandesam/"
 repository = "https://github.com/dineshkrishna9999/meghasandesam"
 
+# Each paper covers the 24 hours before this hour. Later news goes to the Live page.
+timezone = "Asia/Kolkata"
+press_hour = 6
+
 # A story goes to the first section with a matching keyword, so order matters.
 # Keywords match whole words. End one with * to match any ending.
 

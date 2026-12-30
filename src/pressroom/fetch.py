@@ -22,7 +22,7 @@ _HN_MAX_POSTS: Final = 200
 _MAX_CONNECTIONS: Final = 10
 _TIMEOUT_SECONDS: Final = 20
 _INLINE_IMAGE: Final = re.compile(r'<img[^>]+src="([^"]+)"', re.IGNORECASE)
-_USER_AGENT: Final = "pressroom/0.1 (daily feed reader)"
+_USER_AGENT: Final = "pressroom/0.1 (feed reader)"
 # Below this share of working feeds, publisher counts are misleading.
 _MIN_WORKING_SHARE: Final = 0.6
 

@@ -6,10 +6,10 @@ from typing import Final
 from pydantic import HttpUrl
 
 from pressroom.group import group_articles
-from pressroom.models import Article, Edition, Image, LeadStyle, Link, Story
+from pressroom.models import Article, Edition, Image, LeadStyle, Link, Live, Story
 from pressroom.rank import RankedStory, rank_stories
 
-NEWS_WINDOW: Final = timedelta(hours=36)
+NEWS_WINDOW: Final = timedelta(days=1)
 
 _MAX_STORIES: Final = 30
 _MAX_WIRE: Final = 10
@@ -21,8 +21,8 @@ _BANNER_NEWSROOMS: Final = 4
 _STANDARD_NEWSROOMS: Final = 2
 
 
-def build_edition(articles: Sequence[Article], now: datetime) -> Edition:
-    ranked = rank_stories(group_articles(articles), now)
+def build_edition(articles: Sequence[Article], press_time: datetime) -> Edition:
+    ranked = rank_stories(group_articles(articles), press_time)
     covered = [s for s in ranked if s.newsroom_count and s.score >= _MIN_SCORE]
     # The wire holds what newsrooms missed: official posts and Hacker News finds.
     missed = [s for s in ranked if not s.newsroom_count]
@@ -30,12 +30,17 @@ def build_edition(articles: Sequence[Article], now: datetime) -> Edition:
     if not stories:
         raise ValueError("No story is strong enough to print")
     return Edition(
-        date=now.date(),
-        built_at=now,
+        date=press_time.date(),
+        built_at=press_time,
         lead_style=_lead_style(stories[0]),
         stories=tuple(map(_to_story, stories)),
         wire=tuple(map(_to_story, _pick(missed, _MAX_WIRE, _MAX_WIRE_PER_PUBLISHER, _MAX_WIRE))),
     )
+
+
+def build_live(articles: Sequence[Article], now: datetime) -> Live:
+    ranked = rank_stories(group_articles(articles), now)
+    return Live(built_at=now, stories=tuple(map(_to_story, ranked)))
 
 
 def _pick(
