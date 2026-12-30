@@ -6,7 +6,7 @@ from typing import Final
 from pydantic import HttpUrl
 
 from pressroom.group import group_articles
-from pressroom.models import Article, Edition, LeadStyle, Link, Story
+from pressroom.models import Article, Edition, Image, LeadStyle, Link, Story
 from pressroom.rank import RankedStory, rank_stories
 
 NEWS_WINDOW: Final = timedelta(hours=36)
@@ -72,7 +72,19 @@ def _to_story(story: RankedStory) -> Story:
         section=story.articles[0].section,
         headline=headline,
         coverage=tuple(coverage),
+        image=_find_image(story.articles),
         newsroom_count=story.newsroom_count,
         discussion_url=HttpUrl(story.discussion.url) if story.discussion else None,
         discussion_points=story.discussion.points if story.discussion else 0,
     )
+
+
+def _find_image(articles: Iterable[Article]) -> Image | None:
+    for article in articles:
+        if article.image_url:
+            return Image(
+                url=HttpUrl(article.image_url),
+                publisher=article.publisher,
+                article_url=HttpUrl(article.url),
+            )
+    return None

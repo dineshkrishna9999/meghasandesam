@@ -60,6 +60,7 @@ keywords = [
 # kind:    "newsroom" counts towards a story's rank. "official" is a company or project blog.
 # site:    links to this address on Hacker News are credited to this source.
 # section: used when no keyword matches. Without it, an unmatched article is dropped.
+# use_images: set to false to never show pictures from this source.
 # owner:   newsrooms with the same owner count once.
 
 [[sources]]

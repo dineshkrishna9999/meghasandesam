@@ -43,6 +43,38 @@ def test_paper_is_not_printed_when_most_feeds_fail(config: PaperConfig) -> None:
         asyncio.run(_fetch(config, lambda _: httpx.Response(503)))
 
 
+@pytest.mark.parametrize(
+    ("markup", "expected"),
+    [
+        (
+            '<media:content url="https://a.com/s.jpg" medium="image" width="200"/>'
+            '<media:content url="https://a.com/l.jpg" medium="image" width="900"/>',
+            "https://a.com/l.jpg",
+        ),
+        ('<enclosure url="https://a.com/e.jpg" type="image/jpeg"/>', "https://a.com/e.jpg"),
+        ('<description>&lt;img src="https://a.com/i.jpg"&gt;</description>', "https://a.com/i.jpg"),
+        (
+            '<media:content url="https://a.com/p.jpg" medium="image" width="100%"/>',
+            "https://a.com/p.jpg",
+        ),
+        ('<media:content url="https://a.com/v.mp4" medium="video"/>', None),
+        ('<media:thumbnail url="http://a.com/insecure.jpg"/>', None),
+    ],
+)
+def test_picture_comes_from_the_feed(
+    config: PaperConfig, markup: str, expected: str | None
+) -> None:
+    feed = FEED.replace(
+        b'version="2.0"', b'version="2.0" xmlns:media="http://search.yahoo.com/mrss/"'
+    )
+    source = config.sources[0]
+    (entry,) = parse_feed(source, feed.replace(b"</item>", markup.encode() + b"</item>", 1))
+    assert entry.image_url == expected
+    silent = source.model_copy(update={"use_images": False})
+    (entry,) = parse_feed(silent, feed.replace(b"</item>", markup.encode() + b"</item>", 1))
+    assert entry.image_url is None
+
+
 async def _fetch(config: PaperConfig, respond):  # type: ignore[no-untyped-def]
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
         return await fetch_all(client, config.sources, NOW)

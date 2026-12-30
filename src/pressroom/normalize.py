@@ -71,6 +71,7 @@ def _from_entry(entry: FeedEntry, sections: Sequence[Section]) -> Article | None
         section=section,
         published_at=entry.published_at,
         summary=summary,
+        image_url=entry.image_url,
     )
 
 

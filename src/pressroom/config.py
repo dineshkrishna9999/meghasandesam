@@ -24,6 +24,7 @@ class Source(_Settings):
     site: str | None = None
     section: str | None = None
     owner: str | None = None
+    use_images: bool = True
 
 
 class Section(_Settings):

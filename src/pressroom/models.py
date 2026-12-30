@@ -34,6 +34,7 @@ class Article:
     published_at: datetime
     # Used only to compare articles. It is never published.
     summary: str = ""
+    image_url: str | None = None
     discussion: Discussion | None = None
 
 
@@ -49,10 +50,17 @@ class Link(_Published):
     published_at: datetime
 
 
+class Image(_Published):
+    url: HttpUrl
+    publisher: str
+    article_url: HttpUrl
+
+
 class Story(_Published):
     section: str
     headline: Link
     coverage: tuple[Link, ...]
+    image: Image | None
     newsroom_count: int
     discussion_url: HttpUrl | None
     discussion_points: int

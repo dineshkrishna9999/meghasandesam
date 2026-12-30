@@ -1,6 +1,8 @@
 import asyncio
 import calendar
+import html
 import logging
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -19,6 +21,7 @@ _HN_MIN_POINTS: Final = 40
 _HN_MAX_POSTS: Final = 200
 _MAX_CONNECTIONS: Final = 10
 _TIMEOUT_SECONDS: Final = 20
+_INLINE_IMAGE: Final = re.compile(r'<img[^>]+src="([^"]+)"', re.IGNORECASE)
 _USER_AGENT: Final = "pressroom/0.1 (daily feed reader)"
 # Below this share of working feeds, publisher counts are misleading.
 _MIN_WORKING_SHARE: Final = 0.6
@@ -31,6 +34,7 @@ class FeedEntry:
     url: str
     published_at: datetime
     summary: str = ""
+    image_url: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,7 +120,31 @@ def _parse_entry(source: Source, item: Any) -> FeedEntry | None:
         url=item.link,
         published_at=datetime.fromtimestamp(calendar.timegm(published), UTC),
         summary=item.get("summary", ""),
+        image_url=_find_image(item) if source.use_images else None,
     )
+
+
+def _find_image(item: Any) -> str | None:
+    """Return the picture that the publisher put in its own feed."""
+    media = [m for m in item.get("media_content", []) if m.get("medium", "image") == "image"]
+    largest_first = sorted(media, key=_width, reverse=True)
+    enclosures = [e for e in item.get("enclosures", []) if e.get("type", "").startswith("image/")]
+    body = "".join([item.get("summary", ""), *(part.value for part in item.get("content", []))])
+    candidates = [
+        *(m.get("url") for m in [*largest_first, *item.get("media_thumbnail", [])]),
+        *(e.get("href") for e in enclosures),
+        *_INLINE_IMAGE.findall(body),
+    ]
+    # Browsers block http pictures on an https page.
+    return next(
+        (html.unescape(url) for url in candidates if url and url.startswith("https://")), None
+    )
+
+
+def _width(media: Any) -> int:
+    # Some feeds send values such as "100%".
+    width = str(media.get("width", ""))
+    return int(width) if width.isdecimal() else 0
 
 
 def _is_web_url(url: str | None) -> bool:

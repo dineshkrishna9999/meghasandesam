@@ -67,6 +67,17 @@ def test_summaries_are_never_published(make_article: MakeArticle) -> None:
     assert "owned by the publisher" not in build_edition([article], NOW).model_dump_json()
 
 
+def test_picture_is_credited_to_the_article_that_supplied_it(make_article: MakeArticle) -> None:
+    lead = make_article("Google confirms Gemini code breach", "BBC")
+    other = replace(
+        make_article("Google confirms Gemini code breach today", "CNBC"),
+        image_url="https://cnbc.example/g.jpg",
+    )
+    (story,) = build_edition([lead, other], NOW).stories
+    assert story.image and story.image.publisher == "CNBC"
+    assert str(story.image.article_url) == other.url
+
+
 def test_an_empty_paper_is_not_printed() -> None:
     with pytest.raises(ValueError, match="No story"):
         build_edition([], NOW)
