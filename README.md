@@ -4,7 +4,7 @@
 tracking.
 
 *Meghasandesam* (మేఘసందేశం) is Telugu for "the message of the cloud". Say it
-*may-gha-san-day-sham*.
+*may-gha-sun-day-shum*.
 
 It reads 40 sources and Hacker News, joins articles about the same event, and ranks each story by
 how many independent newsrooms cover it. Every headline is the publisher's own and links to the
