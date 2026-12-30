@@ -132,30 +132,30 @@
         }
       ],
       "image": {
-        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhE9QFtTmjKb5SuLFh7Q7spn_TsGsve0uD5MrPQfQNqhYyzHMxoQfCVGKJw8wm8v99RImL66TwSF2wvLsq1Ag4sKdQwO4bcC4SFz8GJ4tMxlDodX-K695o6XKPvcFXES97q6KGcY57tQoJigaKAplM8w9so7l4dr_-TWFweWD_hwA80S4m3mEbbUyUHdMq5/s1600/gemini-code.jpg",
-        "publisher": "The Hacker News",
-        "article_url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/12/29/gemini-header-red.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
       },
       "newsroom_count": 4,
       "discussion_url": "https://news.ycombinator.com/item?id=51104011",
-      "discussion_points": 1669
+      "discussion_points": 1681
     },
     {
       "section": "AI",
       "headline": {
-        "title": "Anthropic removes Claude feature that silently scanned your devices",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-        "publisher": "The Verge",
+        "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+        "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+        "publisher": "The Hacker News",
         "origin": "newsroom",
-        "published_at": "2026-12-29T11:12:53Z"
+        "published_at": "2026-12-29T16:11:45Z"
       },
       "coverage": [
         {
-          "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
-          "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
-          "publisher": "The Hacker News",
+          "title": "Anthropic removes Claude feature that silently scanned your devices",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "publisher": "The Verge",
           "origin": "newsroom",
-          "published_at": "2026-12-29T16:11:45Z"
+          "published_at": "2026-12-29T11:12:53Z"
         }
       ],
       "image": {
@@ -177,10 +177,14 @@
         "published_at": "2026-12-29T20:01:30Z"
       },
       "coverage": [],
-      "image": null,
+      "image": {
+        "url": "https://wakefield.co/og/research-glibc-lpe.png",
+        "publisher": "wakefield.co",
+        "article_url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+      },
       "newsroom_count": 0,
       "discussion_url": "https://news.ycombinator.com/item?id=51109070",
-      "discussion_points": 1138
+      "discussion_points": 1166
     },
     {
       "section": "AI",
@@ -192,7 +196,11 @@
         "published_at": "2026-12-29T01:18:53Z"
       },
       "coverage": [],
-      "image": null,
+      "image": {
+        "url": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png",
+        "publisher": "support.claude.com",
+        "article_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+      },
       "newsroom_count": 0,
       "discussion_url": "https://news.ycombinator.com/item?id=51097445",
       "discussion_points": 1097
@@ -223,9 +231,43 @@
         }
       ],
       "image": {
-        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim9AOV9Ds3vDeSAyQIhf64QMoqvnfmgLPKzymlgFXQ73u8RIQNOmz6T-ZMS9z_T1dc6oBy5Byd3kg6dE5dblN6yuBnFkfyK97U614YzJXZFWHKJkoNLzBcE19mPCBzQifIdyXY-m7aRtofe5mQW8KfWCd2QCXyV_DAj4bIYCwNYg4JCftER2XMioL-9Lw/s1600/papercut-exploits.jpg",
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/12/29/papercut.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/"
+      },
+      "newsroom_count": 3,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Red Hat Investigating Ansible Galaxy Hack",
+        "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T13:00:19Z"
+      },
+      "coverage": [
+        {
+          "title": "Red Hat takes Ansible Galaxy offline following security breach",
+          "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T12:28:42Z"
+        },
+        {
+          "title": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+          "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+          "publisher": "The Hacker News",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T03:17:05Z"
+        }
+      ],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg8tTLIBMATrBOc_eBCmr0LFH8q8rBmmXfNJDMssmbq55SMiWBGXrHH1Tlh447GdzD5_KDRSGwnQ7Y9ti6Ah7i4rcQqn5ABHJfKC_-2_CSjFRqUyYEH2Hr8OmUPewh5RP2aaOzbp5f23wfgN_t8dKg_-MloIwEmsdiJ3mudw7uxoMrLYhYLXGFugYThFOM/s1600/ansible.png",
         "publisher": "The Hacker News",
-        "article_url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
+        "article_url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
       },
       "newsroom_count": 3,
       "discussion_url": null,
@@ -275,10 +317,48 @@
         "published_at": "2026-12-29T04:13:21Z"
       },
       "coverage": [],
-      "image": null,
+      "image": {
+        "url": "https://emeraldbook.org/wp-content/uploads/2026/12/amodei-altman.jpg",
+        "publisher": "emeraldbook.org",
+        "article_url": "https://emeraldbook.org/news/dec-2526-2/"
+      },
       "newsroom_count": 0,
       "discussion_url": "https://news.ycombinator.com/item?id=51098769",
       "discussion_points": 467
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Laravel 13.50.0",
+        "url": "https://github.com/laravel/framework/releases/tag/v13.50.0",
+        "publisher": "Laravel",
+        "origin": "official",
+        "published_at": "2026-12-29T21:49:38Z"
+      },
+      "coverage": [],
+      "image": null,
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Meet Blood, the new programming language from the company behind OpenCode",
+        "url": "https://thenewstack.io/opencode-blood-web-framework/",
+        "publisher": "The New Stack",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T16:00:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://cdn.thenewstack.io/media/2026/12/41e83a37-screenshot-tool-20261229205148-1024x576.png",
+        "publisher": "The New Stack",
+        "article_url": "https://thenewstack.io/opencode-blood-web-framework/"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
     },
     {
       "section": "Fix now",
@@ -299,9 +379,9 @@
         }
       ],
       "image": {
-        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWd0uL7sGy1-VZQHmPolv98vhTACJphpWo-LFw5O7iSR9pFzRuII_-EdHZ6FqUIP39U5DFSpYNal1v5kr6OGT29aT94KTkkCBPMDvsDWiObj4PnCExOWYdn0o85fxgfqZiQZsbwztY7j5AbWbyhH-UTUycpLfNdo4jc9X6e2dGREp0_BOKa35JFnvqJ84j/s1600/byte.jpg",
-        "publisher": "The Hacker News",
-        "article_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/10/09/hacker-box.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
       },
       "newsroom_count": 2,
       "discussion_url": null,
@@ -310,46 +390,19 @@
     {
       "section": "Fix now",
       "headline": {
-        "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
-        "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+        "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+        "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
         "publisher": "The Hacker News",
         "origin": "newsroom",
-        "published_at": "2026-12-29T12:03:05Z"
+        "published_at": "2026-12-29T04:18:04Z"
       },
       "coverage": [
         {
-          "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
-          "publisher": "BleepingComputer",
+          "title": "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
+          "url": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
+          "publisher": "SecurityWeek",
           "origin": "newsroom",
-          "published_at": "2026-12-29T09:16:32Z"
-        }
-      ],
-      "image": {
-        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjafgdqS3kdSM0LAuH29oY9hTpRX0JepDZHH612pRoqTiFCl5-MJvv7Z3LdiWEJj1AfjhLzplpfTc2cp45X8Afh3QRYH_8531vRKMZJnICr7ZRSbah-MQUMlMZksWVQQ7pDvyt0JTKpqnxk30YnKiaDHrk8QtjfD3bwag0oLppLcpchRvqOSFYzcDNAe1ZP/s1600/SONICWALL-cve.jpg",
-        "publisher": "The Hacker News",
-        "article_url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
-      },
-      "newsroom_count": 2,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Fix now",
-      "headline": {
-        "title": "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
-        "url": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
-        "publisher": "SecurityWeek",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T10:25:43Z"
-      },
-      "coverage": [
-        {
-          "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
-          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-          "publisher": "The Hacker News",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T04:18:04Z"
+          "published_at": "2026-12-29T10:25:43Z"
         }
       ],
       "image": {
@@ -358,21 +411,6 @@
         "article_url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
       },
       "newsroom_count": 2,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Releases",
-      "headline": {
-        "title": "Laravel 13.50.0",
-        "url": "https://github.com/laravel/framework/releases/tag/v13.50.0",
-        "publisher": "Laravel",
-        "origin": "official",
-        "published_at": "2026-12-29T21:49:38Z"
-      },
-      "coverage": [],
-      "image": null,
-      "newsroom_count": 0,
       "discussion_url": null,
       "discussion_points": 0
     },
@@ -390,44 +428,6 @@
         "url": "https://cdn.thenewstack.io/media/2026/12/19c33d22-milhad-67peepejqic-unsplash-1024x724.jpg",
         "publisher": "The New Stack",
         "article_url": "https://thenewstack.io/opencode-code-mode-api/"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Fix now",
-      "headline": {
-        "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
-        "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
-        "publisher": "The Hacker News",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T16:07:53Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8SlUaWVYy1PjYvrQMuTLc7Czj9mgLuKrAMqcO8uTcQxlD7NHprK8DlL_bW0r8XPwG287Rn89zqmoDvviqM4iy9-VLfvhDeuc9Mi1vPtD90y9rnTxO3oHdJIfnlvJVQHbwa_rlbAMKQAbxsTz62M0ZL5Mn9LPs7yhc4lLSJdlNWm36nMsISZ2zgKrF3uo/s1600/servers.jpg",
-        "publisher": "The Hacker News",
-        "article_url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Releases",
-      "headline": {
-        "title": "Meet Blood, the new programming language from the company behind OpenCode",
-        "url": "https://thenewstack.io/opencode-blood-web-framework/",
-        "publisher": "The New Stack",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T16:00:00Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://cdn.thenewstack.io/media/2026/12/41e83a37-screenshot-tool-20261229205148-1024x576.png",
-        "publisher": "The New Stack",
-        "article_url": "https://thenewstack.io/opencode-blood-web-framework/"
       },
       "newsroom_count": 1,
       "discussion_url": null,
@@ -488,7 +488,11 @@
         "published_at": "2026-12-29T16:00:00Z"
       },
       "coverage": [],
-      "image": null,
+      "image": {
+        "url": "https://blog.github.com/media/blog/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/header.png",
+        "publisher": "GitHub Engineering",
+        "article_url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
+      },
       "newsroom_count": 0,
       "discussion_url": "https://news.ycombinator.com/item?id=51106096",
       "discussion_points": 44
@@ -648,70 +652,70 @@
       "name": "fursonek/smooth",
       "about": "Rust: A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "url": "https://github.com/fursonek/smooth",
-      "likes": 12641
+      "likes": 12707
     },
     {
       "kind": "repository",
       "name": "yetone/alma",
       "about": "Go: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "url": "https://github.com/yetone/alma",
-      "likes": 8185
+      "likes": 8192
     },
     {
       "kind": "repository",
       "name": "anomalyco/bloodshot",
       "about": "C: A code-first film studio written in Blood",
       "url": "https://github.com/anomalyco/bloodshot",
-      "likes": 7243
+      "likes": 7288
     },
     {
       "kind": "repository",
       "name": "context-dot-dev/blood-browser",
       "about": "JavaScript: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
       "url": "https://github.com/context-dot-dev/blood-browser",
-      "likes": 5186
+      "likes": 5203
     },
     {
       "kind": "repository",
       "name": "zhinea/tinydroid",
       "about": "C: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
       "url": "https://github.com/zhinea/tinydroid",
-      "likes": 2991
+      "likes": 3074
     },
     {
       "kind": "repository",
       "name": "everettjf/PocketNT",
       "about": "C++: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
       "url": "https://github.com/everettjf/PocketNT",
-      "likes": 2832
+      "likes": 2876
     },
     {
       "kind": "model",
       "name": "openbmb/MiniCPM-o-5_5",
       "about": "Works with text, pictures and sound",
       "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-      "likes": 516
+      "likes": 536
     },
     {
       "kind": "model",
       "name": "inclusionAI/Ling-3.3-flash",
       "about": "Reads pictures and text, and writes text",
       "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "likes": 607
+      "likes": 608
     },
     {
       "kind": "model",
       "name": "Sauers/daughter-eim1",
       "about": "Writes text and code",
       "url": "https://huggingface.co/Sauers/daughter-eim1",
-      "likes": 374
+      "likes": 375
     },
     {
       "kind": "model",
       "name": "facebook/stem-fission",
       "about": "Changes or separates sound",
       "url": "https://huggingface.co/facebook/stem-fission",
-      "likes": 202
+      "likes": 208
     },
     {
       "kind": "model",
