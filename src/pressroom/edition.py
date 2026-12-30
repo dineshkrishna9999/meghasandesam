@@ -5,7 +5,6 @@ from typing import Final
 
 from pydantic import HttpUrl
 
-from pressroom.config import PaperConfig
 from pressroom.group import group_articles
 from pressroom.models import Article, Edition, LeadStyle, Link, Story
 from pressroom.rank import RankedStory, rank_stories
@@ -22,7 +21,7 @@ _BANNER_NEWSROOMS: Final = 4
 _STANDARD_NEWSROOMS: Final = 2
 
 
-def build_edition(articles: Sequence[Article], config: PaperConfig, now: datetime) -> Edition:
+def build_edition(articles: Sequence[Article], now: datetime) -> Edition:
     ranked = rank_stories(group_articles(articles), now)
     covered = [s for s in ranked if s.newsroom_count and s.score >= _MIN_SCORE]
     # The wire holds what newsrooms missed: official posts and Hacker News finds.
@@ -31,8 +30,6 @@ def build_edition(articles: Sequence[Article], config: PaperConfig, now: datetim
     if not stories:
         raise ValueError("No story is strong enough to print")
     return Edition(
-        name=config.name,
-        tagline=config.tagline,
         date=now.date(),
         built_at=now,
         lead_style=_lead_style(stories[0]),

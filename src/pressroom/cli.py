@@ -29,7 +29,7 @@ async def _print_edition(config_path: Path, output: Path) -> Path:
     since = now - NEWS_WINDOW
     async with create_client() as client:
         entries, posts = await fetch_all(client, config.sources, since)
-    edition = build_edition(to_articles(entries, posts, config, since, now), config, now)
+    edition = build_edition(to_articles(entries, posts, config, since, now), now)
     output.mkdir(parents=True, exist_ok=True)
     path = output / f"{edition.date}.json"
     path.write_text(edition.model_dump_json(indent=2), encoding="utf-8")

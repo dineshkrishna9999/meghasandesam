@@ -41,6 +41,11 @@ class Section(_Settings):
 class PaperConfig(_Settings):
     name: str
     tagline: str
+    description: str
+    native_name: str | None = None
+    name_meaning: str | None = None
+    url: HttpUrl
+    repository: HttpUrl
     sections: tuple[Section, ...] = Field(min_length=1)
     sources: tuple[Source, ...] = Field(min_length=1)
 

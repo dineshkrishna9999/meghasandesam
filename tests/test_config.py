@@ -17,6 +17,9 @@ def test_source_must_use_a_known_section() -> None:
             {
                 "name": "Paper",
                 "tagline": "News",
+                "description": "All the news",
+                "url": "https://paper.example",
+                "repository": "https://code.example",
                 "sections": [{"name": "AI", "keywords": ["ai"]}],
                 "sources": [
                     {

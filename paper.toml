@@ -2,6 +2,11 @@
 
 name = "Meghasandesam"
 tagline = "The Tech Newspaper"
+description = "Today's biggest tech stories, ranked by how many newsrooms cover them. No AI writes or ranks anything here."
+native_name = "మేఘసందేశం"
+name_meaning = "Telugu for “the message of the cloud”"
+url = "https://dineshkrishna9999.github.io/meghasandesam/"
+repository = "https://github.com/dineshkrishna9999/meghasandesam"
 
 # A story goes to the first section with a matching keyword, so order matters.
 # Keywords match whole words. End one with * to match any ending.

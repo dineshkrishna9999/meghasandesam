@@ -59,8 +59,6 @@ class Story(_Published):
 
 
 class Edition(_Published):
-    name: str
-    tagline: str
     date: date
     built_at: datetime
     lead_style: LeadStyle
