@@ -1,0 +1,642 @@
+{
+  "date": "2026-12-30",
+  "built_at": "2026-12-30T08:58:51.501411Z",
+  "lead_style": "banner",
+  "stories": [
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Google says a hacker stole code from two of its Gemini AI models",
+        "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
+        "publisher": "Engadget",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T16:10:24Z"
+      },
+      "coverage": [
+        {
+          "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+          "publisher": "CNBC",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T21:08:46Z"
+        },
+        {
+          "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
+          "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+          "publisher": "The New York Times",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T19:17:00Z"
+        },
+        {
+          "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T15:00:16Z"
+        },
+        {
+          "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+          "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+          "publisher": "SecurityWeek",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T17:58:28Z"
+        },
+        {
+          "title": "Hackers steal code of Google’s Carbon and Hydrogen models",
+          "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/",
+          "publisher": "SiliconANGLE",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T23:24:25Z"
+        },
+        {
+          "title": "Google cries thief as attacker steals code from two AI models",
+          "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+          "publisher": "The Register",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T23:24:30Z"
+        },
+        {
+          "title": "Google says cutting-edge AI code stolen in Christmas hack",
+          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+          "publisher": "BBC",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T03:43:45Z"
+        },
+        {
+          "title": "Google reports cyber intrusion, says attacker copied code from two Gemini AI models",
+          "url": "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece",
+          "publisher": "The Hindu",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T23:22:23Z"
+        },
+        {
+          "title": "Google says hacker accessed code from two AI models",
+          "url": "https://www.thehindu.com/sci-tech/technology/google-says-hacker-accessed-code-from-two-ai-models/article71871462.ece",
+          "publisher": "The Hindu",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T05:54:05Z"
+        },
+        {
+          "title": "Unauthorized exfiltration from a testing environment",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "publisher": "Google",
+          "origin": "official",
+          "published_at": "2026-12-29T14:16:35Z"
+        }
+      ],
+      "newsroom_count": 9,
+      "discussion_url": "https://news.ycombinator.com/item?id=51104011",
+      "discussion_points": 1655
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Anthropic removes device fingerprinting code from Claude apps following public backlash",
+        "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/",
+        "publisher": "Engadget",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T16:40:41Z"
+      },
+      "coverage": [
+        {
+          "title": "Anthropic under fire for hoovering up metadata on Claude users",
+          "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+          "publisher": "The Register",
+          "origin": "newsroom",
+          "published_at": "2026-12-28T22:03:09Z"
+        },
+        {
+          "title": "Anthropic removes Claude feature that silently scanned your devices",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "publisher": "The Verge",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T11:12:53Z"
+        },
+        {
+          "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+          "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+          "publisher": "CNBC",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T22:24:58Z"
+        },
+        {
+          "title": "Anthropic removes Claude Desktop module that collected user device data",
+          "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
+          "publisher": "SiliconANGLE",
+          "origin": "newsroom",
+          "published_at": "2026-12-28T23:14:19Z"
+        },
+        {
+          "title": "Hidden Claude Code data collector used on less than 10% of users",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T14:43:10Z"
+        },
+        {
+          "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+          "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+          "publisher": "CNBC",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T04:37:33Z"
+        },
+        {
+          "title": "Removing a fraud prevention test from Claude",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "publisher": "support.claude.com",
+          "origin": "community",
+          "published_at": "2026-12-29T01:18:53Z"
+        }
+      ],
+      "newsroom_count": 6,
+      "discussion_url": "https://news.ycombinator.com/item?id=51097445",
+      "discussion_points": 1096
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "publisher": "The Verge",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T22:44:41Z"
+      },
+      "coverage": [
+        {
+          "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+          "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+          "publisher": "The New York Times",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T22:24:29Z"
+        },
+        {
+          "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
+          "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+          "publisher": "SiliconANGLE",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T02:13:26Z"
+        },
+        {
+          "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
+          "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
+          "publisher": "Engadget",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T22:49:58Z"
+        },
+        {
+          "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+          "publisher": "TechCrunch",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T00:02:26Z"
+        }
+      ],
+      "newsroom_count": 5,
+      "discussion_url": "https://news.ycombinator.com/item?id=51109732",
+      "discussion_points": 119
+    },
+    {
+      "section": "Policy",
+      "headline": {
+        "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+        "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+        "publisher": "The New York Times",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T21:31:26Z"
+      },
+      "coverage": [
+        {
+          "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
+          "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+          "publisher": "Engadget",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T18:23:59Z"
+        },
+        {
+          "title": "Congress calls on top tech CEOs to testify on AI regulation",
+          "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
+          "publisher": "SiliconANGLE",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T02:02:42Z"
+        },
+        {
+          "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+          "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+          "publisher": "CNBC",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T21:53:43Z"
+        },
+        {
+          "title": "Leaders of top AI companies set to testify before U.S. Congress in February as security fears grow",
+          "url": "https://www.thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece",
+          "publisher": "The Hindu",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T01:52:42Z"
+        }
+      ],
+      "newsroom_count": 5,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Policy",
+      "headline": {
+        "title": "Singapore charges Megaspeed over Nvidia server shipments",
+        "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/",
+        "publisher": "SiliconANGLE",
+        "origin": "newsroom",
+        "published_at": "2026-12-28T23:30:45Z"
+      },
+      "coverage": [
+        {
+          "title": "Megaspeed now faces criminal charges in Singapore",
+          "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+          "publisher": "TechCrunch",
+          "origin": "newsroom",
+          "published_at": "2026-12-28T21:24:37Z"
+        },
+        {
+          "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
+          "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+          "publisher": "The New York Times",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T21:30:47Z"
+        }
+      ],
+      "newsroom_count": 3,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Red Hat takes Ansible Galaxy offline following security breach",
+        "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T12:28:42Z"
+      },
+      "coverage": [
+        {
+          "title": "Red Hat Investigating Ansible Galaxy Hack",
+          "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
+          "publisher": "SecurityWeek",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T13:00:19Z"
+        },
+        {
+          "title": "Hackers breach Ansible Galaxy automation workflow registry",
+          "url": "https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry/",
+          "publisher": "SiliconANGLE",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T01:19:53Z"
+        }
+      ],
+      "newsroom_count": 3,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+        "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T08:22:42Z"
+      },
+      "coverage": [
+        {
+          "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T19:17:32Z"
+        }
+      ],
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "PaperCut Rolls Out Patches for Exploited Zero-Days",
+        "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T08:42:00Z"
+      },
+      "coverage": [
+        {
+          "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T20:36:45Z"
+        }
+      ],
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+        "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T10:50:00Z"
+      },
+      "coverage": [
+        {
+          "title": "Citrix discloses breach, urges customers to rotate credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T08:14:58Z"
+        }
+      ],
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
+        "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+        "publisher": "CNBC",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T07:50:23Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Business",
+      "headline": {
+        "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+        "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+        "publisher": "CNBC",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T06:23:11Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Policy",
+      "headline": {
+        "title": "U.S. regulator expands Tesla door handle probe to 3.7 million vehicles",
+        "url": "https://www.thehindu.com/sci-tech/technology/us-regulator-expands-tesla-door-handle-probe-to-37-million-vehicles/article71871211.ece",
+        "publisher": "The Hindu",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T04:55:26Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "ReactOS Ends 2026 With Big Improvement Toward Booting On Modern Hardware & Driver Fixes",
+        "url": "https://www.phoronix.com/news/ReactOS-2026-Arbiter",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T00:45:43Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "26-year-old GNU C Library bug can give local users root on most major Linux distributions",
+        "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/",
+        "publisher": "SiliconANGLE",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T22:28:07Z"
+      },
+      "coverage": [
+        {
+          "title": "A 26-year-old glibc bug that gives you root without a password",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "publisher": "wakefield.co",
+          "origin": "community",
+          "published_at": "2026-12-29T20:01:30Z"
+        }
+      ],
+      "newsroom_count": 1,
+      "discussion_url": "https://news.ycombinator.com/item?id=51109070",
+      "discussion_points": 1094
+    },
+    {
+      "section": "Business",
+      "headline": {
+        "title": "Robbyant raises $890M to build a general-purpose robot ‘brain’",
+        "url": "https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/",
+        "publisher": "SiliconANGLE",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T17:15:06Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Policy",
+      "headline": {
+        "title": "China plans to ban Bitcoin mining hardware production, sales, and storage",
+        "url": "https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas",
+        "publisher": "Tom's Hardware",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T13:21:23Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "NTFS3 Driver Sees Fixes & New Improvements With Linux 7.5",
+        "url": "https://www.phoronix.com/news/Linux-7.5-NTFS3",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T13:13:40Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "Con Kolivas Posts New MuQSS Scheduler Patches For The Linux Kernel",
+        "url": "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T10:58:18Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+        "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T08:14:11Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "OpenAI’s Codex Cloud adds support for live app previews on iPhones and iPads",
+        "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/",
+        "publisher": "SiliconANGLE",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T04:10:16Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup",
+        "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "publisher": "InfoQ",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T07:52:00Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Hardware",
+      "headline": {
+        "title": "Texas congressman challenges permitting process of SpaceX-linked gas plant",
+        "url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/",
+        "publisher": "Data Center Dynamics",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T08:00:49Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "AI raced ahead in 2026 despite doomsday warnings and opposition to data centres",
+        "url": "https://www.thehindu.com/sci-tech/technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/article71871208.ece",
+        "publisher": "The Hindu",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T04:30:32Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+        "url": "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece",
+        "publisher": "The Hindu",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T04:05:41Z"
+      },
+      "coverage": [],
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    }
+  ],
+  "wire": [
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "LibreDB Studio 2.5.0 released",
+        "url": "https://www.postgresql.org/about/news/libredb-studio-250-released-3501/",
+        "publisher": "PostgreSQL",
+        "origin": "official",
+        "published_at": "2026-12-29T00:00:00Z"
+      },
+      "coverage": [],
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+        "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+        "publisher": "notebookcheck.net",
+        "origin": "community",
+        "published_at": "2026-12-29T11:37:46Z"
+      },
+      "coverage": [],
+      "newsroom_count": 0,
+      "discussion_url": "https://news.ycombinator.com/item?id=51102198",
+      "discussion_points": 708
+    },
+    {
+      "section": "Developers",
+      "headline": {
+        "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+        "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+        "publisher": "Kubernetes",
+        "origin": "official",
+        "published_at": "2026-12-29T18:30:00Z"
+      },
+      "coverage": [],
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Policy",
+      "headline": {
+        "title": "Meeting the Moment: A Better Internet, Not a Smaller One",
+        "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+        "publisher": "EFF",
+        "origin": "official",
+        "published_at": "2026-12-29T17:27:16Z"
+      },
+      "coverage": [],
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    }
+  ]
+}
