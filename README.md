@@ -64,4 +64,5 @@ cd web && npm run check
 
 ## Licence
 
-The code is [MIT](LICENSE). Headlines and articles belong to their publishers.
+The code is [MIT](LICENSE). Headlines, articles and pictures belong to their publishers.
+Pictures are not copied. They load from the publisher's server, with credit and a link.

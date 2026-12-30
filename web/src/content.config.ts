@@ -13,6 +13,8 @@ const story = z.object({
   section: z.string(),
   headline: link,
   coverage: z.array(link),
+  // Editions printed before pictures were added do not have this field.
+  image: z.object({ url: z.url(), publisher: z.string(), article_url: z.url() }).nullish(),
   newsroom_count: z.number(),
   discussion_url: z.url().nullable(),
   discussion_points: z.number(),

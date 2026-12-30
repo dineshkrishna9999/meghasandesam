@@ -1,0 +1,31 @@
+---
+const PATHS = {
+  sunrise:
+    "M1 19h22M4 22h16M6 16a6 6 0 0 1 12 0M1 15h2m18 0h2M12 2v4M4 7l2 2m12 0 2-2M8 4l.7 1.8M16 4l-.7 1.8M1.8 11l1.7.6m17 0 1.7-.6",
+  share: "M4 11v10h16V11M12 15V2M7 7l5-5 5 5",
+  moon: "M20.8 14.7A9 9 0 0 1 9.4 3.2a9.1 9.1 0 1 0 11.4 11.5Z",
+  sun: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0",
+  open: "M5 9l7 7 7-7",
+};
+
+interface Props {
+  name: keyof typeof PATHS;
+}
+
+const { name } = Astro.props;
+---
+
+<svg class:list={["icon", name]} viewBox="0 0 24 24" aria-hidden="true"><path d={PATHS[name]}></path></svg>
+
+<style>
+  .icon {
+    flex-shrink: 0;
+    width: 1.125em;
+    height: 1.125em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

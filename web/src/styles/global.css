@@ -6,12 +6,12 @@
 :root {
   color-scheme: light dark;
 
-  --paper: light-dark(#f4f4f0, #111316);
-  --inset: light-dark(#eaebe6, #191c21);
-  --ink: light-dark(#15171a, #eceef0);
-  --muted: light-dark(#555a62, #a3a9b2);
-  --accent: light-dark(#163a70, #7ea8e0);
-  --rule: light-dark(#cfd0ca, #30343b);
+  --paper: light-dark(#ffffff, #101318);
+  --tint: light-dark(#eef4ff, #1b263a);
+  --ink: light-dark(#10141c, #f4f5f7);
+  --muted: light-dark(#545d6c, #b4becd);
+  --accent: light-dark(#104ed1, #88b4ff);
+  --rule: light-dark(#c6cad0, #434b58);
 
   --serif: "Newsreader Variable", "Noto Serif Telugu Variable", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;
@@ -38,7 +38,7 @@ body {
 }
 
 .page {
-  width: min(100% - 2.5rem, 76rem);
+  width: min(92%, 85rem);
   margin-inline: auto;
 }
 
@@ -56,6 +56,19 @@ h3 {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--accent);
 }
 
 a:hover {
@@ -83,13 +96,6 @@ ol {
 .note {
   color: var(--muted);
   font-size: 0.875rem;
-}
-
-.section-title {
-  padding-top: 0.625rem;
-  border-top: 2px solid var(--ink);
-  font: 600 1.0625rem/1.4 var(--sans);
-  letter-spacing: 0;
 }
 
 .prose {

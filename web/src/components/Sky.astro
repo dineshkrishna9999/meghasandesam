@@ -1,0 +1,60 @@
+---
+interface Props {
+  sunrise?: boolean;
+}
+
+const { sunrise = false } = Astro.props;
+const hatching = sunrise ? "hatching-sunrise" : "hatching";
+const SUN = { x: 158, y: 78 };
+const RAYS = 32;
+
+const rays = Array.from({ length: RAYS + 1 }, (_, i) => {
+  const angle = (i * Math.PI) / RAYS;
+  const length = i % 4 === 0 ? 73 : i % 2 === 0 ? 54 : 47;
+  return `M${SUN.x} ${SUN.y}l${(length * Math.cos(angle)).toFixed(1)} ${(-length * Math.sin(angle)).toFixed(1)}`;
+}).join("");
+---
+
+<svg class:list={["sky", { sunrise }]} viewBox="0 0 270 118" fill="currentColor" aria-hidden="true">
+  <defs>
+    <pattern id={hatching} width="6" height="2.25" patternUnits="userSpaceOnUse">
+      <path d="M0 1H6" stroke="currentColor" stroke-width="1.05"></path>
+    </pattern>
+  </defs>
+  {
+    sunrise ? (
+      <>
+        <path d={rays} stroke="currentColor" stroke-width=".7" />
+        <circle class="paper" cx={SUN.x} cy={SUN.y} r="33" stroke="currentColor" />
+        <circle cx={SUN.x} cy={SUN.y} r="30" fill={`url(#${hatching})`} />
+      </>
+    ) : (
+      <path d="M138 29q6-1 9 2 3-6 12-7-10 4-11 10-5-5-10-5M169 16q5-.5 8 2 3-3 8-3-5 1-8 5-5-4-8-4M167 43q5 0 8 2 2-3 10-5-6 2-9 7-4-3-9-4" />
+    )
+  }
+  <path class="paper" stroke="currentColor" stroke-width="1.15" d="M-5 37Q1 25 12 31Q18 19 31 20C32 7 58 3 62 16Q79 8 88 27Q110 22 114 46Q131 41 140 54Q157 51 163 66L-6 85Z"/>
+  <path fill={`url(#${hatching})`} d="M-5 47Q7 35 20 42Q39 24 51 44Q60 27 71 32Q75 15 62 16Q82 12 85 33Q108 27 110 49Q127 43 140 62Q151 54 164 69L-5 90Z"/>
+  <path fill="none" stroke="currentColor" stroke-width=".8" d="M-3 39Q2 31 13 34Q22 22 31 24M34 19Q39 9 50 11M64 18Q77 13 85 27M90 30Q108 27 111 45M14 39Q23 29 35 34Q43 20 56 30M74 38Q84 30 98 37M117 49Q131 46 135 54M140 57Q152 55 159 64"/>
+  <path class="paper" stroke="currentColor" stroke-width="1.15" d="M-6 56Q2 41 19 49Q27 34 44 45Q60 20 79 46Q105 40 106 60Q120 56 126 65Q139 57 154 71Q166 64 178 76Q193 58 209 78Q224 75 231 82H-5Z"/>
+  <path fill={`url(#${hatching})`} d="M-5 66Q15 49 25 61Q33 47 50 58Q69 53 69 41Q77 46 74 53Q96 43 100 64Q118 60 127 71Q140 63 152 76Q165 68 177 79Q192 69 211 81H-5Z"/>
+  <path fill="none" stroke="currentColor" stroke-width=".8" d="M-4 60Q4 46 19 53M23 50Q30 40 42 48M46 47Q55 32 68 40M80 49Q100 42 103 60M109 63Q118 60 121 65M130 66Q141 61 150 71M182 76Q192 65 204 78"/>
+  <path class="paper" stroke="currentColor" stroke-width="1.15" d="M-5 67Q14 54 24 66Q39 50 50 64Q70 55 83 71Q100 61 115 76Q123 70 135 76Q146 71 174 87H-5Z"/>
+  <path fill={`url(#${hatching})`} d="M-5 71Q14 67 26 72Q43 60 52 70Q70 63 79 76Q106 70 114 81L148 79L176 89H-5Z"/>
+  <path fill="none" stroke="currentColor" stroke-width=".8" d="M1 68Q12 60 22 68M28 67Q38 55 47 66M52 67Q71 60 77 71M86 74Q99 65 112 77"/>
+  <path class="paper" d="M0 88L178 82H264V118H0Z"/>
+  <path d="M0 86H257L214 87H0ZM0 89H185L237 90H0ZM0 92H144L102 93H0ZM36 96H154L89 97ZM165 93H225L193 94ZM13 100H111L48 101ZM169 81H268L227 82H169ZM211 76H258L219 77ZM212 72H246L222 73ZM222 69H269L244 70ZM82 103H169L147 104Z"/>
+</svg>
+
+<style>
+  .sky {
+    color: var(--accent);
+  }
+
+  .sunrise {
+    transform: scaleX(-1);
+  }
+
+  .paper {
+    fill: var(--paper);
+  }
+</style>

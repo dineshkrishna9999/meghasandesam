@@ -1,0 +1,394 @@
+.row,
+.beyond {
+  --gap: clamp(2rem, 3.4vw, 3.5rem);
+  display: grid;
+  column-gap: var(--gap);
+}
+
+.row {
+  padding-block: 1.625rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.three {
+  grid-template-columns: repeat(auto-fit, minmax(27%, 1fr));
+}
+
+.two,
+.rest {
+  grid-template-columns: repeat(auto-fit, minmax(40%, 1fr));
+}
+
+.four {
+  grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
+}
+
+.rest {
+  padding-block: 0;
+}
+
+article {
+  position: relative;
+  display: grid;
+  grid-template: "picture" "topic" "title" "facts" / minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+}
+
+/* The picture sits beside the words. */
+:is(.two, .rest) article:has(figure) {
+  grid-template: "topic picture" "title picture" "facts picture" 1fr / minmax(0, 1fr) 32%;
+  column-gap: 1.25rem;
+}
+
+/* Few of these stories have a picture. Below the words, it keeps the headlines level. */
+.four article {
+  grid-template-areas: "topic" "title" "facts" "picture";
+}
+
+.four figure {
+  margin: 0.875rem 0 0;
+}
+
+article + article::before {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--gap) / -2);
+  border-left: 1px solid var(--rule);
+  content: "";
+}
+
+.rest article {
+  padding-block: 1.5rem;
+}
+
+.rest article:nth-child(n + 3) {
+  border-top: 1px solid var(--rule);
+}
+
+.rest article:nth-child(odd)::before {
+  display: none;
+}
+
+article[hidden] {
+  display: none;
+}
+
+article h2 {
+  grid-area: title;
+  font-size: clamp(1.5rem, 2.05vw, 2rem);
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+
+.three h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+.topic {
+  display: flex;
+  grid-area: topic;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.top-story {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rank {
+  font: 640 1.375rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+
+figure {
+  grid-area: picture;
+  align-self: start;
+  min-width: 0;
+  margin: 0 0 0.875rem;
+}
+
+:is(.two, .rest) figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--tint);
+  object-fit: cover;
+}
+
+:is(.two, .rest) img {
+  aspect-ratio: 3 / 2;
+}
+
+/* Set by fitPicture. These pictures are shown whole, and never stretched. */
+img.whole {
+  object-fit: scale-down;
+}
+
+figcaption {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: facts;
+  align-content: start;
+  gap: 0.25rem 0.875rem;
+  margin-top: 0.625rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.publisher {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:hover {
+  text-decoration: underline;
+}
+
+details[open] {
+  flex-basis: 100%;
+}
+
+details[open] .open {
+  transform: rotate(180deg);
+}
+
+details ul {
+  margin-top: 0.75rem;
+  padding: 0 1rem;
+  background: var(--tint);
+  color: var(--ink);
+  font: 400 1.0625rem/1.35 var(--serif);
+}
+
+details li {
+  padding-block: 0.625rem;
+}
+
+details li + li {
+  border-top: 1px solid var(--rule);
+}
+
+details b {
+  display: block;
+  color: var(--accent);
+  font: 600 0.8125rem/1.5 var(--sans);
+}
+
+.lead h2 {
+  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  font-weight: 640;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.lead.banner h2 {
+  font-size: clamp(2.625rem, 5.3vw, 4.875rem);
+}
+
+.lead .topic,
+.lead .facts {
+  font-size: 1rem;
+}
+
+.lead .topic {
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.lead figure {
+  margin: 0;
+}
+
+.lead img {
+  aspect-ratio: 5 / 3;
+}
+
+.beyond {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 1.5rem;
+  margin-top: 1.75rem;
+  padding: 1.625rem;
+  border-top: 3px solid var(--accent);
+  background: var(--tint);
+}
+
+.beyond > div h2 {
+  color: var(--accent);
+  font-size: 2rem;
+}
+
+.beyond > div p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.beyond article {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--rule);
+}
+
+.beyond article::before {
+  display: none;
+}
+
+.beyond article h2 {
+  font-size: 1.375rem;
+}
+
+.beyond:not(:has(article:not([hidden]))) {
+  display: none;
+}
+
+@media (min-width: 50.0625rem) {
+  .lead article:has(figure) {
+    grid-template: "topic picture" auto "title picture" auto "facts picture" auto / minmax(0, 1fr) 49%;
+    align-content: center;
+    column-gap: 2.5%;
+  }
+
+  .lead article:has(details[open]) {
+    align-content: start;
+  }
+
+  .lead article:not(:has(figure)) h2 {
+    font-size: min(8vw, 7rem);
+  }
+
+  /* One topic is chosen, so rank rows no longer apply. */
+  .filtered .row,
+  .filtered .row article:has(figure) {
+    grid-template-columns: minmax(0, 1fr) 32%;
+  }
+}
+
+.filtered .row {
+  display: contents;
+}
+
+.filtered .row article,
+.filtered .row article:has(figure) {
+  align-content: start;
+  padding-block: 1.5rem;
+  border-top: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.filtered .row article:has(figure) {
+  grid-template-areas: "topic picture" "title picture" "facts picture";
+  grid-template-rows: auto auto 1fr;
+  column-gap: 1.5rem;
+}
+
+.filtered .row article::before {
+  display: none;
+}
+
+.filtered .row h2 {
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 62rem) {
+  .four,
+  .beyond {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .four {
+    row-gap: 1.5rem;
+  }
+
+  .four article:nth-child(odd)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 50rem) {
+  .row:not(.lead) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .row:not(.lead) article {
+    padding-block: 1.25rem;
+  }
+
+  .row:not(.lead) article + article {
+    border-top: 1px solid var(--rule);
+  }
+
+  .row article::before {
+    display: none;
+  }
+
+  .lead article {
+    grid-template-areas: "topic" "title" "facts" "picture";
+  }
+
+  .lead figure {
+    margin-top: 1rem;
+  }
+
+  .row:not(.lead) article:has(figure),
+  .filtered .row article:has(figure) {
+    grid-template: "topic picture" auto "title picture" auto "facts picture" 1fr / minmax(0, 1fr) 31%;
+    column-gap: 1.25rem;
+  }
+
+  .row:not(.lead) figure,
+  .filtered .row figure {
+    margin: 0;
+  }
+
+  .row:not(.lead) img {
+    aspect-ratio: 1.2;
+  }
+
+  .row:not(.lead) h2 {
+    font-size: clamp(1.5rem, 5.6vw, 2rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .row:not(.lead) article:has(figure),
+  .filtered .row article:has(figure) {
+    grid-template: "topic picture" auto "title picture" 1fr "facts facts" auto / minmax(0, 1fr) 31%;
+    column-gap: 0.875rem;
+  }
+
+  .beyond {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 1.125rem;
+  }
+}

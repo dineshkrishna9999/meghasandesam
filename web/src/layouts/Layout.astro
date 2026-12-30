@@ -1,15 +1,15 @@
 ---
 import Masthead from "../components/Masthead.astro";
-import { pagePath } from "../editions";
+import { pagePath, type Edition } from "../editions";
 import { paper } from "../paper";
 import "../styles/global.css";
 
 interface Props {
   title?: string;
-  dateline?: string;
+  edition?: Edition;
 }
 
-const { title = paper.tagline, dateline } = Astro.props;
+const { title = paper.tagline, edition } = Astro.props;
 const fullTitle = `${paper.name}: ${title}`;
 const shareImage = new URL(pagePath("share.png"), Astro.site);
 ---
@@ -34,15 +34,24 @@ const shareImage = new URL(pagePath("share.png"), Astro.site);
       // Runs before the page is drawn, so a saved theme never flashes.
       const savedTheme = localStorage.getItem("theme");
       if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+      // Small, tall and square pictures look bad when they are stretched or cropped.
+      function fitPicture(img) {
+        const isSmall = img.naturalWidth < img.clientWidth;
+        const isTall = img.naturalWidth / img.naturalHeight < 1.2;
+        img.classList.toggle("whole", isSmall || isTall);
+      }
     </script>
   </head>
   <body>
-    <Masthead dateline={dateline} />
+    <Masthead edition={edition} />
     <main class="page"><slot /></main>
     <footer class="page note">
       <p>
-        Headlines belong to their publishers and link to the original articles. {paper.name} is free
-        and <a href={paper.repository}>open source</a>.
+        {paper.native_name && <span lang="te">{paper.native_name}</span>}{" "}
+        {paper.name_meaning && `${paper.name} is ${paper.name_meaning}.`}{" "}
+        Headlines and pictures belong to their publishers and link to the original articles. This
+        paper is free and <a href={paper.repository}>open source</a>.
       </p>
       <p>
         <a href={pagePath("rss.xml")}>RSS feed</a>
