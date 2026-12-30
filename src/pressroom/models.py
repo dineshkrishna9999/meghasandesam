@@ -11,10 +11,23 @@ class Origin(StrEnum):
     COMMUNITY = "community"
 
 
-class LeadStyle(StrEnum):
-    BANNER = "banner"
-    STANDARD = "standard"
-    NONE = "none"
+class Topic(StrEnum):
+    FIX_NOW = "Fix now"
+    AI = "AI"
+    RELEASES = "Releases"
+    ARCHITECTURE = "Architecture"
+
+
+class Severity(StrEnum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+class ProjectKind(StrEnum):
+    REPOSITORY = "repository"
+    MODEL = "model"
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,7 +43,7 @@ class Article:
     publisher: str
     owner: str
     origin: Origin
-    section: str
+    section: Topic
     published_at: datetime
     # Used only to compare articles. It is never published.
     summary: str = ""
@@ -57,7 +70,7 @@ class Image(_Published):
 
 
 class Story(_Published):
-    section: str
+    section: Topic
     headline: Link
     coverage: tuple[Link, ...]
     image: Image | None
@@ -66,14 +79,40 @@ class Story(_Published):
     discussion_points: int
 
 
+class Alert(_Published):
+    """A security problem in a package, with the version that fixes it."""
+
+    package: str
+    ecosystem: str
+    severity: Severity
+    summary: str
+    url: HttpUrl
+    # None means that no version is safe yet.
+    fixed_in: str | None
+    weekly_downloads: int | None
+    is_malware: bool
+    is_exploited: bool
+
+
+class Project(_Published):
+    """A new repository or AI model that many people like."""
+
+    kind: ProjectKind
+    name: str
+    about: str
+    url: HttpUrl
+    likes: int
+
+
 class Edition(_Published):
     date: date
     built_at: datetime
-    lead_style: LeadStyle
+    alerts: tuple[Alert, ...]
     stories: tuple[Story, ...]
-    wire: tuple[Story, ...]
+    projects: tuple[Project, ...]
 
 
 class Live(_Published):
     built_at: datetime
+    alerts: tuple[Alert, ...]
     stories: tuple[Story, ...]

@@ -10,6 +10,9 @@ from pressroom.vocabulary import describes_event
 _NEWSROOM_WEIGHT: Final = 3.0
 _EVENT_WEIGHT: Final = 1.2
 _OFFICIAL_WEIGHT: Final = 1.0
+_DISCUSSION_WEIGHT: Final = 1.5
+# About this many points put a link on the Hacker News front page for a few hours.
+_POPULAR_POINTS: Final = 200
 _SECONDS_PER_DAY: Final = 86_400
 
 
@@ -22,7 +25,10 @@ class RankedStory:
 
 
 def rank_stories(groups: Iterable[Sequence[Article]], now: datetime) -> list[RankedStory]:
-    return sorted((_score(group, now) for group in groups), key=_sort_key)
+    return sorted(
+        (_score(group, now) for group in groups),
+        key=lambda story: (-story.score, story.articles[0].title),
+    )
 
 
 def count_newsrooms(articles: Iterable[Article]) -> int:
@@ -39,18 +45,15 @@ def _score(articles: Sequence[Article], now: datetime) -> RankedStory:
     is_official = any(article.origin is Origin.OFFICIAL for article in articles)
     newest = max(article.published_at for article in articles)
     discussions = [article.discussion for article in articles if article.discussion]
+    discussion = max(discussions, key=lambda item: item.points, default=None)
+    points = discussion.points if discussion else 0
     return RankedStory(
         articles=tuple(articles),
         newsroom_count=newsroom_count,
-        discussion=max(discussions, key=lambda item: item.points, default=None),
+        discussion=discussion,
         score=_NEWSROOM_WEIGHT * math.log2(1 + max(1, newsroom_count))
         + _EVENT_WEIGHT * is_event
         + _OFFICIAL_WEIGHT * (is_event and is_official)
+        + _DISCUSSION_WEIGHT * math.log2(1 + points / _POPULAR_POINTS)
         - (now - newest).total_seconds() / _SECONDS_PER_DAY,
     )
-
-
-def _sort_key(story: RankedStory) -> tuple[float, int, str]:
-    # Rounding lets discussion points decide between stories that are nearly equal.
-    points = story.discussion.points if story.discussion else 0
-    return -round(story.score, 1), -points, story.articles[0].title

@@ -1,11 +1,14 @@
 from collections import Counter
 from dataclasses import replace
+from datetime import timedelta
 
 import pytest
 from conftest import NOW, MakeArticle
 
-from pressroom.edition import build_edition, build_live
-from pressroom.models import Discussion, LeadStyle, Origin
+from pressroom.config import PaperConfig
+from pressroom.edition import build_edition, build_live, find_printed, select_articles
+from pressroom.fetch import FeedEntry
+from pressroom.models import Discussion
 from pressroom.rank import count_newsrooms, rank_stories
 
 PUBLISHERS = ("Engadget", "BBC", "CNBC", "The Verge")
@@ -21,50 +24,27 @@ def test_shared_owners_and_agency_copies_count_once(make_article: MakeArticle) -
     assert count_newsrooms(agency_copies) == 1
 
 
-def test_points_only_decide_between_equal_stories(make_article: MakeArticle) -> None:
-    quiet = make_article("Apple launches a phone", "BBC")
+def test_developer_interest_moves_a_story_up(make_article: MakeArticle) -> None:
+    quiet = make_article("Bun launches a debugger", "The Verge")
     popular = replace(
-        make_article("Sony launches a phone", "CNBC"), discussion=Discussion("https://a.com", 5000)
+        make_article("Deno launches a debugger", "TechCrunch"),
+        discussion=Discussion("https://a.com", 1000),
     )
-    confirmed = [make_article(f"Tesla recall {name}", name) for name in PUBLISHERS[:2]]
-    ranked = rank_stories([[quiet], [popular], confirmed], NOW)
-    assert [story.articles[0] for story in ranked] == [confirmed[0], popular, quiet]
-
-
-@pytest.mark.parametrize(
-    ("newsrooms", "style"),
-    [(1, LeadStyle.NONE), (2, LeadStyle.STANDARD), (4, LeadStyle.BANNER)],
-)
-def test_lead_size_follows_the_number_of_newsrooms(
-    make_article: MakeArticle, newsrooms: int, style: LeadStyle
-) -> None:
-    articles = [
-        make_article(f"Google confirms Gemini code breach, {name} reports", name)
-        for name in PUBLISHERS[:newsrooms]
-    ]
-    assert build_edition(articles, NOW).lead_style is style
-
-
-def test_stories_newsrooms_missed_go_to_the_wire(make_article: MakeArticle) -> None:
-    official = make_article(
-        "Rust 2.0 released", "Rust", origin=Origin.OFFICIAL, section="Developers"
-    )
-    edition = build_edition([make_article("Hackers breach OpenAI"), official], NOW)
-    assert [story.headline.publisher for story in edition.stories] == ["Engadget"]
-    assert [story.headline.publisher for story in edition.wire] == ["Rust"]
+    ranked = rank_stories([[quiet], [popular]], NOW)
+    assert [story.articles[0] for story in ranked] == [popular, quiet]
 
 
 def test_one_publisher_cannot_fill_the_page(make_article: MakeArticle) -> None:
     subjects = ("Oracle", "Citrix", "Adobe", "Zoom", "Slack", "Dell")
     articles = [make_article(f"{subject} discloses outage", hours_old=1) for subject in subjects]
-    edition = build_edition(articles, NOW)
+    edition = build_edition(articles, (), (), NOW)
     publishers = Counter(story.headline.publisher for story in edition.stories)
-    assert publishers == {"Engadget": 4}
+    assert publishers == {"Engadget": 3}
 
 
 def test_summaries_are_never_published(make_article: MakeArticle) -> None:
     article = make_article("Hackers breach OpenAI", summary="Text owned by the publisher")
-    assert "owned by the publisher" not in build_edition([article], NOW).model_dump_json()
+    assert "owned by the publisher" not in build_edition([article], (), (), NOW).model_dump_json()
 
 
 def test_picture_is_credited_to_the_article_that_supplied_it(make_article: MakeArticle) -> None:
@@ -73,7 +53,7 @@ def test_picture_is_credited_to_the_article_that_supplied_it(make_article: MakeA
         make_article("Google confirms Gemini code breach today", "CNBC"),
         image_url="https://cnbc.example/g.jpg",
     )
-    (story,) = build_edition([lead, other], NOW).stories
+    (story,) = build_edition([lead, other], (), (), NOW).stories
     assert story.image and story.image.publisher == "CNBC"
     assert str(story.image.article_url) == other.url
 
@@ -81,10 +61,23 @@ def test_picture_is_credited_to_the_article_that_supplied_it(make_article: MakeA
 def test_live_keeps_every_story(make_article: MakeArticle) -> None:
     subjects = ("Oracle", "Citrix", "Adobe", "Zoom", "Slack", "Dell")
     articles = [make_article(f"{subject} discloses outage", hours_old=1) for subject in subjects]
-    assert len(build_live(articles, NOW).stories) == len(subjects)
-    assert build_live([], NOW).stories == ()
+    assert len(build_live(articles, (), NOW).stories) == len(subjects)
+    assert build_live([], (), NOW).stories == ()
 
 
 def test_an_empty_paper_is_not_printed() -> None:
-    with pytest.raises(ValueError, match="No story"):
-        build_edition([], NOW)
+    with pytest.raises(ValueError, match="no stories"):
+        build_edition([], (), (), NOW)
+
+
+def test_engineering_posts_stay_useful_until_they_are_printed(config: PaperConfig) -> None:
+    def entry(name: str) -> FeedEntry:
+        source = next(source for source in config.sources if source.name == name)
+        url = f"https://example.com/{name}"
+        return FeedEntry(source, "Rust launches a scheduler", url, NOW - timedelta(days=3))
+
+    entries = [entry("Netflix"), entry("Rust")]
+    articles = select_articles(entries, [], config, NOW, set())
+    assert [article.publisher for article in articles] == ["Netflix"]
+    printed = find_printed([build_edition(articles, (), (), NOW)])
+    assert select_articles(entries, [], config, NOW, printed) == []

@@ -9,10 +9,13 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
+from pressroom.models import Topic
+
 
 class SourceKind(StrEnum):
     NEWSROOM = "newsroom"
     OFFICIAL = "official"
+    RELEASES = "releases"
 
 
 class _Settings(BaseModel):
@@ -24,18 +27,18 @@ class Source(_Settings):
     url: HttpUrl
     kind: SourceKind
     site: str | None = None
-    section: str | None = None
+    section: Topic | None = None
     owner: str | None = None
     use_images: bool = True
 
 
 class Section(_Settings):
-    name: str
+    name: Topic
     keywords: tuple[str, ...] = Field(min_length=1)
 
     @cached_property
     def _pattern(self) -> re.Pattern[str]:
-        return re.compile("|".join(map(_keyword_pattern, self.keywords)), re.IGNORECASE)
+        return _any_keyword(self.keywords)
 
     def matches(self, text: str) -> bool:
         return self._pattern.search(text) is not None
@@ -51,6 +54,7 @@ class PaperConfig(_Settings):
     repository: HttpUrl
     timezone: ZoneInfo
     press_hour: int = Field(ge=0, le=23)
+    ignore: tuple[str, ...] = Field(min_length=1)
     sections: tuple[Section, ...] = Field(min_length=1)
     sources: tuple[Source, ...] = Field(min_length=1)
 
@@ -61,10 +65,14 @@ class PaperConfig(_Settings):
         for label, names in (("section", sections), ("source", sources)):
             if len(set(names)) != len(names):
                 raise ValueError(f"Each {label} name must be unique")
-        for source in self.sources:
-            if source.section and source.section not in sections:
-                raise ValueError(f"{source.name} uses unknown section {source.section!r}")
         return self
+
+    @cached_property
+    def _ignored(self) -> re.Pattern[str]:
+        return _any_keyword(self.ignore)
+
+    def ignores(self, text: str) -> bool:
+        return self._ignored.search(text) is not None
 
     def last_press_time(self, now: datetime) -> datetime:
         """Return the most recent time that a paper was due."""
@@ -76,6 +84,10 @@ class PaperConfig(_Settings):
 def load_config(path: Path) -> PaperConfig:
     with path.open("rb") as file:
         return PaperConfig.model_validate(tomllib.load(file))
+
+
+def _any_keyword(keywords: tuple[str, ...]) -> re.Pattern[str]:
+    return re.compile("|".join(map(_keyword_pattern, keywords)), re.IGNORECASE)
 
 
 def _keyword_pattern(keyword: str) -> str:

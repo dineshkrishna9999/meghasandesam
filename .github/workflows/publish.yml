@@ -25,6 +25,8 @@ jobs:
 
       - uses: astral-sh/setup-uv@v10.4.2
       - name: Update the news
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           uv run --locked --no-dev pressroom
           git config user.name "github-actions[bot]"

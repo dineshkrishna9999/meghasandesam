@@ -6,10 +6,19 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from pressroom.alerts import fetch_alerts
 from pressroom.config import load_config
-from pressroom.edition import NEWS_WINDOW, build_edition, build_live
+from pressroom.edition import (
+    NEWS_WINDOW,
+    build_edition,
+    build_live,
+    find_printed,
+    select_articles,
+)
 from pressroom.fetch import create_client, fetch_all
+from pressroom.models import Edition
 from pressroom.normalize import to_articles
+from pressroom.projects import fetch_projects
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -34,12 +43,25 @@ async def _publish(config_path: Path, editions: Path, live_path: Path) -> None:
     since = press_time - NEWS_WINDOW
     async with create_client() as client:
         entries, posts = await fetch_all(client, config.sources, since)
+        edition_path = editions / f"{press_time.date()}.json"
+        if not edition_path.exists():
+            printed = find_printed(
+                Edition.model_validate_json(path.read_bytes()) for path in editions.glob("*.json")
+            )
+            edition = build_edition(
+                select_articles(entries, posts, config, press_time, printed),
+                await fetch_alerts(client, since, press_time),
+                await fetch_projects(client, now, printed),
+                press_time,
+            )
+            _write(edition_path, edition)
 
-    edition_path = editions / f"{press_time.date()}.json"
-    if not edition_path.exists():
-        articles = to_articles(entries, posts, config, since, press_time)
-        _write(edition_path, build_edition(articles, press_time))
-    _write(live_path, build_live(to_articles(entries, posts, config, press_time, now), now))
+        live = build_live(
+            to_articles(entries, posts, config, press_time, now),
+            await fetch_alerts(client, press_time, now),
+            now,
+        )
+        _write(live_path, live)
 
 
 def _write(path: Path, content: BaseModel) -> None:

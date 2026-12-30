@@ -2,8 +2,9 @@ import asyncio
 import calendar
 import html
 import logging
+import os
 import re
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, Final
@@ -15,11 +16,13 @@ from pressroom.config import Source
 
 _LOGGER = logging.getLogger(__name__)
 
+GITHUB_API: Final = "https://api.github.com"
+
 _HN_SEARCH_URL: Final = "https://hn.algolia.com/api/v1/search"
 _HN_ITEM_URL: Final = "https://news.ycombinator.com/item?id="
 _HN_MIN_POINTS: Final = 40
 _HN_MAX_POSTS: Final = 200
-_MAX_CONNECTIONS: Final = 10
+_MAX_CONNECTIONS: Final = 16
 _TIMEOUT_SECONDS: Final = 20
 _INLINE_IMAGE: Final = re.compile(r'<img[^>]+src="([^"]+)"', re.IGNORECASE)
 _USER_AGENT: Final = "pressroom/0.1 (feed reader)"
@@ -54,6 +57,22 @@ def create_client() -> httpx.AsyncClient:
         headers={"User-Agent": _USER_AGENT},
         limits=httpx.Limits(max_connections=_MAX_CONNECTIONS),
     )
+
+
+async def fetch_json(
+    client: httpx.AsyncClient, url: str, params: Mapping[str, str] | None = None
+) -> Any:
+    """Return the decoded answer, or None if the service does not work now."""
+    # Without a token, GitHub limits each address, and GitHub Actions jobs share addresses.
+    token = os.environ.get("GITHUB_TOKEN") if url.startswith(GITHUB_API) else None
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    try:
+        response = await client.get(url, params=params, headers=headers)
+        response.raise_for_status()
+        return response.json()
+    except (httpx.HTTPError, ValueError) as error:
+        _LOGGER.warning("Skipped %s: %r", url, error)
+        return None
 
 
 async def fetch_all(
@@ -91,12 +110,7 @@ async def _fetch_hacker_news(client: httpx.AsyncClient, since: datetime) -> list
         "numericFilters": f"created_at_i>{int(since.timestamp())},points>={_HN_MIN_POINTS}",
         "hitsPerPage": str(_HN_MAX_POSTS),
     }
-    try:
-        response = await client.get(_HN_SEARCH_URL, params=params)
-        response.raise_for_status()
-    except httpx.HTTPError as error:
-        _LOGGER.warning("Skipped Hacker News: %r", error)
-        return []
+    found = await fetch_json(client, _HN_SEARCH_URL, params) or {"hits": []}
     return [
         HackerNewsPost(
             title=hit["title"],
@@ -105,7 +119,7 @@ async def _fetch_hacker_news(client: httpx.AsyncClient, since: datetime) -> list
             points=hit["points"],
             discussion_url=f"{_HN_ITEM_URL}{hit['objectID']}",
         )
-        for hit in response.json()["hits"]
+        for hit in found["hits"]
         if hit.get("title") and _is_web_url(hit.get("url"))
     ]
 

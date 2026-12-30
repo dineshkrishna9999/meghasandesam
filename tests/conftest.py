@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from pressroom.config import PaperConfig, load_config
-from pressroom.models import Article, Origin
+from pressroom.models import Article, Origin, Topic
 
 NOW = datetime(2026, 12, 30, 8, tzinfo=UTC)
 
@@ -24,7 +24,7 @@ def make_article() -> MakeArticle:
         publisher: str = "Engadget",
         *,
         origin: Origin = Origin.NEWSROOM,
-        section: str = "Security",
+        section: Topic = Topic.FIX_NOW,
         hours_old: float = 2,
         owner: str | None = None,
         summary: str = "",

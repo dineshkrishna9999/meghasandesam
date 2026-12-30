@@ -1,72 +1,108 @@
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Sequence, Set
 from datetime import datetime, timedelta
 from typing import Final
 
 from pydantic import HttpUrl
 
+from pressroom.config import PaperConfig
+from pressroom.fetch import FeedEntry, HackerNewsPost
 from pressroom.group import group_articles
-from pressroom.models import Article, Edition, Image, LeadStyle, Link, Live, Story
+from pressroom.models import (
+    Alert,
+    Article,
+    Edition,
+    Image,
+    Link,
+    Live,
+    Origin,
+    Project,
+    Story,
+    Topic,
+)
+from pressroom.normalize import to_articles
 from pressroom.rank import RankedStory, rank_stories
 
 NEWS_WINDOW: Final = timedelta(days=1)
+_READING_WINDOW: Final = timedelta(days=7)
 
 _MAX_STORIES: Final = 30
-_MAX_WIRE: Final = 10
-_MAX_PER_SECTION: Final = 7
-_MAX_PER_PUBLISHER: Final = 4
-_MAX_WIRE_PER_PUBLISHER: Final = 1
-_MIN_SCORE: Final = 2.7
-_BANNER_NEWSROOMS: Final = 4
-_STANDARD_NEWSROOMS: Final = 2
+_MAX_PER_SECTION: Final = 8
+_MAX_PER_PUBLISHER: Final = 3
 
 
-def build_edition(articles: Sequence[Article], press_time: datetime) -> Edition:
-    ranked = rank_stories(group_articles(articles), press_time)
-    covered = [s for s in ranked if s.newsroom_count and s.score >= _MIN_SCORE]
-    # The wire holds what newsrooms missed: official posts and Hacker News finds.
-    missed = [s for s in ranked if not s.newsroom_count]
-    stories = _pick(covered, _MAX_STORIES, _MAX_PER_PUBLISHER, _MAX_PER_SECTION)
+def select_articles(
+    entries: Sequence[FeedEntry],
+    posts: Sequence[HackerNewsPost],
+    config: PaperConfig,
+    press_time: datetime,
+    printed: Set[str],
+) -> list[Article]:
+    """Return the news of the day, and engineering posts of the week that were not printed yet."""
+    since = press_time - NEWS_WINDOW
+    news = to_articles(entries, posts, config, since, press_time)
+    older = to_articles(entries, (), config, press_time - _READING_WINDOW, since)
+    # A post about how a system works is still useful after a few days. Other old news is not.
+    reading = [
+        article
+        for article in older
+        if article.section is Topic.ARCHITECTURE
+        and article.origin is Origin.OFFICIAL
+        and str(HttpUrl(article.url)) not in printed
+    ]
+    return news + reading
+
+
+def find_printed(editions: Iterable[Edition]) -> set[str]:
+    """Return the address of every article and project in these editions."""
+    printed: set[str] = set()
+    for edition in editions:
+        printed.update(str(project.url) for project in edition.projects)
+        for story in edition.stories:
+            printed.update(str(link.url) for link in (story.headline, *story.coverage))
+    return printed
+
+
+def build_edition(
+    articles: Sequence[Article],
+    alerts: tuple[Alert, ...],
+    projects: tuple[Project, ...],
+    press_time: datetime,
+) -> Edition:
+    stories = _pick(rank_stories(group_articles(articles), press_time))
     if not stories:
-        raise ValueError("No story is strong enough to print")
+        raise ValueError("There are no stories to print")
     return Edition(
         date=press_time.date(),
         built_at=press_time,
-        lead_style=_lead_style(stories[0]),
+        alerts=alerts,
         stories=tuple(map(_to_story, stories)),
-        wire=tuple(map(_to_story, _pick(missed, _MAX_WIRE, _MAX_WIRE_PER_PUBLISHER, _MAX_WIRE))),
+        projects=projects,
     )
 
 
-def build_live(articles: Sequence[Article], now: datetime) -> Live:
+def build_live(articles: Sequence[Article], alerts: tuple[Alert, ...], now: datetime) -> Live:
     ranked = rank_stories(group_articles(articles), now)
-    return Live(built_at=now, stories=tuple(map(_to_story, ranked)))
+    return Live(built_at=now, alerts=alerts, stories=tuple(map(_to_story, ranked)))
 
 
-def _pick(
-    ranked: Iterable[RankedStory], limit: int, per_publisher: int, per_section: int
-) -> list[RankedStory]:
+def _pick(ranked: Iterable[RankedStory]) -> list[RankedStory]:
     picked: list[RankedStory] = []
     publishers: Counter[str] = Counter()
-    sections: Counter[str] = Counter()
+    sections: Counter[Topic] = Counter()
     for story in ranked:
         lead = story.articles[0]
-        if publishers[lead.publisher] >= per_publisher or sections[lead.section] >= per_section:
+        if (
+            publishers[lead.publisher] >= _MAX_PER_PUBLISHER
+            or sections[lead.section] >= _MAX_PER_SECTION
+        ):
             continue
         picked.append(story)
         publishers[lead.publisher] += 1
         sections[lead.section] += 1
-        if len(picked) == limit:
+        if len(picked) == _MAX_STORIES:
             break
     return picked
-
-
-def _lead_style(story: RankedStory) -> LeadStyle:
-    if story.newsroom_count >= _BANNER_NEWSROOMS:
-        return LeadStyle.BANNER
-    if story.newsroom_count >= _STANDARD_NEWSROOMS:
-        return LeadStyle.STANDARD
-    return LeadStyle.NONE
 
 
 def _to_story(story: RankedStory) -> Story:

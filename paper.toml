@@ -2,7 +2,7 @@
 
 name = "Meghasandesam"
 tagline = "The Tech Newspaper"
-description = "Today's biggest tech stories, ranked by how many newsrooms cover them. No AI writes or ranks anything here."
+description = "What changed for developers today: what to fix, what launched and what to learn. No AI writes or ranks anything here."
 native_name = "మేఘసందేశం"
 name_meaning = "Telugu for “the message of the cloud”"
 url = "https://dineshkrishna9999.github.io/meghasandesam/"
@@ -12,66 +12,60 @@ repository = "https://github.com/dineshkrishna9999/meghasandesam"
 timezone = "Asia/Kolkata"
 press_hour = 6
 
-# A story goes to the first section with a matching keyword, so order matters.
-# Keywords match whole words. End one with * to match any ending.
+# Every story must help somebody who builds software. A headline with one of these words is dropped,
+# except when its source has a fixed section. Keywords match whole words. End one with * to match
+# any ending.
+ignore = [
+    "ipo", "funding", "raises", "valuation", "invest*", "billion", "stock", "stocks",
+    "shares", "revenue", "earnings", "acqui*", "merger", "layoff*", "lays off", "ceo", "court", "courts",
+    "lawsuit*", "sues", "sued", "judge", "congress", "testif*", "senat*", "lawmakers", "regulat*",
+    "antitrust", "tariff*", "trump", "election*", "police", "sentenced", "arrested", "pleads",
+    "iphone*", "ipad*", "headset*", "laptop*", "tv", "tvs", "playstation", "xbox",
+    "robot*", "spacex", "tesla", "satellite*", "patients", "hospital*", "bank*",
+    "insurance", "bitcoin", "crypto", "game", "games", "movie*", "podcast", "webinar", "newsletter",
+]
+
+# Without a fixed section, a story goes to the first section with a matching keyword.
 
 [[sections]]
-name = "Security"
+name = "Fix now"
 keywords = [
-    "breach*", "cyber*", "exfiltrat*", "hack", "hacks", "hacked", "hacker*", "ransomware",
-    "security flaw*", "vulnerab*", "malware", "phish*", "exploit*", "zero-day*", "zero day*",
-    "privacy", "fingerprinting", "intrusion*", "data collection", "stole", "spyware", "botnet*",
+    "vulnerab*", "zero-day*", "zero day*", "cve*", "malware", "malicious", "backdoor*",
+    "supply chain", "supply-chain", "exploit*", "rce", "remote code execution",
+    "privilege escalation", "gives you root", "flaw*", "credential*", "breached", "exfiltrat*", "compromise*",
+    "hijack*", "security release*", "secret*",
 ]
 
 [[sections]]
-name = "Policy"
+name = "Architecture"
 keywords = [
-    "court*", "regulat*", "lawsuit*", "sues", "sued", "congress", "testif*", "antitrust",
-    "commission", "legislation", "probe", "charges", "ruling", "judge", "appeal*", "sanction*",
-    "lawmakers", "parliament", "ban", "bans", "privacy policy",
-]
-
-[[sections]]
-name = "Developers"
-keywords = [
-    "github", "linux", "kernel", "glibc", "kubernetes", "node.js", "compiler*", "postgres*", "rust",
-    "python", "programming", "open source", "open-source", "developer*", "database*", "api", "apis",
-    "javascript", "typescript", "docker",
-]
-
-[[sections]]
-name = "Business"
-keywords = [
-    "ipo", "acqui*", "investment*", "million", "billion", "raises", "funding", "layoff*", "stock",
-    "merger", "revenue", "financing", "valuation",
+    "outage*", "postmortem", "post-mortem", "incident report", "re-architect*", "architecture",
+    "how we built", "scaling", "distributed",
 ]
 
 [[sections]]
 name = "AI"
 keywords = [
-    "ai", "claude", "openai", "anthropic", "gpt*", "gemini", "chatbot*", "llm", "llms", "copilot",
-    "deepmind",
+    "ai", "claude", "openai", "anthropic", "gpt*", "gemini", "gemma", "llm", "llms", "copilot",
+    "codex", "deepmind", "deepseek*", "qwen*", "llama*", "mistral*", "mcp", "open weights",
 ]
 
 [[sections]]
-name = "Hardware"
+name = "Releases"
 keywords = [
-    "iphone*", "android", "laptop*", "headset*", "console*", "pixel", "chip*", "nvidia",
-    "processor*", "smartphone*", "robot*", "satellite*", "spacex", "tesla", "gpu*", "cpu*",
-    "macbook*", "playstation", "quantum", "camera*", "television*",
+    "github", "gitlab", "git", "linux", "kernel", "kubernetes", "docker", "node.js", "npm", "deno",
+    "bun", "javascript", "typescript", "react", "python", "rust", "golang", "java", "kotlin",
+    "swift", "php", "postgres*", "mysql", "sqlite", "redis", "compiler*", "llvm", "gcc", "openssl",
+    "openssh", "wasm", "webassembly", "vs code", "aws", "azure", "terraform", "database*",
+    "programming language*",
 ]
 
 # kind:    "newsroom" counts towards a story's rank. "official" is a company or project blog.
+#          "releases" is a list of versions. Only new features are printed, for example 2.0 or 2.1.
 # site:    links to this address on Hacker News are credited to this source.
-# section: used when no keyword matches. Without it, an unmatched article is dropped.
-# use_images: set to false to never show pictures from this source.
+# section: everything from this source goes here. Without it, the keywords decide.
 # owner:   newsrooms with the same owner count once.
-
-[[sources]]
-name = "TechCrunch"
-url = "https://techcrunch.com/feed/"
-site = "techcrunch.com"
-kind = "newsroom"
+# use_images: set to false to never show pictures from this source.
 
 [[sources]]
 name = "The Verge"
@@ -84,19 +78,11 @@ name = "Ars Technica"
 url = "https://feeds.arstechnica.com/arstechnica/index"
 site = "arstechnica.com"
 kind = "newsroom"
-owner = "Condé Nast"
 
 [[sources]]
-name = "Wired"
-url = "https://www.wired.com/feed/rss"
-site = "wired.com"
-kind = "newsroom"
-owner = "Condé Nast"
-
-[[sources]]
-name = "MIT Technology Review"
-url = "https://www.technologyreview.com/feed/"
-site = "technologyreview.com"
+name = "TechCrunch"
+url = "https://techcrunch.com/feed/"
+site = "techcrunch.com"
 kind = "newsroom"
 
 [[sources]]
@@ -106,116 +92,71 @@ site = "theregister.com"
 kind = "newsroom"
 
 [[sources]]
-name = "BBC"
-url = "https://feeds.bbci.co.uk/news/technology/rss.xml"
-kind = "newsroom"
-
-[[sources]]
-name = "The New York Times"
-url = "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"
-site = "nytimes.com"
-kind = "newsroom"
-
-[[sources]]
-name = "CNBC"
-url = "https://www.cnbc.com/id/19854910/device/rss/rss.html"
-site = "cnbc.com"
-kind = "newsroom"
-section = "Business"
-
-[[sources]]
-name = "Engadget"
-url = "https://www.engadget.com/rss.xml"
-site = "engadget.com"
-kind = "newsroom"
-
-[[sources]]
-name = "404 Media"
-url = "https://www.404media.co/rss/"
-site = "404media.co"
-kind = "newsroom"
-
-[[sources]]
 name = "BleepingComputer"
 url = "https://www.bleepingcomputer.com/feed/"
 site = "bleepingcomputer.com"
 kind = "newsroom"
-section = "Security"
 
 [[sources]]
-name = "The Hindu"
-url = "https://www.thehindu.com/sci-tech/technology/feeder/default.rss"
+name = "The Hacker News"
+url = "https://feeds.feedburner.com/TheHackersNews"
+site = "thehackernews.com"
 kind = "newsroom"
 
 [[sources]]
-name = "InfoQ"
-url = "https://feed.infoq.com/"
+name = "SecurityWeek"
+url = "https://www.securityweek.com/feed/"
+site = "securityweek.com"
 kind = "newsroom"
-section = "Developers"
-
-[[sources]]
-name = "LWN"
-url = "https://lwn.net/headlines/rss"
-site = "lwn.net"
-kind = "newsroom"
-section = "Developers"
 
 [[sources]]
 name = "Krebs on Security"
 url = "https://krebsonsecurity.com/feed/"
 site = "krebsonsecurity.com"
 kind = "newsroom"
-section = "Security"
+
+[[sources]]
+name = "Socket"
+url = "https://socket.dev/api/blog/feed.atom"
+site = "socket.dev"
+kind = "newsroom"
+
+[[sources]]
+name = "StepSecurity"
+url = "https://www.stepsecurity.io/blog/rss.xml"
+site = "stepsecurity.io"
+kind = "newsroom"
+
+[[sources]]
+name = "Snyk"
+url = "https://snyk.io/blog/feed/"
+site = "snyk.io"
+kind = "newsroom"
+
+[[sources]]
+name = "The New Stack"
+url = "https://thenewstack.io/feed/"
+site = "thenewstack.io"
+kind = "newsroom"
+
+[[sources]]
+name = "LWN"
+url = "https://lwn.net/headlines/rss"
+site = "lwn.net"
+kind = "newsroom"
 
 [[sources]]
 name = "Phoronix"
 url = "https://www.phoronix.com/rss.php"
 site = "phoronix.com"
 kind = "newsroom"
-section = "Developers"
 
 [[sources]]
-name = "The New Stack"
-url = "https://thenewstack.io/feed/"
+name = "InfoQ"
+url = "https://feed.infoq.com/architecture-design/"
+site = "infoq.com"
 kind = "newsroom"
-section = "Developers"
-
-[[sources]]
-name = "SecurityWeek"
-url = "https://www.securityweek.com/feed/"
-kind = "newsroom"
-section = "Security"
-
-[[sources]]
-name = "Rest of World"
-url = "https://restofworld.org/feed/"
-site = "restofworld.org"
-kind = "newsroom"
-
-[[sources]]
-name = "Tech.eu"
-url = "https://tech.eu/feed/"
-kind = "newsroom"
-section = "Business"
-
-[[sources]]
-name = "SiliconANGLE"
-url = "https://siliconangle.com/feed/"
-site = "siliconangle.com"
-kind = "newsroom"
-
-[[sources]]
-name = "Data Center Dynamics"
-url = "https://www.datacenterdynamics.com/en/rss/"
-kind = "newsroom"
-section = "Hardware"
-
-[[sources]]
-name = "Tom's Hardware"
-url = "https://www.tomshardware.com/feeds/all"
-site = "tomshardware.com"
-kind = "newsroom"
-section = "Hardware"
+section = "Architecture"
 
 [[sources]]
 name = "OpenAI"
@@ -225,101 +166,335 @@ kind = "official"
 section = "AI"
 
 [[sources]]
+name = "Google DeepMind"
+url = "https://deepmind.google/blog/rss.xml"
+site = "deepmind.google"
+kind = "official"
+section = "AI"
+
+[[sources]]
 name = "Google"
 url = "https://blog.google/technology/ai/rss/"
 site = "blog.google"
+kind = "official"
+
+[[sources]]
+name = "Mistral AI"
+url = "https://mistral.ai/rss.xml"
+site = "mistral.ai"
+kind = "official"
+section = "AI"
+
+[[sources]]
+name = "Hugging Face"
+url = "https://huggingface.co/blog/feed.xml"
+site = "huggingface.co"
 kind = "official"
 section = "AI"
 
 [[sources]]
 name = "GitHub"
 url = "https://github.blog/changelog/feed/"
-site = "github.blog"
 kind = "official"
-section = "Developers"
-
-[[sources]]
-name = "Cloudflare"
-url = "https://blog.cloudflare.com/rss/"
-site = "blog.cloudflare.com"
-kind = "official"
-section = "Developers"
-
-[[sources]]
-name = "Rust"
-url = "https://blog.rust-lang.org/feed.xml"
-site = "blog.rust-lang.org"
-kind = "official"
-section = "Developers"
+section = "Releases"
 
 [[sources]]
 name = "Python"
 url = "https://blog.python.org/feeds/posts/default"
+site = "python.org"
 kind = "official"
-section = "Developers"
+section = "Releases"
 
 [[sources]]
-name = "Kubernetes"
-url = "https://kubernetes.io/feed.xml"
-site = "kubernetes.io"
+name = "TypeScript"
+url = "https://devblogs.microsoft.com/typescript/feed/"
 kind = "official"
-section = "Developers"
+section = "Releases"
 
 [[sources]]
-name = "CISA"
-url = "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+name = ".NET"
+url = "https://devblogs.microsoft.com/dotnet/feed/"
 kind = "official"
-section = "Security"
-
-[[sources]]
-name = "Node.js"
-url = "https://github.com/nodejs/node/releases.atom"
-kind = "official"
-section = "Developers"
+section = "Releases"
 
 [[sources]]
 name = "Go"
 url = "https://go.dev/blog/feed.atom"
 site = "go.dev"
 kind = "official"
-section = "Developers"
+section = "Releases"
+
+[[sources]]
+name = "Rust"
+url = "https://blog.rust-lang.org/feed.xml"
+site = "blog.rust-lang.org"
+kind = "official"
+section = "Releases"
+
+[[sources]]
+name = "React"
+url = "https://react.dev/rss.xml"
+site = "react.dev"
+kind = "official"
+section = "Releases"
+
+[[sources]]
+name = "Kubernetes"
+url = "https://kubernetes.io/feed.xml"
+site = "kubernetes.io"
+kind = "official"
+section = "Releases"
 
 [[sources]]
 name = "PostgreSQL"
 url = "https://www.postgresql.org/news.rss"
 site = "postgresql.org"
 kind = "official"
-section = "Developers"
+section = "Releases"
 
 [[sources]]
-name = "Mozilla"
-url = "https://blog.mozilla.org/en/feed/"
-site = "blog.mozilla.org"
+name = "Spring"
+url = "https://spring.io/blog.atom"
+site = "spring.io"
 kind = "official"
-section = "Developers"
+section = "Releases"
 
 [[sources]]
 name = "AWS"
 url = "https://aws.amazon.com/blogs/aws/feed/"
+site = "aws.amazon.com"
 kind = "official"
-section = "Developers"
+section = "Releases"
 
 [[sources]]
-name = "Docker"
-url = "https://www.docker.com/blog/feed/"
-kind = "official"
-section = "Developers"
+name = "VS Code"
+url = "https://code.visualstudio.com/feed.xml"
+site = "code.visualstudio.com"
+kind = "releases"
+section = "Releases"
 
 [[sources]]
-name = "EFF"
-url = "https://www.eff.org/rss/updates.xml"
-site = "eff.org"
+name = "Chrome for Developers"
+url = "https://developer.chrome.com/static/blog/feed.xml"
+site = "developer.chrome.com"
 kind = "official"
-section = "Policy"
+section = "Releases"
 
 [[sources]]
-name = "Apple"
-url = "https://www.apple.com/newsroom/rss-feed.rss"
-site = "apple.com"
+name = "Android Developers"
+url = "https://android-developers.googleblog.com/feeds/posts/default"
+site = "android-developers.googleblog.com"
 kind = "official"
-section = "Hardware"
+section = "Releases"
+
+[[sources]]
+name = "Node.js"
+url = "https://nodejs.org/en/feed/releases.xml"
+site = "nodejs.org"
+kind = "releases"
+
+[[sources]]
+name = "Bun"
+url = "https://github.com/oven-sh/bun/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Deno"
+url = "https://github.com/denoland/deno/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Vue"
+url = "https://github.com/vuejs/core/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Angular"
+url = "https://github.com/angular/angular/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Svelte"
+url = "https://github.com/sveltejs/svelte/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Vite"
+url = "https://github.com/vitejs/vite/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "React Native"
+url = "https://github.com/facebook/react-native/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Django"
+url = "https://github.com/django/django/tags.atom"
+kind = "releases"
+
+[[sources]]
+name = "FastAPI"
+url = "https://github.com/fastapi/fastapi/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Rails"
+url = "https://github.com/rails/rails/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Laravel"
+url = "https://github.com/laravel/framework/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Spring Boot"
+url = "https://github.com/spring-projects/spring-boot/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Transformers"
+url = "https://github.com/huggingface/transformers/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "vLLM"
+url = "https://github.com/vllm-project/vllm/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Ollama"
+url = "https://github.com/ollama/ollama/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Playwright"
+url = "https://github.com/microsoft/playwright/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "uv"
+url = "https://github.com/astral-sh/uv/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Git"
+url = "https://github.com/git/git/tags.atom"
+kind = "releases"
+
+[[sources]]
+name = "Docker Engine"
+url = "https://github.com/moby/moby/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Terraform"
+url = "https://github.com/hashicorp/terraform/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Redis"
+url = "https://github.com/redis/redis/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Grafana"
+url = "https://github.com/grafana/grafana/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Cloudflare"
+url = "https://blog.cloudflare.com/rss/"
+site = "blog.cloudflare.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "GitHub Engineering"
+url = "https://github.blog/engineering/feed/"
+site = "github.blog"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Netflix"
+url = "https://netflixtechblog.com/feed"
+site = "netflixtechblog.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Meta Engineering"
+url = "https://engineering.fb.com/feed/"
+site = "engineering.fb.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Slack Engineering"
+url = "https://slack.engineering/feed/"
+site = "slack.engineering"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Shopify Engineering"
+url = "https://shopify.engineering/blog.atom"
+site = "shopify.engineering"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Dropbox"
+url = "https://dropbox.tech/feed"
+site = "dropbox.tech"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Spotify Engineering"
+url = "https://engineering.atspotify.com/feed/"
+site = "engineering.atspotify.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Airbnb Engineering"
+url = "https://medium.com/feed/airbnb-engineering"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "PlanetScale"
+url = "https://planetscale.com/blog/feed.atom"
+site = "planetscale.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "AWS Architecture"
+url = "https://aws.amazon.com/blogs/architecture/feed/"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "All Things Distributed"
+url = "https://www.allthingsdistributed.com/atom.xml"
+site = "allthingsdistributed.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "ByteByteGo"
+url = "https://blog.bytebytego.com/feed"
+site = "blog.bytebytego.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Martin Fowler"
+url = "https://martinfowler.com/feed.atom"
+site = "martinfowler.com"
+kind = "official"
+section = "Architecture"
