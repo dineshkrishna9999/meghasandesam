@@ -15,6 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -28,7 +29,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          uv run --locked --no-dev pressroom
+          if ! uv run --locked --no-dev pressroom; then
+            echo "::warning::News refresh failed. Retrying in one minute."
+            sleep 60
+            uv run --locked --no-dev pressroom
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add editions
