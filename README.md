@@ -1,6 +1,10 @@
-# pressroom
+# Meghasandesam
 
-A daily tech newspaper, built from public feeds. No AI. No accounts. No tracking.
+**The Tech Newspaper.** One front page a day, built from public feeds. No AI. No accounts. No
+tracking.
+
+*Meghasandesam* (మేఘసందేశం) is Telugu for "the message of the cloud". Say it
+*may-gha-san-day-sham*.
 
 It reads 40 sources and Hacker News, joins articles about the same event, and ranks each story by
 how many independent newsrooms cover it. Every headline is the publisher's own and links to the
