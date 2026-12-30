@@ -2,8 +2,9 @@ name: Publish
 
 on:
   schedule:
-    # GitHub delays jobs that start on the hour, so this one does not.
-    - cron: "17 7 * * *"
+    # Updates the live page. The first run after the press hour also prints the paper.
+    # GitHub delays jobs that start on the hour, so these do not.
+    - cron: "5,35 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,18 +19,18 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A queued run must see the paper that the run before it printed.
+          ref: main
 
       - uses: astral-sh/setup-uv@v10.4.2
-        if: github.event_name != 'push'
-      - name: Print today's edition
-        if: github.event_name != 'push'
+      - name: Update the news
         run: |
           uv run --locked --no-dev pressroom
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add editions
-          git diff --cached --quiet || git commit -m "chore - print the $(date -u +%F) edition"
-          git push
+          git diff --cached --quiet || (git commit -m "chore - print a new edition" && git push)
 
       - uses: actions/setup-node@v7
         with:
