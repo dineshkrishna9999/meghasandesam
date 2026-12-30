@@ -133,6 +133,17 @@ def test_top_ten_leaves_room_for_more_than_two_topics(make_article: MakeArticle)
     assert top_ten_topics[Topic.RELEASES] == 2
     assert Counter(story.section for story in edition.stories)[Topic.FIX_NOW] == 6
 
+    engineering = make_article("Inside a distributed database", "Lab", section=Topic.ARCHITECTURE)
+    balanced = build_edition([*security, *ai, *releases, engineering], (), (), NOW)
+    assert Counter(story.section for story in balanced.stories[:10]) == {
+        Topic.FIX_NOW: 3,
+        Topic.AI: 3,
+        Topic.RELEASES: 3,
+        Topic.ARCHITECTURE: 1,
+    }
+    assert balanced.stories[0] == edition.stories[0]
+    assert len(balanced.stories) == len(edition.stories) + 1
+
 
 def test_live_keeps_every_story(make_article: MakeArticle) -> None:
     subjects = ("Oracle", "Citrix", "Adobe", "Zoom", "Slack", "Dell")

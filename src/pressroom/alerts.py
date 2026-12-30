@@ -2,7 +2,7 @@
 
 import asyncio
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -115,7 +115,16 @@ def build_alerts(
     chosen: dict[HttpUrl, Alert] = {}
     for alert in sorted(filter(_is_important, alerts), key=_importance, reverse=True):
         chosen.setdefault(alert.url, alert)
-    return tuple(chosen.values())[:_MAX_ALERTS]
+    # Give each ecosystem a turn within the same risk tier, never ahead of higher risk.
+    seen: Counter[tuple[bool, bool, int, str]] = Counter()
+    ordered = []
+    for item in chosen.values():
+        tier = _importance(item)[:3]
+        key = (*tier, item.ecosystem)
+        ordered.append((tier, -seen[key], item))
+        seen[key] += 1
+    ordered.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    return tuple(row[2] for row in ordered[:_MAX_ALERTS])
 
 
 def _to_alert(problems: Sequence[_Problem], weekly_downloads: int | None) -> Alert:
@@ -148,10 +157,10 @@ def _is_important(alert: Alert) -> bool:
     )
 
 
-def _importance(alert: Alert) -> tuple[bool, bool, bool, int, int]:
+def _importance(alert: Alert) -> tuple[bool, bool, int, int]:
     severity = _SEVERITIES.index(alert.severity)
     downloads = alert.weekly_downloads or 0
-    return alert.is_exploited, alert.is_malware, downloads > 0, severity, downloads
+    return alert.is_exploited, alert.is_malware, severity, downloads
 
 
 def _version_key(version: str) -> list[int]:

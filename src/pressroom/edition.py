@@ -109,14 +109,23 @@ def _pick(ranked: Iterable[RankedStory]) -> list[RankedStory]:
         sections[lead.section] += 1
 
     all_ranked = list(ranked)
-    for index, story in enumerate(all_ranked):
-        if len(picked) == _TOP_STORIES:
-            deferred.extend(all_ranked[index:])
-            break
-        if can_add(story, _MAX_TOP_PER_SECTION):
+    # With all four desks represented, leave room for at least one from each.
+    topics = {story.articles[0].section for story in all_ranked}
+    limit = 3 if len(topics) >= 4 else _MAX_TOP_PER_SECTION
+    for story in all_ranked:
+        if len(picked) < _TOP_STORIES and can_add(story, limit):
             add(story)
         elif can_add(story, _MAX_PER_SECTION):
             deferred.append(story)
+
+    if limit < _MAX_TOP_PER_SECTION and len(picked) < _TOP_STORIES:
+        remaining = []
+        for story in deferred:
+            if len(picked) < _TOP_STORIES and can_add(story, _MAX_TOP_PER_SECTION):
+                add(story)
+            else:
+                remaining.append(story)
+        deferred = remaining
 
     for story in deferred:
         if len(picked) == _MAX_STORIES:

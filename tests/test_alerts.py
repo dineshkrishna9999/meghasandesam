@@ -67,3 +67,16 @@ def test_without_a_download_count_only_critical_problems_are_shown() -> None:
         *parse_advisory(_advisory("unknown", "1.0", kind="malware", severity="critical", number=3)),
     ]
     assert [alert.package for alert in build_alerts(problems, {})] == ["a:b"]
+
+
+def test_popular_npm_packages_do_not_bury_other_ecosystems() -> None:
+    problems = [parse_advisory(_advisory(f"lib{i}", "2.0", number=i))[0] for i in range(8)]
+    problems.extend(parse_advisory(_advisory("py", "3", ecosystem="pip", number=8)))
+    problems.extend(
+        parse_advisory(_advisory("j:core", "2", ecosystem="maven", severity="critical", number=9))
+    )
+    downloads = {("npm", f"lib{i}"): POPULAR + i for i in range(8)}
+    downloads["pip", "py"] = 1_500_000
+    alerts = build_alerts(problems, downloads)
+    assert len(alerts) == 8
+    assert [alert.package for alert in alerts[:4]] == ["j:core", "lib7", "py", "lib6"]
