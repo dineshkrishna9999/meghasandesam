@@ -1,0 +1,44 @@
+[project]
+name = "pressroom"
+version = "0.1.0"
+description = "Builds a daily tech newspaper from public feeds. No AI."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "feedparser>=6.0",
+    "httpx>=0.28",
+    "pydantic>=2.10",
+    "scikit-learn>=1.6",
+]
+
+[project.scripts]
+pressroom = "pressroom.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.14", "pytest>=8.3", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# Long word lists are easier to read and edit as one string.
+ignore = ["SIM905"]
+
+[tool.mypy]
+strict = true
+packages = ["pressroom"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["feedparser.*", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
