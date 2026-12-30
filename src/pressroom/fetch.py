@@ -1,0 +1,123 @@
+import asyncio
+import calendar
+import logging
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Any, Final
+
+import feedparser
+import httpx
+
+from pressroom.config import Source
+
+_LOGGER = logging.getLogger(__name__)
+
+_HN_SEARCH_URL: Final = "https://hn.algolia.com/api/v1/search"
+_HN_ITEM_URL: Final = "https://news.ycombinator.com/item?id="
+_HN_MIN_POINTS: Final = 40
+_HN_MAX_POSTS: Final = 200
+_MAX_CONNECTIONS: Final = 10
+_TIMEOUT_SECONDS: Final = 20
+_USER_AGENT: Final = "pressroom/0.1 (daily feed reader)"
+# Below this share of working feeds, publisher counts are misleading.
+_MIN_WORKING_SHARE: Final = 0.6
+
+
+@dataclass(frozen=True, slots=True)
+class FeedEntry:
+    source: Source
+    title: str
+    url: str
+    published_at: datetime
+    summary: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class HackerNewsPost:
+    title: str
+    url: str
+    published_at: datetime
+    points: int
+    discussion_url: str
+
+
+def create_client() -> httpx.AsyncClient:
+    return httpx.AsyncClient(
+        # Waiting for a free connection must not count as a slow feed.
+        timeout=httpx.Timeout(_TIMEOUT_SECONDS, pool=None),
+        follow_redirects=True,
+        headers={"User-Agent": _USER_AGENT},
+        limits=httpx.Limits(max_connections=_MAX_CONNECTIONS),
+    )
+
+
+async def fetch_all(
+    client: httpx.AsyncClient, sources: Sequence[Source], since: datetime
+) -> tuple[list[FeedEntry], list[HackerNewsPost]]:
+    feeds, posts = await asyncio.gather(
+        asyncio.gather(*(_fetch_feed(client, source) for source in sources)),
+        _fetch_hacker_news(client, since),
+    )
+    working = sum(bool(feed) for feed in feeds)
+    _LOGGER.info("%d of %d feeds returned entries", working, len(sources))
+    if working < len(sources) * _MIN_WORKING_SHARE:
+        raise RuntimeError(f"Only {working} of {len(sources)} feeds returned entries")
+    return [entry for feed in feeds for entry in feed], posts
+
+
+def parse_feed(source: Source, content: bytes) -> list[FeedEntry]:
+    entries = (_parse_entry(source, item) for item in feedparser.parse(content).entries)
+    return [entry for entry in entries if entry]
+
+
+async def _fetch_feed(client: httpx.AsyncClient, source: Source) -> list[FeedEntry]:
+    try:
+        response = await client.get(str(source.url))
+        response.raise_for_status()
+    except httpx.HTTPError as error:
+        _LOGGER.warning("Skipped %s: %r", source.name, error)
+        return []
+    return parse_feed(source, response.content)
+
+
+async def _fetch_hacker_news(client: httpx.AsyncClient, since: datetime) -> list[HackerNewsPost]:
+    params = {
+        "tags": "story",
+        "numericFilters": f"created_at_i>{int(since.timestamp())},points>={_HN_MIN_POINTS}",
+        "hitsPerPage": str(_HN_MAX_POSTS),
+    }
+    try:
+        response = await client.get(_HN_SEARCH_URL, params=params)
+        response.raise_for_status()
+    except httpx.HTTPError as error:
+        _LOGGER.warning("Skipped Hacker News: %r", error)
+        return []
+    return [
+        HackerNewsPost(
+            title=hit["title"],
+            url=hit["url"],
+            published_at=datetime.fromtimestamp(hit["created_at_i"], UTC),
+            points=hit["points"],
+            discussion_url=f"{_HN_ITEM_URL}{hit['objectID']}",
+        )
+        for hit in response.json()["hits"]
+        if hit.get("title") and _is_web_url(hit.get("url"))
+    ]
+
+
+def _parse_entry(source: Source, item: Any) -> FeedEntry | None:
+    published = item.get("published_parsed") or item.get("updated_parsed")
+    if not (published and item.get("title") and _is_web_url(item.get("link"))):
+        return None
+    return FeedEntry(
+        source=source,
+        title=item.title,
+        url=item.link,
+        published_at=datetime.fromtimestamp(calendar.timegm(published), UTC),
+        summary=item.get("summary", ""),
+    )
+
+
+def _is_web_url(url: str | None) -> bool:
+    return bool(url) and str(url).startswith(("https://", "http://"))
