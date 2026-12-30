@@ -16,13 +16,15 @@ press_hour = 6
 # except when its source has a fixed section. Keywords match whole words. End one with * to match
 # any ending.
 ignore = [
-    "ipo", "funding", "raises", "valuation", "invest*", "billion", "stock", "stocks",
-    "shares", "revenue", "earnings", "acqui*", "merger", "layoff*", "lays off", "ceo", "court", "courts",
-    "lawsuit*", "sues", "sued", "judge", "congress", "testif*", "senat*", "lawmakers", "regulat*",
-    "antitrust", "tariff*", "trump", "election*", "police", "sentenced", "arrested", "pleads",
-    "iphone*", "ipad*", "headset*", "laptop*", "tv", "tvs", "playstation", "xbox",
-    "robot*", "spacex", "tesla", "satellite*", "patients", "hospital*", "bank*",
-    "insurance", "bitcoin", "crypto", "game", "games", "movie*", "podcast", "webinar", "newsletter",
+    "ipo", "funding", "raises", "valuation", "investor*", "investment*", "invests", "invested",
+    "billion", "stock", "stocks", "shares", "revenue", "earnings", "acqui*", "merger", "layoff*",
+    "lays off", "ceo", "court", "courts", "lawsuit*", "sues", "sued", "judge", "congress",
+    "testif*", "senat*", "lawmakers", "regulat*", "antitrust", "tariff*", "trump", "election*",
+    "police", "sentenced", "arrested", "pleads", "iphone*", "ipad*", "pixel ai", "pixel phone*",
+    "pixel watch*", "airpods", "smartwatch*", "headset*", "laptop*", "tv",
+    "tvs", "playstation", "xbox", "robot*", "spacex", "tesla", "satellite*", "patients",
+    "hospital*", "bank*", "insurance", "bitcoin", "crypto", "game", "games", "movie*", "podcast",
+    "webinar", "newsletter",
 ]
 
 # Without a fixed section, a story goes to the first section with a matching keyword.
@@ -32,15 +34,18 @@ name = "Fix now"
 keywords = [
     "vulnerab*", "zero-day*", "zero day*", "cve*", "malware", "malicious", "backdoor*",
     "supply chain", "supply-chain", "exploit*", "rce", "remote code execution",
-    "privilege escalation", "gives you root", "flaw*", "credential*", "breached", "exfiltrat*", "compromise*",
-    "hijack*", "security release*", "secret*",
+    "privilege escalation", "gives you root", "flaw*", "credential*", "breached", "exfiltrat*",
+    "compromise*", "hijack*", "security release*", "secret*", "trojan*", "stealer*", "rat",
+    "signing key*", "auth bypass", "authentication bypass", "actively exploited", "hack",
 ]
 
 [[sections]]
 name = "Architecture"
 keywords = [
     "outage*", "postmortem", "post-mortem", "incident report", "re-architect*", "architecture",
-    "how we built", "scaling", "distributed",
+    "how we built", "scaling", "distributed", "downtime", "root cause", "failover", "bgp", "dns",
+    "tls", "observability", "opentelemetry", "sre", "zero-trust", "latency", "throughput",
+    "migration", "self-hosted", "on-prem*",
 ]
 
 [[sections]]
@@ -57,7 +62,9 @@ keywords = [
     "bun", "javascript", "typescript", "react", "python", "rust", "golang", "java", "kotlin",
     "swift", "php", "postgres*", "mysql", "sqlite", "redis", "compiler*", "llvm", "gcc", "openssl",
     "openssh", "wasm", "webassembly", "vs code", "aws", "azure", "terraform", "database*",
-    "programming language*",
+    "programming language*", "ubuntu", "debian", "red hat", "rhel", "fedora", "systemd", "nginx",
+    "caddy", "envoy", "ansible", "opentofu", "helm", "prometheus", "grafana", "proxmox",
+    "wireguard", "tailscale", "cloudflare",
 ]
 
 # kind:    "newsroom" counts towards a story's rank. "official" is a company or project blog.
@@ -404,6 +411,44 @@ url = "https://github.com/grafana/grafana/releases.atom"
 kind = "releases"
 
 [[sources]]
+name = "OpenTofu"
+url = "https://github.com/opentofu/opentofu/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Prometheus"
+url = "https://github.com/prometheus/prometheus/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Ansible"
+url = "https://github.com/ansible/ansible/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Helm"
+url = "https://github.com/helm/helm/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "Caddy"
+url = "https://github.com/caddyserver/caddy/releases.atom"
+kind = "releases"
+
+[[sources]]
+name = "GitLab"
+url = "https://about.gitlab.com/atom.xml"
+site = "about.gitlab.com"
+kind = "official"
+section = "Releases"
+
+[[sources]]
+name = "Ubuntu"
+url = "https://ubuntu.com/blog/feed"
+site = "ubuntu.com"
+kind = "official"
+
+[[sources]]
 name = "Cloudflare"
 url = "https://blog.cloudflare.com/rss/"
 site = "blog.cloudflare.com"
@@ -496,5 +541,33 @@ section = "Architecture"
 name = "Martin Fowler"
 url = "https://martinfowler.com/feed.atom"
 site = "martinfowler.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Tailscale"
+url = "https://tailscale.com/blog/index.xml"
+site = "tailscale.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Grafana Labs"
+url = "https://grafana.com/blog/index.xml"
+site = "grafana.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Stripe Engineering"
+url = "https://stripe.com/blog/feed.rss"
+site = "stripe.com"
+kind = "official"
+section = "Architecture"
+
+[[sources]]
+name = "Fly.io"
+url = "https://fly.io/blog/feed.xml"
+site = "fly.io"
 kind = "official"
 section = "Architecture"

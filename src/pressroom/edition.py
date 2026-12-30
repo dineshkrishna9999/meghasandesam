@@ -29,6 +29,9 @@ _READING_WINDOW: Final = timedelta(days=7)
 _MAX_STORIES: Final = 30
 _MAX_PER_SECTION: Final = 8
 _MAX_PER_PUBLISHER: Final = 3
+# Keep one topic from taking over the top of the front page when other news exists.
+_TOP_STORIES: Final = 10
+_MAX_TOP_PER_SECTION: Final = 4
 
 
 def select_articles(
@@ -88,20 +91,39 @@ def build_live(articles: Sequence[Article], alerts: tuple[Alert, ...], now: date
 
 def _pick(ranked: Iterable[RankedStory]) -> list[RankedStory]:
     picked: list[RankedStory] = []
+    deferred: list[RankedStory] = []
     publishers: Counter[str] = Counter()
     sections: Counter[Topic] = Counter()
-    for story in ranked:
+
+    def can_add(story: RankedStory, section_limit: int) -> bool:
         lead = story.articles[0]
-        if (
-            publishers[lead.publisher] >= _MAX_PER_PUBLISHER
-            or sections[lead.section] >= _MAX_PER_SECTION
-        ):
-            continue
+        return (
+            publishers[lead.publisher] < _MAX_PER_PUBLISHER
+            and sections[lead.section] < section_limit
+        )
+
+    def add(story: RankedStory) -> None:
+        lead = story.articles[0]
         picked.append(story)
         publishers[lead.publisher] += 1
         sections[lead.section] += 1
+
+    all_ranked = list(ranked)
+    for index, story in enumerate(all_ranked):
+        if len(picked) == _TOP_STORIES:
+            deferred.extend(all_ranked[index:])
+            break
+        if can_add(story, _MAX_TOP_PER_SECTION):
+            add(story)
+        elif can_add(story, _MAX_PER_SECTION):
+            deferred.append(story)
+
+    for story in deferred:
         if len(picked) == _MAX_STORIES:
             break
+        if can_add(story, _MAX_PER_SECTION):
+            add(story)
+
     return picked
 
 
@@ -120,8 +142,14 @@ def _to_story(story: RankedStory) -> Story:
     )
 
 
-def _find_image(articles: Iterable[Article]) -> Image | None:
-    for article in articles:
+def _find_image(articles: Sequence[Article]) -> Image | None:
+    # Prefer the lead publisher or an official post before secondary coverage banners.
+    ordered = [
+        *articles[:1],
+        *(article for article in articles[1:] if article.origin is Origin.OFFICIAL),
+        *(article for article in articles[1:] if article.origin is not Origin.OFFICIAL),
+    ]
+    for article in ordered:
         if article.image_url:
             return Image(
                 url=HttpUrl(article.image_url),

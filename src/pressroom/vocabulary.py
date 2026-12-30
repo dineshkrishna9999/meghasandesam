@@ -10,6 +10,7 @@ _NOT_NEWS: Final = re.compile(
             r"\b(?:deals?|coupons?|promo codes?|sale|shopping|review|ranked|we tested)\b",
             r"\b(?:round.?up|year.in.review|year.ender|biggest announcements|news we announced)\b",
             r"^\[\$\]|stocks are |% off|\bof 20\d\d\b|\bvs\b|\((?:19|20)\d\d\)$",
+            r"\bbecame a reality in 20\d\d\b|\bcould be\b|\bhack week\b",
             r"^(?:how to|how long|best|the best|why|what|guide|a guide|check if|i|my) ",
             r"^(?:show|ask|tell) hn|^the \d+ (?:top|best) |^security updates for ",
         )

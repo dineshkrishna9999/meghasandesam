@@ -8,11 +8,14 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, Final
+from urllib.parse import urljoin
 
 import feedparser
 import httpx
+from pydantic import HttpUrl, ValidationError
 
-from pressroom.config import Source
+from pressroom.config import Source, SourceKind
+from pressroom.models import Image, Link, Origin, Story
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -24,7 +27,25 @@ _HN_MIN_POINTS: Final = 40
 _HN_MAX_POSTS: Final = 200
 _MAX_CONNECTIONS: Final = 16
 _TIMEOUT_SECONDS: Final = 20
+_IMAGE_TIMEOUT_SECONDS: Final = 8
+_HEAD_BYTES: Final = 65_536
 _INLINE_IMAGE: Final = re.compile(r'<img[^>]+src="([^"]+)"', re.IGNORECASE)
+_META_TAG: Final = re.compile(r"<meta\b[^>]+>", re.IGNORECASE)
+_META_ATTR: Final = re.compile(r"""(\w[\w:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+_META_IMAGE_KEYS: Final = frozenset(
+    {
+        "og:image",
+        "og:image:url",
+        "og:image:secure_url",
+        "twitter:image",
+        "twitter:image:src",
+    }
+)
+_BAD_IMAGE: Final = re.compile(
+    r"(?:avatar|gravatar|favicon|pixel|tracker|spacer|1x1|feedburner|badge|emoji"
+    r"|default[-_](?:og|share)|opengraph\.githubassets\.com|\.svg(?:$|\?)|\.ico(?:$|\?))",
+    re.IGNORECASE,
+)
 _USER_AGENT: Final = "pressroom/0.1 (feed reader)"
 # Below this share of working feeds, publisher counts are misleading.
 _MIN_WORKING_SHARE: Final = 0.6
@@ -151,8 +172,91 @@ def _find_image(item: Any) -> str | None:
     ]
     # Browsers block http pictures on an https page.
     return next(
-        (html.unescape(url) for url in candidates if url and url.startswith("https://")), None
+        (
+            unescaped
+            for url in candidates
+            if url and _is_usable_image(unescaped := html.unescape(url))
+        ),
+        None,
     )
+
+
+async def enrich_story_images(
+    client: httpx.AsyncClient, stories: Sequence[Story], sources: Sequence[Source]
+) -> tuple[Story, ...]:
+    """Fill missing or secondary story pictures from the lead or official article page."""
+    source_by_name = {source.name: source for source in sources}
+    enriched = await asyncio.gather(
+        *(_enrich_story_image(client, story, source_by_name) for story in stories)
+    )
+    return tuple(enriched)
+
+
+async def fetch_page_image(client: httpx.AsyncClient, url: str) -> str | None:
+    """Read the preview picture from the top of an article page."""
+    chunks: list[bytes] = []
+    size = 0
+    try:
+        async with client.stream("GET", url, timeout=_IMAGE_TIMEOUT_SECONDS) as response:
+            response.raise_for_status()
+            if "html" not in response.headers.get("content-type", "").casefold():
+                return None
+            async for chunk in response.aiter_bytes():
+                chunks.append(chunk)
+                size += len(chunk)
+                if b"</head>" in chunk.lower() or size >= _HEAD_BYTES:
+                    break
+            base_url = str(response.url)
+    except httpx.HTTPError:
+        return None
+    markup = b"".join(chunks).decode("utf-8", errors="ignore")
+    return _extract_meta_image(markup, base_url)
+
+
+async def _enrich_story_image(
+    client: httpx.AsyncClient, story: Story, source_by_name: Mapping[str, Source]
+) -> Story:
+    if story.image is not None and story.image.publisher == story.headline.publisher:
+        return story
+    candidates = [
+        story.headline,
+        *(link for link in story.coverage if link.origin is Origin.OFFICIAL),
+    ]
+    for link in candidates:
+        if not _allows_page_image(link, source_by_name):
+            continue
+        found = await fetch_page_image(client, str(link.url))
+        if not found:
+            continue
+        try:
+            image = Image(url=HttpUrl(found), publisher=link.publisher, article_url=link.url)
+            return story.model_copy(update={"image": image})
+        except ValidationError:
+            continue
+    return story
+
+
+def _allows_page_image(link: Link, source_by_name: Mapping[str, Source]) -> bool:
+    source = source_by_name.get(link.publisher)
+    if source is not None:
+        return source.use_images and source.kind is not SourceKind.RELEASES
+    return True
+
+
+def _extract_meta_image(markup: str, base_url: str) -> str | None:
+    for tag in _META_TAG.findall(markup):
+        attrs = {key.casefold(): (v1 or v2) for key, v1, v2 in _META_ATTR.findall(tag)}
+        key = (attrs.get("property") or attrs.get("name") or "").casefold()
+        content = attrs.get("content", "").strip()
+        if key in _META_IMAGE_KEYS and content:
+            resolved = urljoin(base_url, html.unescape(content))
+            if _is_usable_image(resolved):
+                return resolved
+    return None
+
+
+def _is_usable_image(url: str) -> bool:
+    return url.startswith("https://") and _BAD_IMAGE.search(url) is None
 
 
 def _width(media: Any) -> int:

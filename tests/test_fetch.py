@@ -1,4 +1,5 @@
 import asyncio
+from dataclasses import replace
 from datetime import UTC, datetime
 
 import httpx
@@ -6,7 +7,8 @@ import pytest
 from conftest import NOW
 
 from pressroom.config import PaperConfig
-from pressroom.fetch import fetch_all, parse_feed
+from pressroom.edition import build_edition
+from pressroom.fetch import enrich_story_images, fetch_all, parse_feed
 
 FEED = b"""<rss version="2.0"><channel>
 <item><title>Rust 2.0 released</title><link>https://example.com/rust</link>
@@ -78,3 +80,38 @@ def test_picture_comes_from_the_feed(
 async def _fetch(config: PaperConfig, respond):  # type: ignore[no-untyped-def]
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
         return await fetch_all(client, config.sources, NOW)
+
+
+def test_enrich_story_images_prefers_lead_page_preview_and_skips_avatars(
+    config: PaperConfig,
+    make_article,  # type: ignore[no-untyped-def]
+) -> None:
+    lead = replace(
+        make_article("The Verge reports Claude device flaw", "The Verge"),
+        url="https://theverge.com/a",
+    )
+    secondary = replace(
+        make_article("Claude flaw", "The Hacker News"),
+        url="https://thehackernews.com/a",
+        image_url="https://thn.com/s.jpg",
+    )
+    other = make_article("The Verge reports Claude device flaw today", "Ars Technica")
+    edition = build_edition([lead, secondary, other], (), (), NOW)
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        html = (
+            b"<html><head>"
+            b'<meta property="og:image" content="https://a.com/avatar.png">'
+            b'<meta content="/hero.jpg" property="og:image">'
+            b"</head></html>"
+        )
+        return httpx.Response(200, headers={"content-type": "text/html"}, content=html)
+
+    async def run() -> tuple:  # type: ignore[type-arg]
+        async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+            return await enrich_story_images(client, edition.stories, config.sources)
+
+    (story,) = asyncio.run(run())
+    assert story.image is not None
+    assert str(story.image.url) == "https://theverge.com/hero.jpg"
+    assert story.image.publisher == "The Verge"

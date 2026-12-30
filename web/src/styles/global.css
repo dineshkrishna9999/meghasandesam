@@ -6,13 +6,14 @@
 :root {
   color-scheme: light dark;
 
-  --paper: light-dark(#ffffff, #101318);
-  --tint: light-dark(#eef4ff, #1b263a);
-  --ink: light-dark(#10141c, #f4f5f7);
-  --muted: light-dark(#545d6c, #b4becd);
-  --accent: light-dark(#104ed1, #88b4ff);
-  --rule: light-dark(#c6cad0, #434b58);
-  --live: light-dark(#d92d20, #ff6b5e);
+  --paper: light-dark(#faf8f3, #0f1217);
+  --surface: light-dark(#f1eee6, #171c26);
+  --tint: light-dark(#eaf1fc, #192437);
+  --ink: light-dark(#11141a, #f3f5f8);
+  --muted: light-dark(#525a68, #b0bac9);
+  --accent: light-dark(#0f4bc4, #8ab4ff);
+  --rule: light-dark(#cfc9bc, #363e4c);
+  --live: light-dark(#c92a1d, #ff6e61);
 
   --serif: "Newsreader Variable", "Noto Serif Telugu Variable", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;

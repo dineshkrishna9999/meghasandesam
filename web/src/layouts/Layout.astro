@@ -39,6 +39,10 @@ const shareImage = new URL(pagePath("share.png"), Astro.site);
 
       // Small, tall and square pictures look bad when they are stretched or cropped.
       function fitPicture(img) {
+        if (img.naturalWidth < 140 || img.naturalHeight < 80) {
+          img.closest("figure")?.remove();
+          return;
+        }
         const isSmall = img.naturalWidth < img.clientWidth;
         const isTall = img.naturalWidth / img.naturalHeight < 1.2;
         img.classList.toggle("whole", isSmall || isTall);
@@ -56,10 +60,38 @@ const shareImage = new URL(pagePath("share.png"), Astro.site);
         paper is free and <a href={paper.repository}>open source</a>.
       </p>
       <p>
+        <a href={pagePath("about/#sources")}>{paper.sources.length} sources</a>
         <a href={pagePath("rss.xml")}>RSS feed</a>
         <a href={`${paper.repository}/issues`}>Report a mistake</a>
       </p>
     </footer>
+    <dialog id="lightbox" aria-label="Enlarged diagram">
+      <div class="lightbox-bar">
+        <a id="lightbox-link" href=".">Read original article</a>
+        <button type="button" id="lightbox-close">Close</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </dialog>
+    <script>
+      const dialog = document.getElementById("lightbox") as HTMLDialogElement | null;
+      const dialogImg = document.getElementById("lightbox-img") as HTMLImageElement | null;
+      const dialogLink = document.getElementById("lightbox-link") as HTMLAnchorElement | null;
+
+      document.addEventListener("click", (event) => {
+        const target = event.target as HTMLElement;
+        const zoom = target.closest<HTMLButtonElement>("[data-zoom-src]");
+        if (zoom && dialog && dialogImg && dialogLink) {
+          dialogImg.src = zoom.dataset.zoomSrc!;
+          dialogLink.href = zoom.dataset.zoomUrl!;
+          dialogLink.textContent = `Read full post at ${zoom.dataset.zoomPub}`;
+          dialog.showModal();
+          return;
+        }
+        if (target.id === "lightbox-close" || target === dialog) {
+          dialog?.close();
+        }
+      });
+    </script>
   </body>
 </html>
 
@@ -80,6 +112,46 @@ const shareImage = new URL(pagePath("share.png"), Astro.site);
 
   footer p:last-child {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  dialog {
+    width: min(94vw, 76rem);
+    max-height: 92vh;
+    margin: auto;
+    padding: 1rem;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  dialog::backdrop {
+    background: rgb(10 13 18 / 0.78);
+  }
+
+  .lightbox-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .lightbox-bar a {
+    color: var(--accent);
+  }
+
+  #lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 5rem);
+    margin-inline: auto;
+    background: #f8f9fb;
+    object-fit: contain;
   }
 </style>

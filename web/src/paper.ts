@@ -6,6 +6,7 @@ interface Source {
   url: string;
   kind: "newsroom" | "official" | "releases";
   site?: string;
+  section?: string;
 }
 
 interface Paper {

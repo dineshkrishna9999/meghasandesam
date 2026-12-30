@@ -24,6 +24,7 @@ const tabs: { page: Page; label: string; path: string }[] = [
   <div class="utility">
     <a class="date" href={pagePath()}>{date ? formatDate(date) : "Today’s paper"}</a>
     <a href={pagePath("archive/")}>Past editions</a>
+    <a href={pagePath("about/#sources")}>Sources</a>
     <a href={pagePath("about/")}>How it works</a>
     {
       page && (
@@ -95,16 +96,30 @@ const tabs: { page: Page; label: string; path: string }[] = [
   });
 
   const topics = document.querySelectorAll<HTMLButtonElement>("nav button");
-  for (const topic of topics) {
-    topic.addEventListener("click", () => {
-      const chosen = topic.dataset.topic;
-      for (const other of topics) other.ariaPressed = String(other === topic);
-      document.querySelector("main")!.classList.toggle("filtered", chosen !== undefined);
-      for (const item of document.querySelectorAll<HTMLElement>("main [data-topic]")) {
-        item.hidden = chosen !== undefined && item.dataset.topic !== chosen;
-      }
-    });
+  function selectTopic(chosen?: string) {
+    for (const other of topics) {
+      const active = chosen === undefined ? !other.dataset.topic : other.dataset.topic === chosen;
+      other.ariaPressed = String(active);
+    }
+    document.querySelector("main")!.classList.toggle("filtered", chosen !== undefined);
+    for (const item of document.querySelectorAll<HTMLElement>("main [data-topic]")) {
+      item.hidden = chosen !== undefined && item.dataset.topic !== chosen;
+    }
   }
+
+  for (const topic of topics) {
+    topic.addEventListener("click", () => selectTopic(topic.dataset.topic));
+  }
+
+  document.addEventListener("click", (event) => {
+    const jump = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-jump-topic]");
+    if (!jump) return;
+    const chosen = jump.dataset.jumpTopic!;
+    const matchingTab = document.querySelector<HTMLButtonElement>(`nav button[data-topic="${chosen}"]`);
+    if (!matchingTab) return;
+    selectTopic(chosen);
+    document.querySelector("nav")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
 </script>
 
 <style>
@@ -217,16 +232,29 @@ const tabs: { page: Page; label: string; path: string }[] = [
     color: var(--accent);
   }
 
+  @media (max-width: 50rem) {
+    nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0 1.25rem;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
   @media (max-width: 40rem) {
     .utility {
-      gap: 0 1rem;
+      gap: 0 0.875rem;
       font-size: 0.8125rem;
     }
 
     .date {
       flex-basis: 100%;
-      min-height: 2.25rem;
-      margin-bottom: -0.5rem;
+      min-height: 2rem;
+      margin-bottom: -0.375rem;
     }
 
     #share {
@@ -236,7 +264,7 @@ const tabs: { page: Page; label: string; path: string }[] = [
     .nameplate {
       grid-template-columns: 1fr 1fr;
       gap: 0;
-      padding-top: 1rem;
+      padding-top: 0.75rem;
     }
 
     .nameplate > div {
@@ -247,7 +275,7 @@ const tabs: { page: Page; label: string; path: string }[] = [
     .nameplate > :global(.sky) {
       grid-area: 1 / 1;
       align-self: end;
-      width: 44%;
+      width: 40%;
     }
 
     .nameplate > :global(.sunrise) {
@@ -256,21 +284,22 @@ const tabs: { page: Page; label: string; path: string }[] = [
     }
 
     .name {
-      font-size: 12vw;
-      line-height: 1.15;
+      font-size: 11.2vw;
+      line-height: 1.1;
     }
 
     .tagline {
       margin: 0;
+      font-size: 0.9375rem;
     }
 
     .description {
-      padding-block: 0.625rem 0.75rem;
-      font-size: 0.875rem;
+      padding-block: 0.4rem 0.625rem;
+      font-size: 0.8125rem;
     }
 
     nav > * {
-      min-height: 2.25rem;
+      min-height: 2.375rem;
     }
   }
 </style>

@@ -1,7 +1,9 @@
 ---
-import type { Edition } from "../editions";
+import { findTopics, pagePath, topicOf, Topic, type Edition } from "../editions";
+import { paper } from "../paper";
 import "../styles/front-page.css";
 import Alerts from "./Alerts.astro";
+import Icon from "./Icon.astro";
 import Projects from "./Projects.astro";
 import StoryCard from "./StoryCard.astro";
 
@@ -10,6 +12,7 @@ interface Props {
 }
 
 const { alerts, stories, projects } = Astro.props.edition.data;
+const INITIAL_REST_VISIBLE = 4;
 
 // Rows get smaller as the rank gets lower. The last row takes every story that is left.
 const ROWS = [
@@ -26,17 +29,60 @@ const rows = ROWS.map(({ name, size }) => {
   start += size;
   return { name, first, stories: others.slice(first, start) };
 }).filter((row) => row.stories.length > 0);
+
+const restRow = rows.find(({ name }) => name === "rest");
+const foldedCount = Math.max(0, (restRow?.stories.length ?? 0) - INITIAL_REST_VISIBLE);
+
+const availableTopics = findTopics({ alerts, stories, projects });
+function countForTopic(topic: Topic): number {
+  if (topic === Topic.fixNow) {
+    return alerts.length + stories.filter((story) => story.section === topic).length;
+  }
+  if (topic === Topic.trending) {
+    return projects.filter((project) => topicOf(project) === topic).length;
+  }
+  if (topic === Topic.ai) {
+    return (
+      stories.filter((story) => story.section === topic).length +
+      projects.filter((project) => topicOf(project) === topic).length
+    );
+  }
+  return stories.filter((story) => story.section === topic).length;
+}
 ---
 
 <div class="row lead">{lead && <StoryCard story={lead} rank={1} />}</div>
 <Alerts alerts={alerts} />
 {
   rows.map((row) => (
-    <div class:list={["row", row.name, { mixed: row.stories.some(({ image }) => !image) }]}>
-      {row.stories.map((story, i) => (
-        <StoryCard story={story} rank={row.first + i + 2} />
-      ))}
-    </div>
+    <>
+      {row.name === "rest" && (
+        <div class="section-banner">
+          <h2>More in today’s paper</h2>
+          <p class="note">Deep dives, releases and architecture notes from today’s edition.</p>
+        </div>
+      )}
+      <div
+        id={row.name === "rest" ? "rest-stories" : undefined}
+        class:list={["row", row.name, { mixed: row.stories.some(({ image }) => !image) }]}
+      >
+        {row.stories.map((story, i) => (
+          <StoryCard
+            story={story}
+            rank={row.first + i + 2}
+            folded={row.name === "rest" && i >= INITIAL_REST_VISIBLE}
+          />
+        ))}
+      </div>
+      {row.name === "rest" && foldedCount > 0 && (
+        <div class="expand-bar" id="expand-rest-bar">
+          <button type="button" id="expand-rest" class="expand-button">
+            <span>Read {foldedCount} more stories in today’s edition</span>
+            <Icon name="open" />
+          </button>
+        </div>
+      )}
+    </>
   ))
 }
 <Projects
@@ -51,3 +97,44 @@ const rows = ROWS.map(({ name, size }) => {
   unit="likes"
   projects={projects.filter(({ kind }) => kind === "model")}
 />
+
+<section class="explore-more" aria-label="Read more by topic or source">
+  <div class="explore-header">
+    <h2>Keep reading</h2>
+    <p class="note">Jump into a section of today’s edition, check Live updates, or browse our sources.</p>
+  </div>
+  <div class="explore-grid">
+    <div class="topic-pills">
+      {availableTopics.map((topic) => (
+        <button type="button" class="pill" data-jump-topic={topic}>
+          <b>{topic}</b>
+          <span>{countForTopic(topic)} items</span>
+        </button>
+      ))}
+    </div>
+    <div class="source-links">
+      <a href={pagePath("live/")}>
+        <b>Live desk</b>
+        <span>Stories published since {paper.press_hour}:00 AM</span>
+      </a>
+      <a href={pagePath("about/#sources")}>
+        <b>All {paper.sources.length} sources</b>
+        <span>Newsrooms, labs, releases and engineering blogs</span>
+      </a>
+      <a href={pagePath("archive/")}>
+        <b>Past editions</b>
+        <span>Every morning paper as it was printed</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const expandButton = document.getElementById("expand-rest");
+  const expandBar = document.getElementById("expand-rest-bar");
+  const restStories = document.getElementById("rest-stories");
+  expandButton?.addEventListener("click", () => {
+    restStories?.classList.add("expanded");
+    expandBar?.setAttribute("hidden", "");
+  });
+</script>

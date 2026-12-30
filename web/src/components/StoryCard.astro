@@ -7,23 +7,27 @@ interface Props {
   story: Story;
   rank?: number;
   timed?: boolean;
+  folded?: boolean;
 }
 
-const { story, rank, timed = false } = Astro.props;
+const { story, rank, timed = false, folded = false } = Astro.props;
 const { headline, coverage, image, newsroom_count, discussion_url, discussion_points } = story;
 
 function isOfficial(link: Link): boolean {
   return link.origin === "official";
 }
 
-const officialFirst = coverage.toSorted((a, b) => Number(isOfficial(b)) - Number(isOfficial(a)));
+const allSources = [headline, ...coverage].toSorted(
+  (a, b) => Number(isOfficial(b)) - Number(isOfficial(a)),
+);
+const canZoom = story.section === "Architecture";
 ---
 
-<article data-topic={story.section}>
+<article data-topic={story.section} class:list={[{ "folded-story": folded }]}>
   <p class="topic">
     {rank === 1 && <span class="top-story"><Icon name="sunrise" />Top story</span>}
     {rank !== undefined && rank > 1 && <span class="rank">{rank}</span>}
-    {story.section}
+    <button type="button" class="topic-jump" data-jump-topic={story.section}>{story.section}</button>
     {timed && <Time date={headline.published_at} />}
   </p>
   <h2><a href={headline.url}>{headline.title}</a></h2>
@@ -34,41 +38,76 @@ const officialFirst = coverage.toSorted((a, b) => Number(isOfficial(b)) - Number
           <img
             src={image.url}
             alt=""
-            loading={rank === 1 ? "eager" : "lazy"}
+            loading={rank === 1 || folded ? "eager" : "lazy"}
             onload="fitPicture(this)"
             onerror="this.closest('figure').remove()"
           />
         </a>
-        <figcaption>Picture: {image.publisher}</figcaption>
+        <figcaption>
+          {canZoom && (
+            <button
+              type="button"
+              class="zoom"
+              data-zoom-src={image.url}
+              data-zoom-url={headline.url}
+              data-zoom-pub={headline.publisher}
+            >
+              <Icon name="expand" />
+              Enlarge
+            </button>
+          )}
+          <span>Picture: {image.publisher}</span>
+        </figcaption>
       </figure>
     )
   }
   <div class="facts">
     <a class="publisher" href={headline.url}>{headline.publisher}</a>
     {
+      coverage.length === 0 && (
+        <a class="read-link" href={headline.url}>
+          Read article <Icon name="arrow" />
+        </a>
+      )
+    }
+    {
       discussion_url && (
         <a href={discussion_url}>{discussion_points.toLocaleString("en")} points on Hacker News</a>
       )
     }
     {
-      officialFirst.length > 0 && (
+      coverage.length > 0 && (
         <details>
           <summary>
-            {newsroom_count > 1 ? `Covered by ${newsroom_count} newsrooms` : "More on this story"}
+            {newsroom_count > 1
+              ? `Covered by ${newsroom_count} newsrooms`
+              : `Read from ${allSources.length} sources`}
             <Icon name="open" />
           </summary>
           <ul>
-            {officialFirst.map((link) => (
+            {allSources.map((link) => (
               <li>
                 <a href={link.url}>
                   <b>
                     {link.publisher}
-                    {isOfficial(link) && " (official source)"}
+                    {isOfficial(link)
+                      ? " (official source)"
+                      : link.url === headline.url
+                        ? " (lead report)"
+                        : ""}
                   </b>
                   {link.title}
                 </a>
               </li>
             ))}
+            {discussion_url && (
+              <li>
+                <a href={discussion_url}>
+                  <b>Hacker News</b>
+                  Read the developer discussion ({discussion_points.toLocaleString("en")} points)
+                </a>
+              </li>
+            )}
           </ul>
         </details>
       )

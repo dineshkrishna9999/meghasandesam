@@ -15,7 +15,7 @@ from pressroom.edition import (
     find_printed,
     select_articles,
 )
-from pressroom.fetch import create_client, fetch_all
+from pressroom.fetch import create_client, enrich_story_images, fetch_all
 from pressroom.models import Edition
 from pressroom.normalize import to_articles
 from pressroom.projects import fetch_projects
@@ -54,12 +54,20 @@ async def _publish(config_path: Path, editions: Path, live_path: Path) -> None:
                 await fetch_projects(client, now, printed),
                 press_time,
             )
+            edition = edition.model_copy(
+                update={
+                    "stories": await enrich_story_images(client, edition.stories, config.sources)
+                }
+            )
             _write(edition_path, edition)
 
         live = build_live(
             to_articles(entries, posts, config, press_time, now),
             await fetch_alerts(client, press_time, now),
             now,
+        )
+        live = live.model_copy(
+            update={"stories": await enrich_story_images(client, live.stories, config.sources)}
         )
         _write(live_path, live)
 
