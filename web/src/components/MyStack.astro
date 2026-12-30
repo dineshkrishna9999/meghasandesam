@@ -1,0 +1,306 @@
+---
+import type { Alert, Project, Story } from "../editions";
+import { groups } from "../stack";
+
+interface Props {
+  alerts: Alert[];
+  stories: Story[];
+  projects?: Project[];
+}
+
+const { alerts, stories, projects = [] } = Astro.props;
+const entries = [
+  ...alerts.map((alert) => ({
+    type: "Alert",
+    title: `${alert.package}: ${alert.summary}`,
+    url: alert.url,
+    terms: alert.ecosystem,
+  })),
+  ...stories.map(({ headline, coverage, section }) => ({
+    type: section,
+    title: headline.title,
+    url: headline.url,
+    terms: [headline.publisher, ...coverage.map((link) => link.title)].join(" "),
+  })),
+  ...projects.map((project) => ({
+    type: project.kind === "model" ? "Model" : "Project",
+    title: project.name,
+    url: project.url,
+    terms: project.about,
+  })),
+];
+---
+
+<section id="my-stack" aria-label="My Stack" hidden>
+  <div class="bar">
+    <h2>My Stack</h2>
+    <button type="button" aria-controls="stack-results" aria-expanded="false" id="matches" hidden></button>
+    <button type="button" aria-controls="stack-editor" aria-expanded="false" id="edit-stack">Choose technologies</button>
+  </div>
+  <form id="stack-editor" hidden>
+    <p class="note">Find mentions in the paper and Live. Choices stay in this browser. Matches are not a dependency scan.</p>
+    {Object.entries(groups).map(([group, names]) => (
+      <fieldset>
+        <legend>{group}</legend>
+        <div class="choices">
+          {names.map((name) => (
+            <label><input type="checkbox" name="technology" value={name} />{name}</label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <label for="stack-extra">Other tools or packages, separated by commas</label>
+    <input id="stack-extra" type="text" maxlength="180" placeholder="e.g. Ansible, node-forge" />
+    <div class="actions">
+      <button type="submit">Save stack</button>
+      <button type="button" id="cancel-stack">Cancel</button>
+      <button type="button" id="clear-stack">Clear stack</button>
+    </div>
+  </form>
+  <p class="note" role="status"></p>
+  <div id="stack-results" hidden>
+    <p class="note"></p>
+    <ul>
+      {entries.map(({ type, title, url, terms }) => (
+        <li data-terms={terms}>
+          <span class="label">{type}</span>
+          <a href={url}>{title}</a>
+          <span class="note"></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { matcher } from "../stack";
+
+  const panel = document.getElementById("my-stack")!;
+  const editor = panel.querySelector("form")!;
+  const boxes = Array.from(editor.querySelectorAll<HTMLInputElement>("input[type=checkbox]"));
+  const extra = editor.querySelector<HTMLInputElement>("#stack-extra")!;
+  const edit = panel.querySelector<HTMLButtonElement>("#edit-stack")!;
+  const matches = panel.querySelector<HTMLButtonElement>("#matches")!;
+  const results = panel.querySelector<HTMLElement>("#stack-results")!;
+  const status = panel.querySelector<HTMLElement>("[role=status]")!;
+  const key = `my-stack:${import.meta.env.BASE_URL}`;
+  let selected: string[] = [];
+
+  function showResults(open: boolean) {
+    results.hidden = !open;
+    matches.ariaExpanded = String(open);
+  }
+
+  function render() {
+    const rules = selected.map((name) => ({ name, pattern: matcher(name) }));
+    let count = 0;
+    for (const item of results.querySelectorAll("li")) {
+      const text = `${item.querySelector("a")!.textContent} ${item.dataset.terms}`;
+      const hits = rules.filter(({ pattern }) => pattern.test(text));
+      item.hidden = hits.length === 0;
+      item.querySelector(".note")!.textContent = hits.map(({ name }) => name).join(", ");
+      if (!item.hidden) count++;
+    }
+    matches.hidden = !selected.length;
+    matches.textContent = `${count} ${count === 1 ? "match" : "matches"}`;
+    edit.textContent = selected.length ? "Edit stack" : "Choose technologies";
+    results.querySelector("p")!.textContent = count
+      ? `Following: ${selected.join(", ")}`
+      : `No mentions of ${selected.join(", ")} here. The full page is still available below.`;
+  }
+
+  function editing(open: boolean) {
+    editor.hidden = !open;
+    edit.ariaExpanded = String(open);
+    if (open) {
+      for (const box of boxes) box.checked = selected.includes(box.value);
+      extra.value = selected.filter((name) => !boxes.some((box) => box.value === name)).join(", ");
+      boxes[0].focus();
+    } else {
+      edit.focus();
+    }
+  }
+
+  function save(names: string[]) {
+    selected = names;
+    try {
+      if (names.length) localStorage.setItem(key, JSON.stringify(names));
+      else localStorage.removeItem(key);
+      status.textContent = names.length ? "" : "Stack cleared.";
+    } catch {
+      status.textContent = "Storage unavailable. Changes only apply to this page.";
+    }
+    render();
+    editing(false);
+    showResults(selected.length > 0);
+    if (selected.length) matches.focus();
+  }
+
+  function load() {
+    try {
+      const names = JSON.parse(localStorage.getItem(key) ?? "[]");
+      if (Array.isArray(names) && names.every((name) => typeof name === "string")) selected = names;
+    } catch {
+      status.textContent = "Could not load saved choices.";
+    }
+    render();
+    showResults(false);
+  }
+
+  editor.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const names = [...boxes.filter((box) => box.checked).map((box) => box.value), ...extra.value.split(",")];
+    const unique = new Map<string, string>();
+    for (const name of names.map((value) => value.trim()).filter(Boolean)) {
+      if (!unique.has(name.toLowerCase())) unique.set(name.toLowerCase(), name);
+    }
+    save([...unique.values()]);
+  });
+  edit.addEventListener("click", () => editing(Boolean(editor.hidden)));
+  editor.querySelector("#clear-stack")!.addEventListener("click", () => save([]));
+  editor.querySelector("#cancel-stack")!.addEventListener("click", () => editing(false));
+  editor.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") editing(false);
+  });
+  matches.addEventListener("click", () => showResults(Boolean(results.hidden)));
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) load();
+  });
+  load();
+  panel.hidden = false;
+</script>
+
+<style>
+  section {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 0.35rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  :global(.filtered) section {
+    display: none;
+  }
+
+  .bar, .choices, .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  button {
+    min-height: 2.5rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  button:hover {
+    text-decoration: underline;
+  }
+
+  #edit-stack, #clear-stack {
+    margin-left: auto;
+  }
+
+  #matches:not([hidden])::after {
+    content: " +";
+  }
+
+  #matches[aria-expanded="true"]::after {
+    content: " −";
+  }
+
+  form {
+    background: var(--surface);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin-block: 1rem;
+    border: 0;
+    padding: 0;
+  }
+
+  legend, label[for] {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .choices {
+    gap: 0.4rem;
+  }
+
+  .choices label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding-inline: 0.6rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  .choices label:has(:checked) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--tint);
+  }
+
+  input {
+    accent-color: var(--accent);
+  }
+
+  #stack-extra {
+    width: min(100%, 32rem);
+    padding: 0.65rem;
+    font: 1rem var(--sans);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    color: var(--ink);
+  }
+
+  .actions {
+    margin-top: 1rem;
+  }
+
+  button[type="submit"] {
+    padding-inline: 0.8rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  #stack-results {
+    padding-block: 0.5rem;
+  }
+
+  li:not([hidden]) {
+    display: grid;
+    grid-template-columns: 6rem 1fr minmax(5rem, 18%);
+    gap: 0.25rem 1rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  ul {
+    margin-top: 0.5rem;
+  }
+
+  li a {
+    font: 600 1.125rem/1.3 var(--serif);
+  }
+
+  @media (max-width: 40rem) {
+    li:not([hidden]) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

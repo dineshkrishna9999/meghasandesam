@@ -1,0 +1,189 @@
+<dialog id="library" aria-labelledby="library-title">
+  <div>
+    <h2 id="library-title">Reading list</h2>
+    <form method="dialog"><button>Close</button></form>
+  </div>
+  <p class="note">Saved and recently opened articles stay in this browser.</p>
+  <h3>Saved</h3>
+  <ul id="saved"></ul>
+  <p class="note">Use the bookmark beside a headline to save it here.</p>
+  <div>
+    <h3>Recently opened</h3>
+    <button type="button" id="clear-recent">Clear history</button>
+  </div>
+  <ul id="recent"></ul>
+  <p class="note">No articles opened yet.</p>
+</dialog>
+<p id="reading-error" role="status"></p>
+
+<script>
+  type Entry = { url: string; title: string };
+  type List = "saved" | "recent";
+  const prefix = `reading:${import.meta.env.BASE_URL}:`;
+  const dialog = document.querySelector<HTMLDialogElement>("#library")!;
+  const open = document.getElementById("reading-list")!;
+  const clear = document.getElementById("clear-recent")!;
+  const reports = new Map<string, string>();
+  const buttons = new Map<HTMLButtonElement, Entry>();
+
+  function read(list: List): Entry[] {
+    try {
+      const rows = JSON.parse(localStorage.getItem(prefix + list) ?? "[]");
+      return rows.filter((row: Entry) => typeof row?.title === "string" &&
+        typeof row.url === "string" && /^https?:\/\//i.test(row.url));
+    } catch {
+      return [];
+    }
+  }
+
+  function write(list: List, rows: Entry[]) {
+    try {
+      if (rows.length) localStorage.setItem(prefix + list, JSON.stringify(rows));
+      else localStorage.removeItem(prefix + list);
+    } catch {
+      if (list === "saved" || !rows.length) {
+        const error = document.getElementById("reading-error")!;
+        (dialog.open ? dialog : document.body).append(error);
+        error.textContent = "Could not update the reading list. Check browser storage.";
+        setTimeout(() => { error.textContent = ""; }, 4000);
+      }
+    }
+    if (list === "saved" || !rows.length) refresh();
+  }
+
+  function toggle(entry: Entry) {
+    const saved = read("saved");
+    const others = saved.filter((item) => item.url !== entry.url);
+    if (others.length === saved.length) others.unshift(entry);
+    write("saved", others);
+  }
+
+  function render(list: List, items: Entry[]) {
+    const container = document.getElementById(list)!;
+    container.replaceChildren();
+    for (const item of items) {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.title;
+      row.append(link);
+      if (list === "saved") {
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove: ${item.title}`);
+        remove.onclick = () => {
+          const index = Array.from(container.children).indexOf(row);
+          toggle(item);
+          const next = container.children[index] ?? container.lastElementChild;
+          (next?.querySelector("button") ?? dialog.querySelector("button"))?.focus();
+        };
+        row.append(remove);
+      }
+      container.append(row);
+    }
+  }
+
+  function refresh() {
+    const saved = read("saved");
+    const urls = new Set(saved.map((entry) => entry.url));
+    for (const [button, entry] of buttons) {
+      button.ariaPressed = String(urls.has(entry.url));
+      button.title = urls.has(entry.url) ? "Remove from reading list" : "Save to reading list";
+    }
+    if (dialog.open) {
+      const recent = read("recent");
+      clear.hidden = !recent.length;
+      render("saved", saved);
+      render("recent", recent);
+    }
+  }
+
+  for (const article of document.querySelectorAll("article")) {
+    const link = article.querySelector<HTMLAnchorElement>("h1 a, h2 a")!;
+    const button = article.querySelector<HTMLButtonElement>(".save-story")!;
+    const entry = { url: link.href, title: link.textContent! };
+    reports.set(entry.url, entry.title);
+    buttons.set(button, entry);
+    button.hidden = false;
+    button.onclick = () => toggle(entry);
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-report]")) {
+    reports.set(link.href, link.dataset.report!);
+  }
+
+  function remember(event: MouseEvent) {
+    if (event.defaultPrevented || event.button > 1) return;
+    const link = (event.target as Element).closest("a");
+    if (!link) return;
+    const title = reports.get(link.href) ?? (dialog.contains(link) ? link.textContent : null);
+    if (!title) return;
+    const others = read("recent").filter((entry) => entry.url !== link.href);
+    write("recent", [{ url: link.href, title }, ...others].slice(0, 20));
+  }
+
+  document.addEventListener("click", remember);
+  document.addEventListener("auxclick", remember);
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("storage", refresh);
+  clear.onclick = () => {
+    write("recent", []);
+    dialog.querySelector("button")?.focus();
+  };
+  open.hidden = false;
+  open.onclick = () => {
+    dialog.showModal();
+    refresh();
+  };
+  refresh();
+</script>
+
+<style>
+  dialog {
+    margin: auto;
+    width: min(92vw, 36rem);
+    max-height: 85dvh;
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  dialog::backdrop {
+    background: rgb(10 13 18 / 0.65);
+  }
+  div, ul :global(li) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  h3, ul + p + div {
+    margin-top: 1.25rem;
+  }
+  div h3 {
+    margin-top: 0;
+  }
+  dialog :global(button) {
+    flex-shrink: 0;
+    font-family: var(--sans);
+    color: var(--accent);
+    min-height: 2.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  ul :global(li) {
+    padding-block: 0.6rem;
+    border-top: 1px solid var(--rule);
+    font: 600 1.125rem/1.35 var(--serif);
+  }
+  ul:not(:empty) + p {
+    display: none;
+  }
+  #reading-error:not(:empty) {
+    position: fixed;
+    inset: auto 1rem 1rem;
+    padding: 1rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

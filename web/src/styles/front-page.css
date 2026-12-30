@@ -92,11 +92,12 @@ article + article::before {
 }
 
 article[hidden],
-main:not(.filtered) .rest:not(.expanded) .folded-story {
+main:not(.filtered) .rest.collapsed .folded-story,
+.expand-button[hidden] {
   display: none;
 }
 
-main:not(.filtered) .rest:has(.folded-story):not(.expanded) {
+main:not(.filtered) .rest.collapsed {
   border-bottom: 0;
 }
 
@@ -108,7 +109,7 @@ main:not(.filtered) .rest:has(.folded-story):not(.expanded) {
   display: none;
 }
 
-article h2 {
+article :is(h1, h2) {
   grid-area: title;
   font-size: clamp(1.5rem, 2.05vw, 2rem);
   line-height: 1.1;
@@ -121,6 +122,7 @@ article h2 {
 
 .topic {
   display: flex;
+  flex-wrap: wrap;
   grid-area: topic;
   align-items: center;
   gap: 0.625rem;
@@ -128,6 +130,34 @@ article h2 {
   color: var(--accent);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+.story-actions {
+  display: flex;
+  margin: -0.375rem 0 -0.375rem auto;
+}
+
+.save-story,
+.share-story {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.save-story[hidden] {
+  display: none;
+}
+
+.share-story:hover {
+  color: var(--accent);
+}
+
+.save-story[aria-pressed="true"] svg {
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
 .topic-jump {
@@ -284,7 +314,7 @@ details b {
   font: 600 0.8125rem/1.5 var(--sans);
 }
 
-.lead h2 {
+.lead :is(h1, h2) {
   font-size: clamp(2.5rem, 4.8vw, 4.5rem);
   font-weight: 640;
   line-height: 1.02;
@@ -527,6 +557,30 @@ details b {
 }
 
 @media (max-width: 40rem) {
+  .row:not(.lead) article[data-topic="Architecture"]:has(figure),
+  .filtered .row article[data-topic="Architecture"]:has(figure) {
+    grid-template: "topic" "title" "facts" "picture" / minmax(0, 1fr);
+  }
+
+  .row article[data-topic="Architecture"] figure {
+    margin-top: 0.75rem;
+  }
+
+  .row article[data-topic="Architecture"] img {
+    aspect-ratio: auto;
+    max-height: 60vh;
+  }
+
+  .row article[data-topic="Architecture"] figcaption {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .row article[data-topic="Architecture"] .zoom {
+    min-height: 2rem;
+  }
+
   .row:not(.lead) article:has(figure),
   .filtered .row article:has(figure) {
     grid-template: "topic picture" auto "title picture" 1fr "facts facts" auto / minmax(0, 1fr) 31%;

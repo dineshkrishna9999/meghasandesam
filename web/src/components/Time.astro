@@ -8,14 +8,14 @@ interface Props {
 const { date } = Astro.props;
 ---
 
-<time datetime={date.toISOString()}>{formatTime(date)}</time>
+<time data-relative datetime={date.toISOString()} title={date.toUTCString()}>{formatTime(date)}</time>
 
 <script>
   const format = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 
   // The page is built before it is read, so only the browser knows how old the news is.
   function showAge() {
-    for (const time of document.querySelectorAll("time")) {
+    for (const time of document.querySelectorAll<HTMLTimeElement>("time[data-relative]")) {
       const minutes = Math.round((Date.parse(time.dateTime) - Date.now()) / 60_000);
       time.textContent =
         minutes > -60

@@ -1,6 +1,6 @@
 ---
 import FrontPage from "../components/FrontPage.astro";
-import { findTopics, newestFirst } from "../editions";
+import { findTopics, newestFirst, pagePath } from "../editions";
 import Layout from "../layouts/Layout.astro";
 
 const [latest] = await newestFirst();
@@ -8,5 +8,31 @@ if (!latest) throw new Error("No edition found. Run `uv run pressroom` first.");
 ---
 
 <Layout page="paper" date={latest.data.date} topics={findTopics(latest.data)}>
+  <p class="note" id="edition-delay" data-press={latest.data.built_at.toISOString()} hidden>
+    This edition is over a day old. <a href={pagePath()}>Refresh the paper</a> or
+    <a href={pagePath("live/")}>check Live</a>.
+  </p>
   <FrontPage edition={latest} />
 </Layout>
+
+<script>
+  const notice = document.getElementById("edition-delay")!;
+  const press = Date.parse(notice.dataset.press!);
+  // Allow the next scheduled run and the same 90-minute grace period as Live.
+  function checkEdition() {
+    notice.hidden = Date.now() - press < (24 * 60 + 90) * 60_000;
+  }
+  checkEdition();
+  setInterval(checkEdition, 60_000);
+</script>
+
+<style>
+  #edition-delay {
+    padding: 0.75rem;
+    background: var(--tint);
+  }
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>

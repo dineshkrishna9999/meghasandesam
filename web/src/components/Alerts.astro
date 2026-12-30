@@ -4,27 +4,17 @@ import Icon from "./Icon.astro";
 
 interface Props {
   alerts: Alert[];
+  updates?: Alert[];
+  archived?: boolean;
 }
 
-const { alerts } = Astro.props;
+const { alerts, updates = [], archived = false } = Astro.props;
+const preview = 2;
 const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
 function whatToDo(alert: Alert): string {
-  if (alert.fixed_in) return `Update to ${alert.fixed_in}`;
+  if (alert.fixed_in) return `Fixed in ${alert.fixed_in}`;
   return alert.is_malware ? "Remove it now" : "No fix yet";
-}
-
-function fixCommand(alert: Alert): string | null {
-  if (!alert.fixed_in || alert.is_malware) return null;
-  const commands: Record<string, string> = {
-    npm: `npm install ${alert.package}@^${alert.fixed_in}`,
-    pip: `pip install -U "${alert.package}>=${alert.fixed_in}"`,
-    cargo: `cargo update -p ${alert.package}`,
-    composer: `composer require ${alert.package}:^${alert.fixed_in}`,
-    rubygems: `bundle update ${alert.package}`,
-    go: `go get ${alert.package}@v${alert.fixed_in}`,
-  };
-  return commands[alert.ecosystem] ?? null;
 }
 
 function risk(alert: Alert): string {
@@ -35,18 +25,21 @@ function risk(alert: Alert): string {
 
 {
   alerts.length > 0 && (
-    <section class="alerts" data-topic={Topic.fixNow}>
+    <section class="alerts" id="alerts" data-topic={Topic.fixNow}>
       <div class="header">
         <div>
           <h2>Fix now</h2>
-          <p class="note">Security problems in packages that many people use. Do you use one of these?</p>
+          <p class="note">{archived ? "At press time. Check the advisory for current guidance." : "Open an advisory to check affected versions before updating."}</p>
         </div>
       </div>
-      <ul>
-        {alerts.map((alert) => {
-          const command = fixCommand(alert);
+      <ul id="package-list">
+        {alerts.map((alert, index) => {
+          const update = updates.find((item) =>
+            item.package === alert.package && item.ecosystem === alert.ecosystem &&
+            (item.url !== alert.url || item.fixed_in !== alert.fixed_in)
+          );
           return (
-            <li class="item">
+            <li class:list={["item", { extra: index >= preview }]}>
               <a class="advisory" href={alert.url}>
                 <b class="package">{alert.package}</b>
                 <span class="note">
@@ -67,15 +60,17 @@ function risk(alert: Alert): string {
               </a>
               <div class="action">
                 <a class="fix-label" href={alert.url}>{whatToDo(alert)}</a>
-                {command && (
+                {update ? (
+                  <a class="label" href={update.url}>See newer advisory</a>
+                ) : !archived && alert.fixed_in && !alert.is_malware && (
                   <button
                     type="button"
                     class="copy-fix"
-                    data-copy-cmd={command}
-                    title={command}
+                    data-version={alert.fixed_in}
+                    aria-label={`Copy fixed version of ${alert.package}`}
                   >
                     <Icon name="copy" />
-                    <span>Copy fix</span>
+                    <span aria-live="polite">Copy version</span>
                   </button>
                 )}
               </div>
@@ -83,19 +78,40 @@ function risk(alert: Alert): string {
           );
         })}
       </ul>
+      {alerts.length > preview && (
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="package-list" hidden>
+          View all {alerts.length} alerts
+        </button>
+      )}
     </section>
   )
 }
 
 <script>
+  const toggle = document.querySelector<HTMLButtonElement>(".alerts .toggle");
+  if (toggle) {
+    const original = toggle.textContent;
+    toggle.hidden = false;
+    toggle.closest("section")!.classList.add("compact");
+    toggle.addEventListener("click", () => {
+      const compact = toggle.closest("section")!.classList.toggle("compact");
+      toggle.ariaExpanded = String(!compact);
+      toggle.textContent = compact ? original : "Show fewer alerts";
+      if (!compact) document.querySelector<HTMLElement>(".extra .advisory")?.focus();
+    });
+  }
   document.addEventListener("click", async (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-copy-cmd]");
+    const button = (event.target as Element).closest<HTMLButtonElement>("[data-version]");
     if (!button) return;
-    await navigator.clipboard.writeText(button.dataset.copyCmd!);
     const label = button.querySelector("span")!;
-    label.textContent = "Copied";
+    try {
+      await navigator.clipboard.writeText(button.dataset.version!);
+      label.textContent = "Copied";
+    } catch {
+      label.textContent = "Copy manually";
+    }
     setTimeout(() => {
-      label.textContent = "Copy fix";
+      label.textContent = "Copy version";
     }, 1800);
   });
 </script>
@@ -109,8 +125,18 @@ function risk(alert: Alert): string {
     background: var(--tint);
   }
 
-  .alerts[hidden] {
+  .alerts[hidden],
+  :global(main:not(.filtered)) .compact .extra,
+  :global(.filtered) .toggle {
     display: none;
+  }
+
+  .toggle {
+    width: 100%;
+    padding-block: 0.7rem;
+    color: var(--accent);
+    border-top: 1px solid var(--rule);
+    font-weight: 600;
   }
 
   h2 {
@@ -189,6 +215,7 @@ function risk(alert: Alert): string {
   }
 
   .copy-fix {
+    min-height: 2rem;
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;

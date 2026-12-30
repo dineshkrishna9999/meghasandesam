@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import Alerts from "../components/Alerts.astro";
+import MyStack from "../components/MyStack.astro";
 import StoryCard from "../components/StoryCard.astro";
 import Time from "../components/Time.astro";
 import { findTopics, pagePath } from "../editions";
@@ -23,12 +24,16 @@ const latest = stories
   <div class="intro">
     <h1>Live</h1>
     <p>
-      Everything since <a href={pagePath()}>this morning’s paper</a>.{" "}
-      {live && <>Updated <Time date={live.data.built_at} />.</>}
+      Since the <a href={pagePath()}>morning edition</a>.{" "}
+      {live && <>Updated <Time date={live.data.built_at} />. {stories.length} stories · {alerts.length} alerts.</>}
     </p>
   </div>
+  {live && <p class="delay" role="status" hidden>Updates are running late. <a href={pagePath("live/")}>Check again</a></p>}
+  {live && <MyStack alerts={alerts} stories={stories} />}
   <Alerts alerts={alerts} />
-  {stories.length + alerts.length === 0 && <p class="empty">No new stories yet. Please come back soon.</p>}
+  {stories.length + alerts.length === 0 && <p class="empty">
+    {live ? "No new stories yet." : "Live updates are unavailable."} <a href={pagePath()}>Read the latest paper</a>
+  </p>}
   {
     biggest.length > 0 && (
       <>
@@ -53,6 +58,17 @@ const latest = stories
   }
 </Layout>
 
+<script>
+  const updated = document.querySelector<HTMLTimeElement>(".intro time");
+  const delay = document.querySelector<HTMLElement>(".delay");
+  if (updated && delay) {
+    const timestamp = Date.parse(updated.dateTime);
+    const check = () => { delay.hidden = Date.now() - timestamp < 90 * 60_000; };
+    check();
+    setInterval(check, 60_000);
+  }
+</script>
+
 <style>
   .intro {
     display: flex;
@@ -71,7 +87,14 @@ const latest = stories
     color: var(--muted);
   }
 
-  .intro a {
+  .delay {
+    margin-top: 1rem;
+    color: var(--live);
+  }
+
+  .intro a,
+  .empty a,
+  .delay a {
     color: var(--accent);
   }
 

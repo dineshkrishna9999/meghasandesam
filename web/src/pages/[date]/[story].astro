@@ -1,0 +1,48 @@
+---
+import StoryCard from "../../components/StoryCard.astro";
+import { formatDate, newestFirst, pagePath, type Story } from "../../editions";
+import Layout from "../../layouts/Layout.astro";
+import { storySlug } from "../../storyPath";
+import "../../styles/front-page.css";
+
+interface Props {
+  story: Story;
+  date: Date;
+}
+
+export async function getStaticPaths() {
+  const editions = await newestFirst();
+  return editions.flatMap(({ id, data }) =>
+    data.stories.map((story) => ({
+      params: { date: id, story: storySlug(story) },
+      props: { story, date: data.date },
+    })),
+  );
+}
+
+const { story, date } = Astro.props;
+const edition = Astro.params.date!;
+const description = `${story.section} · ${story.headline.publisher} · ${formatDate(date)}`;
+---
+
+<Layout
+  title={story.headline.title}
+  date={date}
+  description={description}
+  image={story.image?.url}
+  published={story.headline.published_at}
+>
+  <div class="row lead">
+    <StoryCard story={story} edition={edition} />
+  </div>
+  <a class="edition-link" href={pagePath(`${edition}/`)}>Read the full edition for {formatDate(date)}</a>
+</Layout>
+
+<style>
+  .edition-link {
+    display: inline-block;
+    color: var(--accent);
+    margin-top: 1.25rem;
+    font-weight: 600;
+  }
+</style>

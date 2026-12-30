@@ -22,7 +22,12 @@ const tabs: { page: Page; label: string; path: string }[] = [
 
 <header class="page">
   <div class="utility">
-    <a class="date" href={pagePath()}>{date ? formatDate(date) : "Today’s paper"}</a>
+    <div class="date">
+      <a href={pagePath()}>{date ? formatDate(date) : "Today’s paper"}</a>
+      <button type="button" id="reading-list" aria-haspopup="dialog" hidden>
+        <Icon name="bookmark" /> Reading list
+      </button>
+    </div>
     <a href={pagePath("archive/")}>Past editions</a>
     <a href={pagePath("about/#sources")}>Sources</a>
     <a href={pagePath("about/")}>How it works</a>
@@ -49,29 +54,37 @@ const tabs: { page: Page; label: string; path: string }[] = [
   </div>
   <p class="description">{paper.description}</p>
 
-  <nav aria-label="Topics">
-    {
-      tabs.map((tab) =>
-        tab.page === page ? (
-          <button type="button" class={tab.page} aria-pressed="true">
-            {tab.label}
+  <div class="topic-strip">
+    <nav id="topics" aria-label="Topics">
+      {
+        tabs.map((tab) =>
+          tab.page === page ? (
+            <button type="button" class={tab.page} aria-pressed="true">
+              {tab.label}
+            </button>
+          ) : (
+            <a class={tab.page} href={tab.path}>
+              {tab.label}
+            </a>
+          ),
+        )
+      }
+      {
+        topics.map((topic) => (
+          <button type="button" aria-pressed="false" data-topic={topic}>
+            {topic}
           </button>
-        ) : (
-          <a class={tab.page} href={tab.path}>
-            {tab.label}
-          </a>
-        ),
-      )
-    }
-    {
-      topics.map((topic) => (
-        <button type="button" aria-pressed="false" data-topic={topic}>
-          {topic}
-        </button>
-      ))
-    }
-  </nav>
+        ))
+      }
+    </nav>
+    <button type="button" id="more-topics" aria-label="Show more topics" aria-controls="topics" hidden>
+      <Icon name="arrow" />
+    </button>
+  </div>
 </header>
+<div id="story-notice" role="status" hidden>
+  Link copied. <a>Open story</a>
+</div>
 
 <script>
   const root = document.documentElement;
@@ -83,20 +96,63 @@ const tabs: { page: Page; label: string; path: string }[] = [
     localStorage.setItem("theme", root.dataset.theme);
   });
 
+  async function shareLink(url: string, title: string) {
+    if (navigator.share) {
+      try {
+        await navigator.share({ url, title });
+        return false;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return false;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      return true;
+    } catch {
+      window.prompt("Copy this link", url);
+      return false;
+    }
+  }
+
   const share = document.getElementById("share");
   share?.addEventListener("click", async () => {
-    const url = share.dataset.url!;
-    if (navigator.share) {
-      // Closing the share sheet rejects the promise. That is not an error.
-      await navigator.share({ url, title: document.title }).catch(() => {});
-      return;
-    }
-    await navigator.clipboard.writeText(url);
-    share.querySelector("span")!.textContent = "Link copied";
+    const selected = document.querySelector<HTMLElement>('nav [aria-pressed="true"]')?.dataset.topic;
+    const url = share.dataset.url! + (selected ? `?${new URLSearchParams({ topic: selected })}` : "");
+    if (await shareLink(url, document.title)) share.querySelector("span")!.textContent = "Link copied";
+  });
+
+  const notice = document.getElementById("story-notice")!;
+  let hideNotice: number;
+  document.addEventListener("click", async (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>(".share-story");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const title = link.closest("article")!.querySelector("h1, h2")!.textContent!;
+    if (!(await shareLink(link.href, title))) return;
+    notice.querySelector("a")!.href = link.href;
+    notice.hidden = false;
+    clearTimeout(hideNotice);
+    hideNotice = window.setTimeout(() => { notice.hidden = true; }, 5000);
   });
 
   const topics = document.querySelectorAll<HTMLButtonElement>("nav button");
+  const nav = document.getElementById("topics")!;
+  const more = document.getElementById("more-topics")!;
+  function updateOverflow() {
+    more.hidden = nav.scrollWidth - nav.clientWidth - nav.scrollLeft < 2;
+  }
+  more.addEventListener("click", () => {
+    const edge = more.getBoundingClientRect().left;
+    const next = Array.from(nav.querySelectorAll<HTMLElement>("button, a"))
+      .find((item) => item.getBoundingClientRect().right > edge);
+    next?.focus({ preventScroll: true });
+    next?.scrollIntoView({ block: "nearest", inline: "start" });
+  });
+  nav.addEventListener("scroll", updateOverflow);
+  new ResizeObserver(updateOverflow).observe(nav);
+  document.fonts.ready.then(updateOverflow);
   function selectTopic(chosen?: string) {
+    if (share) share.querySelector("span")!.textContent = "Share";
     for (const other of topics) {
       const active = chosen === undefined ? !other.dataset.topic : other.dataset.topic === chosen;
       other.ariaPressed = String(active);
@@ -107,8 +163,30 @@ const tabs: { page: Page; label: string; path: string }[] = [
     }
   }
 
+  function openTopic(tab: HTMLButtonElement) {
+    const url = new URL(location.href);
+    url.hash = "";
+    const chosen = tab.dataset.topic;
+    if (chosen) url.searchParams.set("topic", chosen);
+    else url.searchParams.delete("topic");
+    if (url.href !== location.href) history.pushState(null, "", url);
+    selectTopic(chosen);
+    tab.focus({ preventScroll: true });
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  function restoreTopic() {
+    const query = new URLSearchParams(location.search).get("topic");
+    const active = Array.from(topics).find((tab) => tab.dataset.topic === query);
+    selectTopic(active?.dataset.topic);
+    nav.scrollLeft = active ? active.offsetLeft - nav.offsetLeft : 0;
+  }
+  if (topics.length) {
+    restoreTopic();
+    window.addEventListener("popstate", restoreTopic);
+  }
   for (const topic of topics) {
-    topic.addEventListener("click", () => selectTopic(topic.dataset.topic));
+    topic.addEventListener("click", () => openTopic(topic));
   }
 
   document.addEventListener("click", (event) => {
@@ -117,12 +195,28 @@ const tabs: { page: Page; label: string; path: string }[] = [
     const chosen = jump.dataset.jumpTopic!;
     const matchingTab = document.querySelector<HTMLButtonElement>(`nav button[data-topic="${chosen}"]`);
     if (!matchingTab) return;
-    selectTopic(chosen);
-    document.querySelector("nav")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    openTopic(matchingTab);
   });
 </script>
 
 <style>
+  #story-notice {
+    position: fixed;
+    z-index: 2;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  #story-notice a {
+    text-decoration: underline;
+  }
+
   .utility,
   nav {
     display: flex;
@@ -146,6 +240,15 @@ const tabs: { page: Page; label: string; path: string }[] = [
   .date {
     margin-right: auto;
     font-weight: 600;
+    gap: 1.5rem;
+  }
+
+  #reading-list:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.5rem;
+    color: var(--accent);
   }
 
   #theme :global(.sun) {
@@ -209,6 +312,21 @@ const tabs: { page: Page; label: string; path: string }[] = [
     font-weight: 600;
   }
 
+  .topic-strip {
+    position: relative;
+  }
+
+  #more-topics:not([hidden]) {
+    display: grid;
+    place-items: center end;
+    position: absolute;
+    inset: 1px 0 3px auto;
+    width: 2.625rem;
+    padding-right: 0.25rem;
+    background: linear-gradient(to right, transparent, var(--paper) 45%);
+    color: var(--accent);
+  }
+
   nav > * {
     display: flex;
     align-items: center;
@@ -236,12 +354,21 @@ const tabs: { page: Page; label: string; path: string }[] = [
     nav {
       flex-wrap: nowrap;
       overflow-x: auto;
-      gap: 0 1.25rem;
-      scrollbar-width: none;
+      gap: 0 0.875rem;
+      scrollbar-width: thin;
+      scroll-padding-inline: 0.5rem 2.625rem;
     }
 
-    nav::-webkit-scrollbar {
-      display: none;
+    nav > :first-child {
+      margin-left: 0.25rem;
+    }
+
+    nav > :last-child {
+      margin-right: 0.25rem;
+    }
+
+    nav > :focus-visible {
+      outline-offset: -2px;
     }
   }
 
@@ -253,6 +380,9 @@ const tabs: { page: Page; label: string; path: string }[] = [
 
     .date {
       flex-basis: 100%;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       min-height: 2rem;
       margin-bottom: -0.375rem;
     }
@@ -299,7 +429,7 @@ const tabs: { page: Page; label: string; path: string }[] = [
     }
 
     nav > * {
-      min-height: 2.375rem;
+      min-height: 2.75rem;
     }
   }
 </style>

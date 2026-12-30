@@ -1,17 +1,29 @@
 ---
-import { findTopics, pagePath, topicOf, Topic, type Edition } from "../editions";
+import { getEntry } from "astro:content";
+import { conceptFor } from "../curiosity";
+import { findTopics, formatTime, pagePath, topicOf, Topic, type Edition } from "../editions";
 import { paper } from "../paper";
 import "../styles/front-page.css";
 import Alerts from "./Alerts.astro";
+import Curiosity from "./Curiosity.astro";
 import Icon from "./Icon.astro";
+import MyStack from "./MyStack.astro";
 import Projects from "./Projects.astro";
 import StoryCard from "./StoryCard.astro";
 
 interface Props {
   edition: Edition;
+  archived?: boolean;
 }
 
-const { alerts, stories, projects } = Astro.props.edition.data;
+const { edition, archived = false } = Astro.props;
+const { alerts, stories, projects, built_at } = edition.data;
+const live = archived ? undefined : await getEntry("live", "live");
+const updates = live && live.data.built_at > built_at ? live.data.alerts : [];
+const [lead, ...others] = stories;
+const release = others.find((story) => story.section === Topic.releases);
+const engineering = others.filter((story) => story.section === Topic.architecture);
+const reading = engineering.find((story) => conceptFor(story.headline.title)) ?? engineering[0];
 const INITIAL_REST_VISIBLE = 4;
 
 // Rows get smaller as the rank gets lower. The last row takes every story that is left.
@@ -22,7 +34,6 @@ const ROWS = [
   { name: "rest", size: stories.length },
 ];
 
-const [lead, ...others] = stories;
 let start = 0;
 const rows = ROWS.map(({ name, size }) => {
   const first = start;
@@ -51,15 +62,34 @@ function countForTopic(topic: Topic): number {
 }
 ---
 
-<div class="row lead">{lead && <StoryCard story={lead} rank={1} />}</div>
-<Alerts alerts={alerts} />
+<aside class="brief" aria-label="Edition briefing">
+  <div>
+    <strong>{archived ? "From the archive" : "Morning briefing"}</strong>
+    <span class="note">
+      {stories.length} {stories.length === 1 ? "story" : "stories"} ·{" "}
+      {alerts.length > 0 ? <a href="#alerts">{alerts.length} {alerts.length === 1 ? "alert" : "alerts"}</a> : "0 alerts"} ·{" "}
+      {projects.length} {projects.length === 1 ? "project" : "projects"}
+    </span>
+    {archived && <a href={pagePath()}>Read the latest paper</a>}
+  </div>
+  {release && <div><strong>Releases</strong><a href={release.headline.url}>{release.headline.title}</a></div>}
+  {reading && (
+    <div>
+      <strong>Engineering read</strong>
+      <a href={reading.headline.url}>{reading.headline.title}</a>
+      <Curiosity title={reading.headline.title} />
+    </div>
+  )}
+</aside>
+<MyStack alerts={alerts} stories={stories} projects={projects} />
+<div class="row lead">{lead && <StoryCard story={lead} rank={1} edition={edition.id} />}</div>
+<Alerts alerts={alerts} updates={updates} archived={archived} />
 {
   rows.map((row) => (
     <>
       {row.name === "rest" && (
         <div class="section-banner">
-          <h2>More in today’s paper</h2>
-          <p class="note">Deep dives, releases and architecture notes from today’s edition.</p>
+          <h2>More in this edition</h2>
         </div>
       )}
       <div
@@ -69,6 +99,7 @@ function countForTopic(topic: Topic): number {
         {row.stories.map((story, i) => (
           <StoryCard
             story={story}
+            edition={edition.id}
             rank={row.first + i + 2}
             folded={row.name === "rest" && i >= INITIAL_REST_VISIBLE}
           />
@@ -76,8 +107,8 @@ function countForTopic(topic: Topic): number {
       </div>
       {row.name === "rest" && foldedCount > 0 && (
         <div class="expand-bar" id="expand-rest-bar">
-          <button type="button" id="expand-rest" class="expand-button">
-            <span>Read {foldedCount} more stories in today’s edition</span>
+          <button type="button" id="expand-rest" class="expand-button" aria-controls="rest-stories" hidden>
+            <span>Read {foldedCount} more {foldedCount === 1 ? "story" : "stories"}</span>
             <Icon name="open" />
           </button>
         </div>
@@ -101,7 +132,7 @@ function countForTopic(topic: Topic): number {
 <section class="explore-more" aria-label="Read more by topic or source">
   <div class="explore-header">
     <h2>Keep reading</h2>
-    <p class="note">Jump into a section of today’s edition, check Live updates, or browse our sources.</p>
+    <p class="note">Explore this edition by topic or catch up on Live.</p>
   </div>
   <div class="explore-grid">
     <div class="topic-pills">
@@ -115,7 +146,7 @@ function countForTopic(topic: Topic): number {
     <div class="source-links">
       <a href={pagePath("live/")}>
         <b>Live desk</b>
-        <span>Stories published since {paper.press_hour}:00 AM</span>
+        <span>{archived ? "See the latest updates" : `News since ${formatTime(built_at)}`}</span>
       </a>
       <a href={pagePath("about/#sources")}>
         <b>All {paper.sources.length} sources</b>
@@ -133,8 +164,95 @@ function countForTopic(topic: Topic): number {
   const expandButton = document.getElementById("expand-rest");
   const expandBar = document.getElementById("expand-rest-bar");
   const restStories = document.getElementById("rest-stories");
+  if (expandButton && restStories) {
+    expandButton.hidden = false;
+    restStories.classList.add("collapsed");
+  }
   expandButton?.addEventListener("click", () => {
-    restStories?.classList.add("expanded");
+    restStories?.classList.remove("collapsed");
     expandBar?.setAttribute("hidden", "");
+    restStories?.querySelector<HTMLElement>(".folded-story h2 a")?.focus();
   });
 </script>
+
+<style>
+  .brief {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+
+  :global(.filtered) .brief {
+    display: none;
+  }
+
+  .brief div + div {
+    border-left: 1px solid var(--rule);
+    padding-left: 1rem;
+  }
+
+  strong {
+    display: block;
+    color: var(--accent);
+    font-size: 0.8125rem;
+  }
+
+  .brief .note a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .brief div > a {
+    display: block;
+    overflow-wrap: anywhere;
+    font: 600 1.1rem/1.25 var(--serif);
+    margin-top: 0.25rem;
+  }
+
+  .brief :global(details) {
+    margin-top: 0.375rem;
+    flex-basis: 100%;
+  }
+
+  @media (min-width: 48.0625rem) {
+    .brief:has(:global(details[open])) {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .brief div:has(:global(details[open])) {
+      grid-column: 1 / -1;
+      padding: 1rem 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .brief {
+      grid-auto-flow: row;
+      gap: 0.45rem;
+    }
+
+    .brief div + div {
+      padding-left: 0;
+      border: 0;
+    }
+
+    .brief div {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      column-gap: 0.5rem;
+    }
+
+    .brief div > a {
+      flex: 1 1 11rem;
+      font-size: 1rem;
+    }
+  }
+</style>

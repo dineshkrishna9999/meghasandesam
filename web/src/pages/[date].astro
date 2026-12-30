@@ -5,14 +5,17 @@ import Layout from "../layouts/Layout.astro";
 
 interface Props {
   edition: Edition;
+  archived: boolean;
 }
 
 export async function getStaticPaths() {
   const editions = await newestFirst();
-  return editions.map((edition) => ({ params: { date: edition.id }, props: { edition } }));
+  return editions.map((edition, index) => ({
+    params: { date: edition.id }, props: { edition, archived: index > 0 },
+  }));
 }
 
-const { edition } = Astro.props;
+const { edition, archived } = Astro.props;
 ---
 
 <Layout
@@ -21,5 +24,5 @@ const { edition } = Astro.props;
   date={edition.data.date}
   topics={findTopics(edition.data)}
 >
-  <FrontPage edition={edition} />
+  <FrontPage edition={edition} archived={archived} />
 </Layout>

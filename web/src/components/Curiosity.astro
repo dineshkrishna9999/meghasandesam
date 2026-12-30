@@ -1,0 +1,59 @@
+---
+import { conceptFor } from "../curiosity";
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+}
+
+const concept = conceptFor(Astro.props.title);
+---
+
+{concept && (
+  <details class="curiosity">
+    <summary>What is {concept.name}? <Icon name="open" /></summary>
+    <div>
+      <strong>Tech Curiosity</strong>
+      <p>{concept.explanation}</p>
+      <p><b>Example:</b> {concept.example}</p>
+      <a href={concept.docs}>Learn more about {concept.name}</a>
+    </div>
+  </details>
+)}
+
+<style>
+  .curiosity {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  div {
+    margin-top: 0.5rem;
+    padding: 0.875rem 1rem;
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+    color: var(--ink);
+  }
+
+  strong, a {
+    color: var(--accent);
+    font-size: 0.875rem;
+  }
+
+  p {
+    margin-block: 0.5rem;
+    font: 400 1.125rem/1.45 var(--serif);
+  }
+
+  @media (min-width: 48.0625rem) {
+    :global(.brief) div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2rem;
+    }
+
+    :global(.brief) strong, :global(.brief) a {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
