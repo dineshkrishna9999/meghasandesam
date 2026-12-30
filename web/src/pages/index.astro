@@ -7,6 +7,6 @@ const [latest] = await newestFirst();
 if (!latest) throw new Error("No edition found. Run `uv run pressroom` first.");
 ---
 
-<Layout edition={latest}>
+<Layout page="paper" date={latest.data.date} stories={latest.data.stories}>
   <FrontPage edition={latest} />
 </Layout>

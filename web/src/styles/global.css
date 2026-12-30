@@ -12,6 +12,7 @@
   --muted: light-dark(#545d6c, #b4becd);
   --accent: light-dark(#104ed1, #88b4ff);
   --rule: light-dark(#c6cad0, #434b58);
+  --live: light-dark(#d92d20, #ff6b5e);
 
   --serif: "Newsreader Variable", "Noto Serif Telugu Variable", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, sans-serif;

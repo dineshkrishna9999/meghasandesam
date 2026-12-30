@@ -1,11 +1,17 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { pagePath } from "../editions";
 import { paper } from "../paper";
 
 const groups = [
   { title: "Newsrooms", sources: paper.sources.filter(({ kind }) => kind === "newsroom") },
   { title: "Official sources", sources: paper.sources.filter(({ kind }) => kind === "official") },
 ];
+
+const zone = new Intl.DateTimeFormat("en", { timeZone: paper.timezone, timeZoneName: "longGeneric" })
+  .formatToParts()
+  .find(({ type }) => type === "timeZoneName")?.value;
+const pressTime = `${paper.press_hour}:00 ${zone}`;
 
 function homepage(source: (typeof paper.sources)[number]): string {
   return source.site ? `https://${source.site}` : new URL(source.url).origin;
@@ -22,7 +28,11 @@ function homepage(source: (typeof paper.sources)[number]): string {
 
     <h2>How the page is made</h2>
     <ol>
-      <li>Once a day, a program reads {paper.sources.length} sources and Hacker News.</li>
+      <li>
+        A program reads {paper.sources.length} sources and Hacker News. The front page covers the 24
+        hours before {pressTime}. Later news goes to the <a href={pagePath("live/")}>Live page</a>,
+        about every 30 minutes.
+      </li>
       <li>It removes shopping deals, quizzes, reviews and guides.</li>
       <li>It puts articles about the same event together, by comparing their words.</li>
       <li>

@@ -15,6 +15,11 @@ export async function getStaticPaths() {
 const { edition } = Astro.props;
 ---
 
-<Layout title={formatDate(edition.data.date)} edition={edition}>
+<Layout
+  title={formatDate(edition.data.date)}
+  page="paper"
+  date={edition.data.date}
+  stories={edition.data.stories}
+>
   <FrontPage edition={edition} />
 </Layout>

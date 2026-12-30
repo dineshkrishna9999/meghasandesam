@@ -16,6 +16,8 @@ interface Paper {
   name_meaning?: string;
   url: string;
   repository: string;
+  timezone: string;
+  press_hour: number;
   sections: { name: string }[];
   sources: Source[];
 }

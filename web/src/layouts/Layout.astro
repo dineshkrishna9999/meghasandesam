@@ -1,15 +1,17 @@
 ---
 import Masthead from "../components/Masthead.astro";
-import { pagePath, type Edition } from "../editions";
+import { pagePath, type Page, type Story } from "../editions";
 import { paper } from "../paper";
 import "../styles/global.css";
 
 interface Props {
   title?: string;
-  edition?: Edition;
+  page?: Page;
+  date?: Date;
+  stories?: Story[];
 }
 
-const { title = paper.tagline, edition } = Astro.props;
+const { title = paper.tagline, page, date, stories } = Astro.props;
 const fullTitle = `${paper.name}: ${title}`;
 const shareImage = new URL(pagePath("share.png"), Astro.site);
 ---
@@ -44,7 +46,7 @@ const shareImage = new URL(pagePath("share.png"), Astro.site);
     </script>
   </head>
   <body>
-    <Masthead edition={edition} />
+    <Masthead page={page} date={date} stories={stories} />
     <main class="page"><slot /></main>
     <footer class="page note">
       <p>

@@ -1,13 +1,15 @@
 ---
 import type { Link, Story } from "../editions";
 import Icon from "./Icon.astro";
+import Time from "./Time.astro";
 
 interface Props {
   story: Story;
   rank?: number;
+  timed?: boolean;
 }
 
-const { story, rank } = Astro.props;
+const { story, rank, timed = false } = Astro.props;
 const { headline, coverage, image, newsroom_count, discussion_url, discussion_points } = story;
 
 function isOfficial(link: Link): boolean {
@@ -22,6 +24,7 @@ const officialFirst = coverage.toSorted((a, b) => Number(isOfficial(b)) - Number
     {rank === 1 && <span class="top-story"><Icon name="sunrise" />Top story</span>}
     {rank !== undefined && rank > 1 && <span class="rank">{rank}</span>}
     {story.section}
+    {timed && <Time date={headline.published_at} />}
   </p>
   <h2><a href={headline.url}>{headline.title}</a></h2>
   {

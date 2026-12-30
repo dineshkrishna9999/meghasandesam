@@ -1,28 +1,34 @@
 ---
-import { formatDate, pagePath, type Edition } from "../editions";
+import { formatDate, pagePath, type Page, type Story } from "../editions";
 import { paper } from "../paper";
 import Icon from "./Icon.astro";
 import Sky from "./Sky.astro";
 
 interface Props {
-  edition?: Edition;
+  page?: Page;
+  date?: Date;
+  stories?: Story[];
 }
 
-const { edition } = Astro.props;
-const Name = edition ? "h1" : "p";
-const topics = edition
-  ? paper.sections.filter(({ name }) => edition.data.stories.some((story) => story.section === name))
-  : [];
+const { page, date, stories = [] } = Astro.props;
+const Name = page === "paper" ? "h1" : "p";
+const topics = paper.sections.filter(({ name }) => stories.some((story) => story.section === name));
+// The front page changes every day, so a shared paper links to its own date.
+const sharePath = date ? `${date.toISOString().slice(0, 10)}/` : "live/";
+const tabs: { page: Page; label: string; path: string }[] = [
+  { page: "paper", label: "Front page", path: pagePath() },
+  { page: "live", label: "Live", path: pagePath("live/") },
+];
 ---
 
 <header class="page">
   <div class="utility">
-    <a class="date" href={pagePath()}>{edition ? formatDate(edition.data.date) : "Today’s paper"}</a>
+    <a class="date" href={pagePath()}>{date ? formatDate(date) : "Today’s paper"}</a>
     <a href={pagePath("archive/")}>Past editions</a>
     <a href={pagePath("about/")}>How it works</a>
     {
-      edition && (
-        <button type="button" id="share" data-url={new URL(pagePath(`${edition.id}/`), Astro.site)}>
+      page && (
+        <button type="button" id="share" data-url={new URL(pagePath(sharePath), Astro.site)}>
           <Icon name="share" />
           <span aria-live="polite">Share</span>
         </button>
@@ -45,18 +51,24 @@ const topics = edition
 
   <nav aria-label="Topics">
     {
-      topics.length > 0 && (
-        <>
-          <button type="button" aria-pressed="true">
-            Front page
+      tabs.map((tab) =>
+        tab.page === page ? (
+          <button type="button" class={tab.page} aria-pressed="true">
+            {tab.label}
           </button>
-          {topics.map(({ name }) => (
-            <button type="button" aria-pressed="false" data-topic={name}>
-              {name}
-            </button>
-          ))}
-        </>
+        ) : (
+          <a class={tab.page} href={tab.path}>
+            {tab.label}
+          </a>
+        ),
       )
+    }
+    {
+      topics.map(({ name }) => (
+        <button type="button" aria-pressed="false" data-topic={name}>
+          {name}
+        </button>
+      ))
     }
   </nav>
 </header>
@@ -183,11 +195,22 @@ const topics = edition
     font-weight: 600;
   }
 
-  nav button {
+  nav > * {
+    display: flex;
+    align-items: center;
     min-height: 2.75rem;
     margin-bottom: -3px;
     border-bottom: 3px solid transparent;
     white-space: nowrap;
+  }
+
+  .live::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: var(--live);
+    content: "";
   }
 
   nav [aria-pressed="true"] {
@@ -247,7 +270,7 @@ const topics = edition
       font-size: 0.875rem;
     }
 
-    nav button {
+    nav > * {
       min-height: 2.25rem;
     }
   }

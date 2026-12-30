@@ -1,0 +1,89 @@
+---
+import { getEntry } from "astro:content";
+import StoryCard from "../components/StoryCard.astro";
+import Time from "../components/Time.astro";
+import { pagePath } from "../editions";
+import Layout from "../layouts/Layout.astro";
+import "../styles/front-page.css";
+
+const TOP_STORIES = 3;
+
+const live = await getEntry("live", "live");
+const stories = live?.data.stories ?? [];
+const shared = stories.filter((story) => story.newsroom_count > 1).slice(0, TOP_STORIES);
+const biggest = shared.length === TOP_STORIES ? shared : [];
+const latest = stories
+  .filter((story) => !biggest.includes(story))
+  .sort((a, b) => b.headline.published_at.getTime() - a.headline.published_at.getTime());
+---
+
+<Layout title="Live tech news" page="live" stories={stories}>
+  <div class="intro">
+    <h1>Live</h1>
+    <p>
+      Everything since <a href={pagePath()}>this morning’s paper</a>.{" "}
+      {live && <>Updated <Time date={live.data.built_at} />.</>}
+    </p>
+  </div>
+  {stories.length === 0 && <p class="empty">No new stories yet. Please come back soon.</p>}
+  {
+    biggest.length > 0 && (
+      <>
+        <h2 class="heading">Biggest so far</h2>
+        <div class="row three">
+          {biggest.map((story) => (
+            <StoryCard story={story} timed />
+          ))}
+        </div>
+        <h2 class="heading">Latest</h2>
+      </>
+    )
+  }
+  {
+    latest.length > 0 && (
+      <div class="row latest">
+        {latest.map((story) => (
+          <StoryCard story={story} timed />
+        ))}
+      </div>
+    )
+  }
+</Layout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.5rem, 4.4vw, 4rem);
+  }
+
+  .intro p,
+  .empty {
+    color: var(--muted);
+  }
+
+  .intro a {
+    color: var(--accent);
+  }
+
+  .empty {
+    padding-block: 2rem 4rem;
+  }
+
+  .heading {
+    margin-top: 1.5rem;
+    color: var(--accent);
+    font: 600 1rem/1.4 var(--sans);
+    letter-spacing: 0;
+  }
+
+  :global(.filtered) .heading {
+    display: none;
+  }
+</style>

@@ -7,6 +7,7 @@ const link = z.object({
   url: z.url({ protocol: /^https?$/ }),
   publisher: z.string(),
   origin: z.enum(["newsroom", "official", "community"]),
+  published_at: z.coerce.date(),
 });
 
 const story = z.object({
@@ -31,4 +32,9 @@ const editions = defineCollection({
   }),
 });
 
-export const collections = { editions };
+const live = defineCollection({
+  loader: glob({ base: "..", pattern: "live.json" }),
+  schema: z.object({ built_at: z.coerce.date(), stories: z.array(story) }),
+});
+
+export const collections = { editions, live };

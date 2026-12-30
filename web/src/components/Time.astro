@@ -1,0 +1,36 @@
+---
+import { formatTime } from "../editions";
+
+interface Props {
+  date: Date;
+}
+
+const { date } = Astro.props;
+---
+
+<time datetime={date.toISOString()}>{formatTime(date)}</time>
+
+<script>
+  const format = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+
+  // The page is built before it is read, so only the browser knows how old the news is.
+  function showAge() {
+    for (const time of document.querySelectorAll("time")) {
+      const minutes = Math.round((Date.parse(time.dateTime) - Date.now()) / 60_000);
+      time.textContent =
+        minutes > -60
+          ? format.format(Math.min(minutes, 0), "minute")
+          : format.format(Math.round(minutes / 60), "hour");
+    }
+  }
+
+  showAge();
+  setInterval(showAge, 60_000);
+</script>
+
+<style>
+  time {
+    color: var(--muted);
+    font-weight: 400;
+  }
+</style>

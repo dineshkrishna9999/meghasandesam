@@ -23,7 +23,8 @@
   grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
 }
 
-.rest {
+.rest,
+.latest {
   padding-block: 0;
 }
 
@@ -67,6 +68,27 @@ article + article::before {
 
 .rest article:nth-child(odd)::before {
   display: none;
+}
+
+.latest article {
+  padding-block: 1.375rem;
+}
+
+.latest article:has(figure) {
+  grid-template: "topic picture" "title picture" "facts picture" 1fr / minmax(0, 1fr) 15rem;
+  column-gap: 2rem;
+}
+
+.latest article + article {
+  border-top: 1px solid var(--rule);
+}
+
+.latest article::before {
+  display: none;
+}
+
+.latest figure {
+  margin: 0;
 }
 
 article[hidden] {
