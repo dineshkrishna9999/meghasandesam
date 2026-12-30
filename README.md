@@ -1,37 +1,51 @@
 # Meghasandesam
 
-**An open-source daily newspaper for people who build and run software.**
-Read the morning edition in a few minutes, then check Live for what changed since press time.
-No accounts, AI ranking or reader analytics.
+**A free, open-source daily newspaper for developers and IT teams.**
+See what shipped, which packages need attention and how other teams build their systems.
+Reports about the same event share one headline, with links to the original sources.
 
-**[Read the paper](https://dineshkrishna9999.github.io/meghasandesam/)** ·
-[Live updates](https://dineshkrishna9999.github.io/meghasandesam/live/) ·
-[Search editions](https://dineshkrishna9999.github.io/meghasandesam/archive/) ·
-[RSS](https://dineshkrishna9999.github.io/meghasandesam/rss.xml) ·
-[Browse sources](https://dineshkrishna9999.github.io/meghasandesam/about/#sources)
+**[Read today's paper](https://dineshkrishna9999.github.io/meghasandesam/)** ·
+[Live](https://dineshkrishna9999.github.io/meghasandesam/live/) ·
+[Archive](https://dineshkrishna9999.github.io/meghasandesam/archive/) ·
+[Sources](https://dineshkrishna9999.github.io/meghasandesam/about/#sources) ·
+[Follow via RSS](https://dineshkrishna9999.github.io/meghasandesam/rss.xml)
 
-[![Desktop morning briefing with release and engineering picks](docs/briefing.png)](https://dineshkrishna9999.github.io/meghasandesam/)
+<a href="https://dineshkrishna9999.github.io/meghasandesam/">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/mobile-dark.png">
+    <source media="(max-width: 600px)" srcset="docs/mobile-light.png">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/briefing-dark.png">
+    <img src="docs/briefing.png" width="100%" alt="Morning briefing with My Stack showing an alert for node-forge and stories about Ansible and Kubernetes">
+  </picture>
+</a>
 
-## What to read
+The morning edition covers the 24 hours before **6 AM India time**. Live follows the rest
+of the day. No account, AI ranking or reader analytics.
 
-Use **My Stack** on the front page or Live to follow technologies and packages. Choose from
-the list or enter names like `Ansible, node-forge`. Matches are based on mentions, not a scan
-of your dependencies. Your choices stay in this browser and are not included in shared links.
-If nothing matches on the current page, My Stack shows up to five matching stories from earlier
-editions published in the past seven days, with dates. It does not resurface old package alerts.
+## Inside the paper
 
-Bookmark a story to keep it in **Reading list**. The same list shows the last 20 articles
-you opened in this browser. Clearing history leaves your bookmarks in place.
+| Compare sources | Learn a concept | Check a package |
+|:---|:---|:---|
+| [![Four newsrooms, the official Google post and a Hacker News discussion grouped under one headline](docs/phone.png)](docs/phone.png) | [![Tech Curiosity explaining DNS with a troubleshooting example](docs/learn.png)](docs/learn.png) | [![Fix now showing affected packages, risk labels and fixed versions](docs/alerts.png)](docs/alerts.png) |
+| [Open the story](https://dineshkrishna9999.github.io/meghasandesam/2026-12-30/google-confirms-hackers-stole-gemini-4-ai-model-61e898a4bad8/) | [Explore Architecture](https://dineshkrishna9999.github.io/meghasandesam/?topic=Architecture) | [See current alerts](https://dineshkrishna9999.github.io/meghasandesam/?topic=Fix+now) |
 
-**Tech Curiosity** adds an optional “What is…?” beside selected stories. Open it for a plain
-English explanation, a practical example and a reference. These notes come from a
-[small glossary](web/src/curiosity.ts), not from the publisher's article.
+*Screenshots from the [30 December 2026 edition](https://dineshkrishna9999.github.io/meghasandesam/2026-12-30/). Select an image to enlarge it. Check the linked advisory for current guidance.*
 
-- **Fix now:** security problems in packages that many people use, and the version that fixes them.
-- **AI:** new models, and changes to the AI tools that developers use.
-- **Releases:** new versions of languages, frameworks and tools.
-- **Architecture:** how companies build large systems, and what they learn when these fail.
-- **Trending:** new GitHub projects that are popular this week.
+**Follow your stack.** Choose technologies or enter package names such as `Ansible, node-forge`.
+My Stack finds mentions, not installed dependencies. On quiet days it shows up to five dated
+stories from the past week, never old package alerts.
+
+**Read at your own pace.** Open **Covered by** to compare reports. Expand a **What is…?**
+note for an example and a reference from the [Tech Curiosity glossary](web/src/curiosity.ts).
+Bookmark stories for later. Your choices, bookmarks and last 20 opened articles stay in your browser.
+
+**Share a story.** The share icon beside a bookmark links to the dated story and its sources.
+On Live it shares the publisher's article. To share a whole section, select a topic and use
+**Share** at the top of the page.
+
+Browse [Releases](https://dineshkrishna9999.github.io/meghasandesam/?topic=Releases),
+[AI tools and models](https://dineshkrishna9999.github.io/meghasandesam/?topic=AI) or
+[Trending GitHub projects](https://dineshkrishna9999.github.io/meghasandesam/?topic=Trending).
 
 *Meghasandesam* (మేఘసందేశం) is Telugu for "the message of the cloud". Say it
 *may-gha-sun-day-shum*.
@@ -39,35 +53,25 @@ English explanation, a practical example and a reference. These notes come from 
 Funding, share prices, court cases and gadgets are left out. Every headline is the publisher's own
 and links to the original article.
 
-Open **Covered by** to compare reports and find the official announcement. Select a topic and
-use **Share** to send that section of the dated paper to a teammate.
-The share icon beside a bookmark links to the story and its sources in that edition.
-On Live it shares the original article, since the Live page changes throughout the day.
+## Run locally
 
-<details>
-<summary>See the phone layout in dark mode</summary>
+To preview the checked-in editions, use [Node.js](https://nodejs.org/) 22.23 or later:
 
-<img src="docs/phone.png" width="320" alt="Mobile briefing and top story with a link to four newsrooms">
+```sh
+git clone https://github.com/dineshkrishna9999/meghasandesam.git
+cd meghasandesam/web
+npm ci
+npm run dev
+```
 
-</details>
-
-## Print an edition
-
-You need [uv](https://docs.astral.sh/uv/).
+Open [the local paper](http://localhost:4321/meghasandesam/). To populate Live or print a new
+edition, run this from the repository root with [uv](https://docs.astral.sh/uv/):
 
 ```sh
 uv run pressroom
 ```
 
-This updates `live.json`. It also writes `editions/YYYY-MM-DD.json` if today's paper is missing. To
-see them as a newspaper, you also need [Node.js](https://nodejs.org) 22.23 or later:
-
-```sh
-cd web
-npm install
-npm run dev
-```
-
+This updates `live.json` and writes `editions/YYYY-MM-DD.json` if today's paper is missing.
 Set `GITHUB_TOKEN` if GitHub limits your requests.
 
 ## How an item earns its place
@@ -93,9 +97,9 @@ stars or likes. Each one is printed once. Popular does not mean safe.
 
 ## Help improve the paper
 
-- Suggest a term for **Tech Curiosity** with a headline where it appeared and a link to the
+- [Suggest a term](https://github.com/dineshkrishna9999/meghasandesam/issues/new?title=Tech%20Curiosity%3A%20)
+  for **Tech Curiosity** with a headline where it appeared and a link to the
   project's documentation.
-
 - [Suggest a source](https://github.com/dineshkrishna9999/meghasandesam/issues/new?title=Suggest%20a%20source%3A%20).
   Include its RSS or Atom URL and an example of a post that helped you at work.
 - [Report a mistake](https://github.com/dineshkrishna9999/meghasandesam/issues/new).
