@@ -8,7 +8,7 @@ No accounts, AI ranking or reader analytics.
 [Live updates](https://dineshkrishna9999.github.io/meghasandesam/live/) ·
 [Search editions](https://dineshkrishna9999.github.io/meghasandesam/archive/) ·
 [RSS](https://dineshkrishna9999.github.io/meghasandesam/rss.xml) ·
-[Make your own paper](#make-your-own-paper)
+[Browse sources](https://dineshkrishna9999.github.io/meghasandesam/about/#sources)
 
 [![Desktop morning briefing with release and engineering picks](docs/briefing.png)](https://dineshkrishna9999.github.io/meghasandesam/)
 
@@ -17,6 +17,8 @@ No accounts, AI ranking or reader analytics.
 Use **My Stack** on the front page or Live to follow technologies and packages. Choose from
 the list or enter names like `Ansible, node-forge`. Matches are based on mentions, not a scan
 of your dependencies. Your choices stay in this browser and are not included in shared links.
+If nothing matches on the current page, My Stack shows up to five matching stories from earlier
+editions published in the past seven days, with dates. It does not resurface old package alerts.
 
 Bookmark a story to keep it in **Reading list**. The same list shows the last 20 articles
 you opened in this browser. Clearing history leaves your bookmarks in place.
@@ -74,15 +76,17 @@ Set `GITHUB_TOKEN` if GitHub limits your requests.
 page. Engineering posts can be up to a week old, but each one is printed once. The program drops
 headlines that do not help developers, and joins articles about the same event by comparing their
 words. More independent newsrooms, more Hacker News points, an official source and fresh news move a
-story up. When other stories are available, the first ten include at most four from one topic.
+story up. When all four topics have enough stories, the first ten include at most three per topic.
+If there are gaps, the next ranked stories fill them.
 The paper also separates consecutive stories from one publisher when another publisher covers
 the same topic.
 
 **Fix now.** Problems come from the [GitHub Advisory Database](https://github.com/advisories). A
 package needs 1 million downloads a week on npm or PyPI. Other ecosystems have no simple count, so
-only critical problems are shown. A problem that
-[CISA](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) sees in real attacks is always
-shown, and comes first. This is a short list and not a full security check.
+only critical problems are normally shown. Problems that
+[CISA](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) sees in real attacks come
+first regardless of downloads. Within a risk level, the list rotates between ecosystems so a
+popular registry cannot crowd out the rest. This is a short list and not a full security check.
 
 **Trending.** New GitHub repositories and Hugging Face models from the last 7 days with the most
 stars or likes. Each one is printed once. Popular does not mean safe.
@@ -109,8 +113,10 @@ stars or likes. Each one is printed once. Popular does not mean safe.
 4. In the repo settings, open **Pages** and set the source to **GitHub Actions**.
 5. Open the **Actions** tab, turn on workflows, and run **Publish**.
 
-The Live page then updates about every 30 minutes, and a new edition prints after your press hour.
-GitHub can start these jobs late.
+Live refreshes are scheduled at minutes 7 and 37 of each hour. The first run after the press
+hour prints the new edition. An extra run at 06:19 India time gives the morning paper a second
+chance if GitHub skips the 06:07 run. The workflow checks the front page, dated edition, RSS
+and Live before saving the paper. If the timer is late, run **Actions → Publish → Run workflow**.
 
 ## Development
 
