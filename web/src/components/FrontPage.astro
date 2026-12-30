@@ -71,6 +71,10 @@ function countForTopic(topic: Topic): number {
       {projects.length} {projects.length === 1 ? "project" : "projects"}
     </span>
     {archived && <a href={pagePath()}>Read the latest paper</a>}
+    <span class="follow">
+      <a href={pagePath("rss.xml")}>Follow via RSS</a>
+      <a href={paper.repository}>View on GitHub</a>
+    </span>
   </div>
   {release && <div><strong>Releases</strong><a href={release.headline.url}>{release.headline.title}</a></div>}
   {reading && (
@@ -81,7 +85,7 @@ function countForTopic(topic: Topic): number {
     </div>
   )}
 </aside>
-<MyStack alerts={alerts} stories={stories} projects={projects} />
+<MyStack alerts={alerts} stories={stories} projects={projects} asOf={built_at} />
 <div class="row lead">{lead && <StoryCard story={lead} rank={1} edition={edition.id} />}</div>
 <Alerts alerts={alerts} updates={updates} archived={archived} />
 {
@@ -204,6 +208,14 @@ function countForTopic(topic: Topic): number {
   .brief .note a {
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+
+  .follow {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--accent);
   }
 
   .brief div > a {

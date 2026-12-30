@@ -29,7 +29,7 @@ const latest = stories
     </p>
   </div>
   {live && <p class="delay" role="status" hidden>Updates are running late. <a href={pagePath("live/")}>Check again</a></p>}
-  {live && <MyStack alerts={alerts} stories={stories} />}
+  {live && <MyStack alerts={alerts} stories={stories} asOf={live.data.built_at} />}
   <Alerts alerts={alerts} />
   {stories.length + alerts.length === 0 && <p class="empty">
     {live ? "No new stories yet." : "Live updates are unavailable."} <a href={pagePath()}>Read the latest paper</a>

@@ -72,11 +72,12 @@ function homepage(source: (typeof paper.sources)[number]): string {
       <li>It puts articles about the same event together, by comparing their words.</li>
       <li>
         It ranks each story. More newsrooms, more Hacker News points, an official source and fresh news
-        move a story up. When there is enough variety, no topic takes more than four of the first ten spots.
+        move a story up. When there are enough stories from all four topics, each gets at most
+        three of the first ten spots. On quieter days the paper fills gaps with the next ranked stories.
       </li>
       <li>
-        It ranks each security problem by known attacks, then by how many people use the package and
-        how serious the problem is.
+        Known attacks come first, followed by malicious packages and then severity. Within a risk
+        level, the paper takes turns across ecosystems, starting with the most downloaded packages.
       </li>
     </ol>
 

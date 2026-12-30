@@ -1,14 +1,34 @@
 ---
-import type { Alert, Project, Story } from "../editions";
+import { newestFirst, type Alert, type Project, type Story } from "../editions";
+import { storyPath } from "../storyPath";
 import { groups } from "../stack";
 
 interface Props {
   alerts: Alert[];
   stories: Story[];
   projects?: Project[];
+  asOf: Date;
 }
 
-const { alerts, stories, projects = [] } = Astro.props;
+const { alerts, stories, projects = [], asOf } = Astro.props;
+const since = asOf.getTime() - 7 * 86_400_000;
+const seen = new Set(stories.map(({ headline }) => headline.url));
+const recent = [];
+for (const { id, data } of await newestFirst()) {
+  if (data.built_at >= asOf || data.built_at.getTime() < since) continue;
+  for (const story of data.stories) {
+    const { headline, coverage } = story;
+    if (headline.published_at.getTime() < since || seen.has(headline.url)) continue;
+    seen.add(headline.url);
+    recent.push({
+      title: headline.title,
+      url: storyPath(id, story),
+      terms: [headline.publisher, ...coverage.map((link) => link.title)].join(" "),
+      date: headline.published_at.toISOString().slice(0, 10),
+    });
+  }
+  recent.sort((a, b) => b.date.localeCompare(a.date));
+}
 const entries = [
   ...alerts.map((alert) => ({
     type: "Alert",
@@ -69,6 +89,7 @@ const entries = [
         </li>
       ))}
     </ul>
+    <ul id="recent-stories" data-stories={JSON.stringify(recent)} hidden></ul>
   </div>
 </section>
 
@@ -82,6 +103,9 @@ const entries = [
   const edit = panel.querySelector<HTMLButtonElement>("#edit-stack")!;
   const matches = panel.querySelector<HTMLButtonElement>("#matches")!;
   const results = panel.querySelector<HTMLElement>("#stack-results")!;
+  const recentList = results.querySelector<HTMLUListElement>("#recent-stories")!;
+  const recent: { title: string; url: string; terms: string; date: string }[] =
+    JSON.parse(recentList.dataset.stories!);
   const status = panel.querySelector<HTMLElement>("[role=status]")!;
   const key = `my-stack:${import.meta.env.BASE_URL}`;
   let selected: string[] = [];
@@ -94,6 +118,7 @@ const entries = [
   function render() {
     const rules = selected.map((name) => ({ name, pattern: matcher(name) }));
     let count = 0;
+    recentList.replaceChildren();
     for (const item of results.querySelectorAll("li")) {
       const text = `${item.querySelector("a")!.textContent} ${item.dataset.terms}`;
       const hits = rules.filter(({ pattern }) => pattern.test(text));
@@ -101,12 +126,35 @@ const entries = [
       item.querySelector(".note")!.textContent = hits.map(({ name }) => name).join(", ");
       if (!item.hidden) count++;
     }
+    if (!count && rules.length) {
+      for (const story of recent) {
+        const hits = rules.filter(({ pattern }) => pattern.test(`${story.title} ${story.terms}`));
+        if (!hits.length) continue;
+        const row = document.createElement("li");
+        const date = document.createElement("time");
+        date.dateTime = date.textContent = story.date;
+        date.className = "label";
+        const link = document.createElement("a");
+        link.href = story.url;
+        link.textContent = story.title;
+        const tags = document.createElement("span");
+        tags.className = "note";
+        tags.textContent = hits.map(({ name }) => name).join(", ");
+        row.append(date, link, tags);
+        recentList.append(row);
+        if (recentList.childElementCount === 5) break;
+      }
+    }
+    const previous = recentList.childElementCount;
+    recentList.hidden = !previous;
     matches.hidden = !selected.length;
-    matches.textContent = `${count} ${count === 1 ? "match" : "matches"}`;
+    matches.textContent = previous ? `${previous} recent` : `${count} ${count === 1 ? "match" : "matches"}`;
     edit.textContent = selected.length ? "Edit stack" : "Choose technologies";
     results.querySelector("p")!.textContent = count
       ? `Following: ${selected.join(", ")}`
-      : `No mentions of ${selected.join(", ")} here. The full page is still available below.`;
+      : previous
+        ? "No matches here. From the past seven days, by publication date:"
+        : `No recent mentions of ${selected.join(", ")}. The full page is still available below.`;
   }
 
   function editing(open: boolean) {
@@ -282,7 +330,7 @@ const entries = [
     padding-block: 0.5rem;
   }
 
-  li:not([hidden]) {
+  ul :global(li:not([hidden])) {
     display: grid;
     grid-template-columns: 6rem 1fr minmax(5rem, 18%);
     gap: 0.25rem 1rem;
@@ -294,12 +342,12 @@ const entries = [
     margin-top: 0.5rem;
   }
 
-  li a {
+  ul :global(li a) {
     font: 600 1.125rem/1.3 var(--serif);
   }
 
   @media (max-width: 40rem) {
-    li:not([hidden]) {
+    ul :global(li:not([hidden])) {
       grid-template-columns: 1fr;
     }
   }
