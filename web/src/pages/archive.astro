@@ -1,6 +1,7 @@
 ---
 import { formatDate, newestFirst, pagePath } from "../editions";
 import Layout from "../layouts/Layout.astro";
+import DirectorySearch from "../components/DirectorySearch.astro";
 
 const editions = await newestFirst();
 ---
@@ -8,13 +9,20 @@ const editions = await newestFirst();
 <Layout title="Past editions">
   <div class="prose">
     <h1>Past editions</h1>
-    <p>Every front page stays here, exactly as it was printed.</p>
+    <p>Find an edition by date, headline, publisher or package. Each link opens the full paper.</p>
+    <DirectorySearch label="Search editions" placeholder="Try Linux or YYYY-MM-DD" />
     <ol>
       {
         editions.map(({ id, data }) => (
-          <li>
+          <li data-entry={[
+            id,
+            ...data.stories.flatMap((story) => [story.headline, ...story.coverage])
+              .map((link) => `${link.title} ${link.publisher}`),
+            ...data.alerts.map((alert) => alert.package),
+          ].join(" ")}>
             <span class="label">{formatDate(data.date)}</span>
-            <a href={pagePath(`${id}/`)}>{data.stories[0]?.headline.title}</a>
+            <a href={pagePath(`${id}/`)}>{data.stories[0].headline.title}</a>
+            <p class="note">{data.stories.length} stories · {data.alerts.length} alerts · {data.projects.length} projects</p>
           </li>
         ))
       }

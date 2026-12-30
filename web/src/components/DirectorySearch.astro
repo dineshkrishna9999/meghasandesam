@@ -1,0 +1,54 @@
+---
+interface Props {
+  label: string;
+  placeholder: string;
+}
+const { label, placeholder } = Astro.props;
+---
+
+<div id="directory-search" hidden>
+  <label for="filter">{label}</label>
+  <input id="filter" type="search" placeholder={placeholder} />
+  <span role="status" class="note"></span>
+</div>
+
+<script>
+  const search = document.querySelector<HTMLElement>("#directory-search")!;
+  const input = search.querySelector("input")!;
+  const items = document.querySelectorAll<HTMLElement>("[data-entry]");
+  function filter() {
+    const query = input.value.trim().toLowerCase();
+    let count = 0;
+    for (const item of items) {
+      item.hidden = !`${item.textContent} ${item.dataset.entry}`.toLowerCase().includes(query);
+      if (!item.hidden) count++;
+    }
+    for (const group of document.querySelectorAll<HTMLElement>("[data-group]")) {
+      const matches = group.querySelectorAll("[data-entry]:not([hidden])").length;
+      group.hidden = !matches;
+      group.querySelector("h3 span")!.textContent = `(${matches})`;
+    }
+    search.querySelector("[role=status]")!.textContent = !query ? "" :
+      count ? `${count} ${count === 1 ? "match" : "matches"}` : "No matches. Try another search.";
+  }
+  search.hidden = false;
+  input.addEventListener("input", filter);
+  filter();
+</script>
+
+<style>
+  div {
+    margin-top: 1rem;
+    font: 600 0.9375rem/1.5 var(--sans);
+  }
+  input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.375rem;
+    border: 1px solid var(--muted);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem var(--sans);
+  }
+</style>

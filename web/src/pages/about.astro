@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import DirectorySearch from "../components/DirectorySearch.astro";
 import { pagePath, Topic } from "../editions";
 import { paper } from "../paper";
 
@@ -39,7 +40,7 @@ function homepage(source: (typeof paper.sources)[number]): string {
   <div class="prose">
     <h1>How it works</h1>
     <p>
-      {paper.name} is a daily paper for people who build software. Every item should change what you
+      {paper.name} is a daily paper for people who build and run software. Every item should change what you
       use, build or learn. It leaves out funding, share prices, court cases and gadgets.
     </p>
 
@@ -71,7 +72,7 @@ function homepage(source: (typeof paper.sources)[number]): string {
       <li>It puts articles about the same event together, by comparing their words.</li>
       <li>
         It ranks each story. More newsrooms, more Hacker News points, an official source and fresh news
-        move a story up.
+        move a story up. When there is enough variety, no topic takes more than four of the first ten spots.
       </li>
       <li>
         It ranks each security problem by known attacks, then by how many people use the package and
@@ -81,8 +82,8 @@ function homepage(source: (typeof paper.sources)[number]): string {
 
     <h2>What it never does</h2>
     <p>
-      It does not write or change headlines. Every headline and picture comes from the publisher's
-      own feed, and links to the original article. It does not use AI. It does not track you or ask
+      Headlines link to the original articles. Pictures come from feeds or article previews.
+      The paper does not use AI. It does not track you or ask
       you to sign in. Pictures load from the publisher's server, so the publisher can see that visit.
     </p>
 
@@ -101,16 +102,17 @@ function homepage(source: (typeof paper.sources)[number]): string {
 
     <div id="sources" class="sources-directory">
       <h2>All {paper.sources.length} sources</h2>
-      <p>Click any source below to visit its site or release feed directly.</p>
+      <p>Visit a publisher or <a href={`${paper.repository}/issues/new?title=Suggest%20a%20source%3A%20`}>suggest a source</a> with a link to its feed.</p>
+      <DirectorySearch label="Find a source or category" placeholder="Try Kubernetes or cloud" />
       {
         groups.map((group) => (
-          <section class="source-group">
+          <section class="source-group" data-group>
             <h3>
               {group.title} <span>({group.sources.length})</span>
             </h3>
             <ul>
               {group.sources.map((source) => (
-                <li>
+                <li data-entry={group.title}>
                   <a href={homepage(source)}>{source.name}</a>
                 </li>
               ))}
