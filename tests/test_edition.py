@@ -42,6 +42,23 @@ def test_one_publisher_cannot_fill_the_page(make_article: MakeArticle) -> None:
     assert publishers == {"Engadget": 3}
 
 
+def test_repeated_publisher_yields_to_another_in_the_same_topic(make_article: MakeArticle) -> None:
+    stories = [
+        replace(
+            make_article(title, publisher, section=Topic.RELEASES),
+            discussion=Discussion(f"https://hn.example/{points}", points),
+        )
+        for title, publisher, points in (
+            ("Rust compiler released", "BBC", 900),
+            ("Linux adds network support", "BBC", 500),
+            ("Kubernetes updates scheduler", "CNBC", 10),
+        )
+    ]
+    edition = build_edition(stories, (), (), NOW)
+    assert [story.headline.publisher for story in edition.stories] == ["BBC", "CNBC", "BBC"]
+    assert edition.stories[0].headline.title == stories[0].title
+
+
 def test_summaries_are_never_published(make_article: MakeArticle) -> None:
     article = make_article("Hackers breach OpenAI", summary="Text owned by the publisher")
     assert "owned by the publisher" not in build_edition([article], (), (), NOW).model_dump_json()

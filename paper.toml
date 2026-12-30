@@ -2,7 +2,7 @@
 
 name = "Meghasandesam"
 tagline = "The Tech Newspaper"
-description = "What changed for developers today: what to fix, what launched and what to learn. No AI writes or ranks anything here."
+description = "A daily briefing for people who build and run software. What to fix, what shipped and what to learn."
 native_name = "మేఘసందేశం"
 name_meaning = "Telugu for “the message of the cloud”"
 url = "https://dineshkrishna9999.github.io/meghasandesam/"
@@ -37,6 +37,7 @@ keywords = [
     "privilege escalation", "gives you root", "flaw*", "credential*", "breached", "exfiltrat*",
     "compromise*", "hijack*", "security release*", "secret*", "trojan*", "stealer*", "rat",
     "signing key*", "auth bypass", "authentication bypass", "actively exploited", "hack",
+    "security breach*", "master key*",
 ]
 
 [[sections]]
@@ -52,7 +53,8 @@ keywords = [
 name = "AI"
 keywords = [
     "ai", "claude", "openai", "anthropic", "gpt*", "gemini", "gemma", "llm", "llms", "copilot",
-    "codex", "deepmind", "deepseek*", "qwen*", "llama*", "mistral*", "mcp", "open weights",
+    "codex", "deepmind", "deepseek*", "qwen*", "llama*", "mistral*", "mcp", "model context protocol",
+    "open weights",
 ]
 
 [[sections]]

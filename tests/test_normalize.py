@@ -78,6 +78,9 @@ def test_an_article_is_never_in_two_editions(config: PaperConfig) -> None:
         "Congress calls on AI bosses to testify",
         "Samsung launches a new phone",
         "Meta's AI chief called humans stupid",
+        "The year AI hacked it all",
+        "AI could be more security holes to patch",
+        "Coinbase says Christmas Day hack didn't affect customer funds",
     ],
 )
 def test_news_that_does_not_help_developers_is_dropped(config: PaperConfig, title: str) -> None:
@@ -91,6 +94,11 @@ def test_news_that_does_not_help_developers_is_dropped(config: PaperConfig, titl
         ("Anthropic launches Claude Opus", Topic.AI),
         ("OpenSSH 10.7 released", Topic.RELEASES),
         ("Cloud outage caused by a DNS bug", Topic.ARCHITECTURE),
+        ("Python 3.10 reaches end of life", Topic.RELEASES),
+        ("New npm flaw could be exploited remotely", Topic.FIX_NOW),
+        ("Model Context Protocol introduces a new transport", Topic.AI),
+        ("Ansible Galaxy offline following security breach", Topic.FIX_NOW),
+        ("PostgreSQL adds support for encrypted connections", Topic.RELEASES),
     ],
 )
 def test_story_goes_to_its_section(config: PaperConfig, title: str, section: Topic) -> None:

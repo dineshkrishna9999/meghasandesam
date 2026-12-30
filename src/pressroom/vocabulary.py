@@ -6,11 +6,13 @@ from typing import Final
 _NOT_NEWS: Final = re.compile(
     "|".join(
         (
-            r"\b(?:birthday|anniversary|predictions|gift guide|wordle|connections|quiz)\b",
+            r"\b(?:birthday|anniversary|predictions|gift guide|wordle|nyt connections|quiz)\b",
             r"\b(?:deals?|coupons?|promo codes?|sale|shopping|review|ranked|we tested)\b",
             r"\b(?:round.?up|year.in.review|year.ender|biggest announcements|news we announced)\b",
             r"^\[\$\]|stocks are |% off|\bof 20\d\d\b|\bvs\b|\((?:19|20)\d\d\)$",
-            r"\bbecame a reality in 20\d\d\b|\bcould be\b|\bhack week\b",
+            r"\bbecame a reality in 20\d\d\b|\bhack week\b|^the year (?:in |ai\b)",
+            r"\bcould be\b(?! (?:exploited|affected|compromised)\b)",
+            r"\b(?:customer|user) funds\b",
             r"^(?:how to|how long|best|the best|why|what|guide|a guide|check if|i|my) ",
             r"^(?:show|ask|tell) hn|^the \d+ (?:top|best) |^security updates for ",
         )
@@ -26,6 +28,7 @@ _EVENT: Final = re.compile(
     r"|files\b|bans?\b|sues\b|charge[sd]\b|approve|fine[sd]?\b|investigat|reports?\b|disclos"
     r"|open.sourc|now available|deprecat|supports?\b|compromis|hijack|malicious|flaw"
     r"|incident|hides\b|changes\b|faster|speed(?:s|ing) up|improve|^meet\b"
+    r"|end[ -]of[ -]life\b|ends? support\b|breaking changes?\b|retires?\b|sunsets?\b"
     r")",
     re.IGNORECASE,
 )

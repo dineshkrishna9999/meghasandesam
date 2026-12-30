@@ -124,6 +124,17 @@ def _pick(ranked: Iterable[RankedStory]) -> list[RankedStory]:
         if can_add(story, _MAX_PER_SECTION):
             add(story)
 
+    # Break up runs from one publisher without changing the topic mix or the lead.
+    for index in range(1, len(picked)):
+        previous = picked[index - 1].articles[0]
+        current = picked[index].articles[0]
+        if previous.publisher != current.publisher:
+            continue
+        for later in range(index + 1, len(picked)):
+            candidate = picked[later].articles[0]
+            if candidate.section == current.section and candidate.publisher != current.publisher:
+                picked[index], picked[later] = picked[later], picked[index]
+                break
     return picked
 
 
