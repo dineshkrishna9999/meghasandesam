@@ -1,12 +1,12 @@
 ---
 import FrontPage from "../components/FrontPage.astro";
-import { newestFirst } from "../editions";
+import { findTopics, newestFirst } from "../editions";
 import Layout from "../layouts/Layout.astro";
 
 const [latest] = await newestFirst();
 if (!latest) throw new Error("No edition found. Run `uv run pressroom` first.");
 ---
 
-<Layout page="paper" date={latest.data.date} stories={latest.data.stories}>
+<Layout page="paper" date={latest.data.date} topics={findTopics(latest.data)}>
   <FrontPage edition={latest} />
 </Layout>

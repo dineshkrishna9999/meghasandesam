@@ -1,6 +1,6 @@
 ---
 import FrontPage from "../components/FrontPage.astro";
-import { formatDate, newestFirst, type Edition } from "../editions";
+import { findTopics, formatDate, newestFirst, type Edition } from "../editions";
 import Layout from "../layouts/Layout.astro";
 
 interface Props {
@@ -19,7 +19,7 @@ const { edition } = Astro.props;
   title={formatDate(edition.data.date)}
   page="paper"
   date={edition.data.date}
-  stories={edition.data.stories}
+  topics={findTopics(edition.data)}
 >
   <FrontPage edition={edition} />
 </Layout>

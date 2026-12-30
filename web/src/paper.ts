@@ -4,7 +4,7 @@ import { parse } from "smol-toml";
 interface Source {
   name: string;
   url: string;
-  kind: "newsroom" | "official";
+  kind: "newsroom" | "official" | "releases";
   site?: string;
 }
 
@@ -18,7 +18,6 @@ interface Paper {
   repository: string;
   timezone: string;
   press_hour: number;
-  sections: { name: string }[];
   sources: Source[];
 }
 

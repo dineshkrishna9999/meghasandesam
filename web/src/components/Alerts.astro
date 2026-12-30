@@ -1,0 +1,147 @@
+---
+import { Topic, type Alert } from "../editions";
+
+interface Props {
+  alerts: Alert[];
+}
+
+const { alerts } = Astro.props;
+const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+
+function whatToDo(alert: Alert): string {
+  if (alert.fixed_in) return `Update to ${alert.fixed_in}`;
+  return alert.is_malware ? "Remove it now" : "No fix yet";
+}
+
+function risk(alert: Alert): string {
+  if (alert.is_exploited) return "Used in attacks";
+  return alert.is_malware ? "Malicious code" : `${alert.severity} risk`;
+}
+---
+
+{
+  alerts.length > 0 && (
+    <section class="alerts" data-topic={Topic.fixNow}>
+      <h2>Fix now</h2>
+      <p class="note">Security problems in packages that many people use. Do you use one of these?</p>
+      <ul>
+        {alerts.map((alert) => (
+          <li>
+            <a href={alert.url}>
+              <b class="package">{alert.package}</b>
+              <span class="note">
+                {alert.ecosystem}
+                {alert.weekly_downloads !== null &&
+                  `, ${compact.format(alert.weekly_downloads)} downloads a week`}
+              </span>
+              <span class="summary">{alert.summary}</span>
+              <span class:list={["risk", { urgent: alert.is_exploited || alert.is_malware }, alert.severity]}>
+                {risk(alert)}
+              </span>
+              <b class="action">{whatToDo(alert)}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .alerts {
+    margin-top: 1.625rem;
+    padding: 1.375rem 1.625rem 0.5rem;
+    border-top: 3px solid var(--live);
+    background: var(--tint);
+  }
+
+  .alerts[hidden] {
+    display: none;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  ul {
+    margin-top: 0.75rem;
+  }
+
+  li {
+    border-top: 1px solid var(--rule);
+  }
+
+  a {
+    display: grid;
+    grid-template: "package summary risk action" "from summary risk action" / 15rem minmax(0, 1fr) 8rem 9.5rem;
+    align-items: center;
+    column-gap: 1.5rem;
+    padding-block: 0.75rem;
+  }
+
+  a:hover {
+    text-decoration: none;
+  }
+
+  a:hover .package {
+    text-decoration: underline;
+  }
+
+  .package {
+    grid-area: package;
+    font: 600 1rem/1.35 var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .package + .note {
+    grid-area: from;
+    font-size: 0.8125rem;
+  }
+
+  .summary {
+    grid-area: summary;
+    font: 400 1.0625rem/1.35 var(--serif);
+  }
+
+  .risk {
+    grid-area: risk;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .risk::first-letter {
+    text-transform: uppercase;
+  }
+
+  .risk:is(.high, .critical, .urgent) {
+    color: var(--live);
+  }
+
+  .action {
+    grid-area: action;
+    font-size: 0.9375rem;
+    text-align: right;
+  }
+
+  @media (max-width: 62rem) {
+    a {
+      grid-template: "package action" "from risk" "summary summary" / minmax(0, 1fr) auto;
+      gap: 0.125rem 1rem;
+    }
+
+    .risk {
+      text-align: right;
+    }
+
+    .summary {
+      margin-top: 0.25rem;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .alerts {
+      padding-inline: 1.125rem;
+    }
+  }
+</style>

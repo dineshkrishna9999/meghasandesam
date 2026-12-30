@@ -1,11 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { pagePath } from "../editions";
+import { pagePath, Topic } from "../editions";
 import { paper } from "../paper";
 
 const groups = [
   { title: "Newsrooms", sources: paper.sources.filter(({ kind }) => kind === "newsroom") },
-  { title: "Official sources", sources: paper.sources.filter(({ kind }) => kind === "official") },
+  { title: "Official sources", sources: paper.sources.filter(({ kind }) => kind !== "newsroom") },
 ];
 
 const zone = new Intl.DateTimeFormat("en", { timeZone: paper.timezone, timeZoneName: "longGeneric" })
@@ -14,7 +14,9 @@ const zone = new Intl.DateTimeFormat("en", { timeZone: paper.timezone, timeZoneN
 const pressTime = `${paper.press_hour}:00 ${zone}`;
 
 function homepage(source: (typeof paper.sources)[number]): string {
-  return source.site ? `https://${source.site}` : new URL(source.url).origin;
+  if (source.site) return `https://${source.site}`;
+  // Many projects publish their versions on GitHub, so the first page of that site does not help.
+  return source.url.replace(/\/(?:releases|tags)\.atom$/, "");
 }
 ---
 
@@ -22,9 +24,26 @@ function homepage(source: (typeof paper.sources)[number]): string {
   <div class="prose">
     <h1>How it works</h1>
     <p>
-      When something big happens in tech, many newsrooms write about it. {paper.name} counts them. The
-      more independent newsrooms cover a story, the higher it goes on the page.
+      {paper.name} is a daily paper for people who build software. Every item should change what you
+      use, build or learn. It leaves out funding, share prices, court cases and gadgets.
     </p>
+
+    <h2>What is in it</h2>
+    <dl>
+      <dt>{Topic.fixNow}</dt>
+      <dd>
+        Security problems in packages that many people use, and the version that fixes them. They come
+        from the GitHub Advisory Database. Problems that attackers already use come first.
+      </dd>
+      <dt>{Topic.ai}</dt>
+      <dd>New models, and changes to the AI tools that developers use.</dd>
+      <dt>{Topic.releases}</dt>
+      <dd>New versions of languages, frameworks and tools. Small fixes are left out.</dd>
+      <dt>{Topic.architecture}</dt>
+      <dd>How companies build large systems, and what they learn when these systems fail.</dd>
+      <dt>{Topic.trending}</dt>
+      <dd>New GitHub projects with many stars. Each project is printed once.</dd>
+    </dl>
 
     <h2>How the page is made</h2>
     <ol>
@@ -33,10 +52,15 @@ function homepage(source: (typeof paper.sources)[number]): string {
         hours before {pressTime}. Later news goes to the <a href={pagePath("live/")}>Live page</a>,
         about every 30 minutes.
       </li>
-      <li>It removes shopping deals, quizzes, reviews and guides.</li>
+      <li>Engineering posts stay useful for longer, so the paper can print them for a week.</li>
       <li>It puts articles about the same event together, by comparing their words.</li>
       <li>
-        It ranks each story. More newsrooms, an official source and fresh news move a story up.
+        It ranks each story. More newsrooms, more Hacker News points, an official source and fresh news
+        move a story up.
+      </li>
+      <li>
+        It ranks each security problem by known attacks, then by how many people use the package and
+        how serious the problem is.
       </li>
     </ol>
 
@@ -50,8 +74,14 @@ function homepage(source: (typeof paper.sources)[number]): string {
     <h2>What it can get wrong</h2>
     <p>
       The program compares words, so it can join two different stories, or miss that two are the same.
-      A story with many newsrooms is widely covered. That does not prove it is true. If you see a
-      mistake, please <a href={`${paper.repository}/issues`}>report it</a>.
+      A story with many newsrooms is widely covered. That does not prove it is true. Stars can be
+      bought, so a popular project is not always a good or safe one. If you see a mistake, please{" "}
+      <a href={`${paper.repository}/issues`}>report it</a>.
+    </p>
+    <p>
+      {Topic.fixNow} is a short list and not a full security check. It can miss a problem in a package
+      that you use. For your own projects, also use a tool such as <code>npm audit</code>, <code
+        >pip-audit</code> or Dependabot.
     </p>
 
     {
@@ -78,6 +108,15 @@ function homepage(source: (typeof paper.sources)[number]): string {
 </Layout>
 
 <style>
+  dt {
+    margin-top: 0.75rem;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 0;
+  }
+
   ol {
     padding-left: 1.5rem;
     list-style: decimal;

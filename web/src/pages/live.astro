@@ -1,14 +1,16 @@
 ---
 import { getEntry } from "astro:content";
+import Alerts from "../components/Alerts.astro";
 import StoryCard from "../components/StoryCard.astro";
 import Time from "../components/Time.astro";
-import { pagePath } from "../editions";
+import { findTopics, pagePath } from "../editions";
 import Layout from "../layouts/Layout.astro";
 import "../styles/front-page.css";
 
 const TOP_STORIES = 3;
 
 const live = await getEntry("live", "live");
+const alerts = live?.data.alerts ?? [];
 const stories = live?.data.stories ?? [];
 const shared = stories.filter((story) => story.newsroom_count > 1).slice(0, TOP_STORIES);
 const biggest = shared.length === TOP_STORIES ? shared : [];
@@ -17,7 +19,7 @@ const latest = stories
   .sort((a, b) => b.headline.published_at.getTime() - a.headline.published_at.getTime());
 ---
 
-<Layout title="Live tech news" page="live" stories={stories}>
+<Layout title="Live tech news" page="live" topics={findTopics({ alerts, stories })}>
   <div class="intro">
     <h1>Live</h1>
     <p>
@@ -25,7 +27,8 @@ const latest = stories
       {live && <>Updated <Time date={live.data.built_at} />.</>}
     </p>
   </div>
-  {stories.length === 0 && <p class="empty">No new stories yet. Please come back soon.</p>}
+  <Alerts alerts={alerts} />
+  {stories.length + alerts.length === 0 && <p class="empty">No new stories yet. Please come back soon.</p>}
   {
     biggest.length > 0 && (
       <>

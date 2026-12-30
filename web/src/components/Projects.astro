@@ -1,0 +1,88 @@
+---
+import { topicOf, type Project } from "../editions";
+
+interface Props {
+  title: string;
+  note: string;
+  unit: string;
+  projects: Project[];
+}
+
+const { title, note, unit, projects } = Astro.props;
+---
+
+{
+  projects[0] && (
+    <section data-topic={topicOf(projects[0])}>
+      <h2>{title}</h2>
+      <p class="note">{note}</p>
+      <ul>
+        {projects.map((project) => (
+          <li>
+            <a href={project.url}>
+              <b>{project.name}</b>
+              <span class="about">{project.about}</span>
+              <span class="note">
+                {project.likes.toLocaleString("en")} {unit}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  section {
+    padding-block: 1.625rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  section[hidden] {
+    display: none;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem clamp(2rem, 3.4vw, 3.5rem);
+    margin-top: 1.125rem;
+  }
+
+  li {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  a {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  a:hover {
+    text-decoration: none;
+  }
+
+  a:hover b {
+    text-decoration: underline;
+  }
+
+  b {
+    color: var(--accent);
+    font: 600 1rem/1.35 var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .about {
+    display: -webkit-box;
+    overflow: hidden;
+    font: 400 1.0625rem/1.35 var(--serif);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+</style>

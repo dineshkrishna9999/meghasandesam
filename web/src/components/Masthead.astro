@@ -1,5 +1,5 @@
 ---
-import { formatDate, pagePath, type Page, type Story } from "../editions";
+import { formatDate, pagePath, type Page, type Topic } from "../editions";
 import { paper } from "../paper";
 import Icon from "./Icon.astro";
 import Sky from "./Sky.astro";
@@ -7,12 +7,11 @@ import Sky from "./Sky.astro";
 interface Props {
   page?: Page;
   date?: Date;
-  stories?: Story[];
+  topics?: Topic[];
 }
 
-const { page, date, stories = [] } = Astro.props;
+const { page, date, topics = [] } = Astro.props;
 const Name = page === "paper" ? "h1" : "p";
-const topics = paper.sections.filter(({ name }) => stories.some((story) => story.section === name));
 // The front page changes every day, so a shared paper links to its own date.
 const sharePath = date ? `${date.toISOString().slice(0, 10)}/` : "live/";
 const tabs: { page: Page; label: string; path: string }[] = [
@@ -64,9 +63,9 @@ const tabs: { page: Page; label: string; path: string }[] = [
       )
     }
     {
-      topics.map(({ name }) => (
-        <button type="button" aria-pressed="false" data-topic={name}>
-          {name}
+      topics.map((topic) => (
+        <button type="button" aria-pressed="false" data-topic={topic}>
+          {topic}
         </button>
       ))
     }
@@ -101,8 +100,8 @@ const tabs: { page: Page; label: string; path: string }[] = [
       const chosen = topic.dataset.topic;
       for (const other of topics) other.ariaPressed = String(other === topic);
       document.querySelector("main")!.classList.toggle("filtered", chosen !== undefined);
-      for (const story of document.querySelectorAll<HTMLElement>("article")) {
-        story.hidden = chosen !== undefined && story.dataset.topic !== chosen;
+      for (const item of document.querySelectorAll<HTMLElement>("main [data-topic]")) {
+        item.hidden = chosen !== undefined && item.dataset.topic !== chosen;
       }
     });
   }

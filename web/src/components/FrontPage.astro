@@ -1,51 +1,53 @@
 ---
 import type { Edition } from "../editions";
 import "../styles/front-page.css";
+import Alerts from "./Alerts.astro";
+import Projects from "./Projects.astro";
 import StoryCard from "./StoryCard.astro";
 
 interface Props {
   edition: Edition;
 }
 
-const { lead_style, stories, wire } = Astro.props.edition.data;
+const { alerts, stories, projects } = Astro.props.edition.data;
 
 // Rows get smaller as the rank gets lower. The last row takes every story that is left.
 const ROWS = [
-  { name: `lead ${lead_style}`, size: lead_style === "none" ? 0 : 1 },
   { name: "three", size: 3 },
   { name: "two", size: 2 },
   { name: "four", size: 4 },
   { name: "rest", size: stories.length },
 ];
 
+const [lead, ...others] = stories;
 let start = 0;
 const rows = ROWS.map(({ name, size }) => {
   const first = start;
   start += size;
-  return { name, first, stories: stories.slice(first, start) };
+  return { name, first, stories: others.slice(first, start) };
 }).filter((row) => row.stories.length > 0);
 ---
 
+<div class="row lead">{lead && <StoryCard story={lead} rank={1} />}</div>
+<Alerts alerts={alerts} />
 {
   rows.map((row) => (
-    <div class:list={["row", row.name]}>
+    <div class:list={["row", row.name, { mixed: row.stories.some(({ image }) => !image) }]}>
       {row.stories.map((story, i) => (
-        <StoryCard story={story} rank={row.first + i + 1} />
+        <StoryCard story={story} rank={row.first + i + 2} />
       ))}
     </div>
   ))
 }
-
-{
-  wire.length > 0 && (
-    <section class="beyond">
-      <div>
-        <h2>Beyond the newsrooms</h2>
-        <p>Official announcements, and links that are popular with developers.</p>
-      </div>
-      {wire.map((story) => (
-        <StoryCard story={{ ...story, image: null }} />
-      ))}
-    </section>
-  )
-}
+<Projects
+  title="Trending on GitHub"
+  note="New this week and popular. Popular does not mean safe, so check a project before you run it."
+  unit="stars"
+  projects={projects.filter(({ kind }) => kind === "repository")}
+/>
+<Projects
+  title="New AI models"
+  note="Open models from this week that you can download from Hugging Face."
+  unit="likes"
+  projects={projects.filter(({ kind }) => kind === "model")}
+/>

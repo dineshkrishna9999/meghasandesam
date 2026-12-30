@@ -14,11 +14,30 @@ const story = z.object({
   section: z.string(),
   headline: link,
   coverage: z.array(link),
-  // Editions printed before pictures were added do not have this field.
-  image: z.object({ url: z.url(), publisher: z.string(), article_url: z.url() }).nullish(),
+  image: z.object({ url: z.url(), publisher: z.string(), article_url: z.url() }).nullable(),
   newsroom_count: z.number(),
   discussion_url: z.url().nullable(),
   discussion_points: z.number(),
+});
+
+const alert = z.object({
+  package: z.string(),
+  ecosystem: z.string(),
+  severity: z.enum(["low", "medium", "high", "critical"]),
+  summary: z.string(),
+  url: z.url({ protocol: /^https$/ }),
+  fixed_in: z.string().nullable(),
+  weekly_downloads: z.number().nullable(),
+  is_malware: z.boolean(),
+  is_exploited: z.boolean(),
+});
+
+const project = z.object({
+  kind: z.enum(["repository", "model"]),
+  name: z.string(),
+  about: z.string(),
+  url: z.url({ protocol: /^https$/ }),
+  likes: z.number(),
 });
 
 const editions = defineCollection({
@@ -26,15 +45,19 @@ const editions = defineCollection({
   schema: z.object({
     date: z.coerce.date(),
     built_at: z.coerce.date(),
-    lead_style: z.enum(["banner", "standard", "none"]),
+    alerts: z.array(alert),
     stories: z.array(story).min(1),
-    wire: z.array(story),
+    projects: z.array(project),
   }),
 });
 
 const live = defineCollection({
   loader: glob({ base: "..", pattern: "live.json" }),
-  schema: z.object({ built_at: z.coerce.date(), stories: z.array(story) }),
+  schema: z.object({
+    built_at: z.coerce.date(),
+    alerts: z.array(alert),
+    stories: z.array(story),
+  }),
 });
 
 export const collections = { editions, live };

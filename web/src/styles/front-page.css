@@ -1,11 +1,7 @@
-.row,
-.beyond {
+.row {
   --gap: clamp(2rem, 3.4vw, 3.5rem);
   display: grid;
   column-gap: var(--gap);
-}
-
-.row {
   padding-block: 1.625rem;
   border-bottom: 1px solid var(--ink);
 }
@@ -42,12 +38,12 @@ article {
   column-gap: 1.25rem;
 }
 
-/* Few of these stories have a picture. Below the words, it keeps the headlines level. */
-.four article {
+/* When only some stories have a picture, it goes below the words. This keeps the headlines level. */
+:is(.three, .four).mixed article {
   grid-template-areas: "topic" "title" "facts" "picture";
 }
 
-.four figure {
+:is(.three, .four).mixed figure {
   margin: 0.875rem 0 0;
 }
 
@@ -156,6 +152,12 @@ img.whole {
   object-fit: scale-down;
 }
 
+/* Engineering posts use diagrams. A cropped diagram cannot be read. */
+[data-topic="Architecture"] img {
+  background: #ffffff;
+  object-fit: contain;
+}
+
 figcaption {
   margin-top: 0.25rem;
   color: var(--muted);
@@ -227,15 +229,11 @@ details b {
 }
 
 .lead h2 {
-  font-size: clamp(2.5rem, 4.4vw, 4rem);
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem);
   font-weight: 640;
   line-height: 1.02;
   letter-spacing: -0.022em;
   text-wrap: balance;
-}
-
-.lead.banner h2 {
-  font-size: clamp(2.625rem, 5.3vw, 4.875rem);
 }
 
 .lead .topic,
@@ -254,42 +252,6 @@ details b {
 
 .lead img {
   aspect-ratio: 5 / 3;
-}
-
-.beyond {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  row-gap: 1.5rem;
-  margin-top: 1.75rem;
-  padding: 1.625rem;
-  border-top: 3px solid var(--accent);
-  background: var(--tint);
-}
-
-.beyond > div h2 {
-  color: var(--accent);
-  font-size: 2rem;
-}
-
-.beyond > div p {
-  margin-top: 0.5rem;
-  color: var(--muted);
-}
-
-.beyond article {
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--rule);
-}
-
-.beyond article::before {
-  display: none;
-}
-
-.beyond article h2 {
-  font-size: 1.375rem;
-}
-
-.beyond:not(:has(article:not([hidden]))) {
-  display: none;
 }
 
 @media (min-width: 50.0625rem) {
@@ -341,8 +303,7 @@ details b {
 }
 
 @media (max-width: 62rem) {
-  .four,
-  .beyond {
+  .four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -407,10 +368,5 @@ details b {
   .filtered .row article:has(figure) {
     grid-template: "topic picture" auto "title picture" 1fr "facts facts" auto / minmax(0, 1fr) 31%;
     column-gap: 0.875rem;
-  }
-
-  .beyond {
-    grid-template-columns: minmax(0, 1fr);
-    padding-inline: 1.125rem;
   }
 }
