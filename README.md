@@ -10,7 +10,9 @@ It reads 40 sources and Hacker News, joins articles about the same event, and ra
 how many independent newsrooms cover it. Every headline is the publisher's own and links to the
 original article.
 
-> Early work. The engine runs. The website comes next.
+**[Read today's paper](https://dineshkrishna9999.github.io/meghasandesam/)**
+
+[![Meghasandesam, The Tech Newspaper](web/public/share.png)](https://dineshkrishna9999.github.io/meghasandesam/)
 
 ## Print an edition
 
@@ -20,7 +22,14 @@ You need [uv](https://docs.astral.sh/uv/).
 uv run pressroom
 ```
 
-This writes `editions/YYYY-MM-DD.json`.
+This writes `editions/YYYY-MM-DD.json`. To see it as a newspaper, you also need
+[Node.js](https://nodejs.org) 22.23 or later:
+
+```sh
+cd web
+npm install
+npm run dev
+```
 
 ## How a story earns its place
 
@@ -36,7 +45,13 @@ Grouping uses word overlap, so it can make mistakes. If you see one, please open
 
 ## Make your own paper
 
-Edit [`paper.toml`](paper.toml). It holds the name, sections, keywords and sources.
+1. Fork this repo.
+2. Edit [`paper.toml`](paper.toml). It holds the name, web address, sections, keywords and sources.
+3. Replace `share.png` and `favicon.svg` in `web/public`.
+4. In the repo settings, open **Pages** and set the source to **GitHub Actions**.
+5. Open the **Actions** tab, turn on workflows, and run **Publish**.
+
+A new edition then prints every day at about 07:17 UTC.
 
 ## Development
 
@@ -44,6 +59,7 @@ Edit [`paper.toml`](paper.toml). It holds the name, sections, keywords and sourc
 uv run pytest
 uv run ruff check .
 uv run mypy
+cd web && npm run check
 ```
 
 ## Licence
