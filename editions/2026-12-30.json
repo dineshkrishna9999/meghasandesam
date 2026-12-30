@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "built_at": "2026-12-30T09:05:21.899980Z",
+  "built_at": "2026-12-30T09:48:38.679609Z",
   "lead_style": "banner",
   "stories": [
     {
@@ -49,18 +49,18 @@
           "published_at": "2026-12-29T23:24:25Z"
         },
         {
-          "title": "Google cries thief as attacker steals code from two AI models",
-          "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
-          "publisher": "The Register",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T23:24:30Z"
-        },
-        {
           "title": "Google says cutting-edge AI code stolen in Christmas hack",
           "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
           "publisher": "BBC",
           "origin": "newsroom",
           "published_at": "2026-12-30T03:43:45Z"
+        },
+        {
+          "title": "Google cries thief as attacker steals code from two AI models",
+          "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581",
+          "publisher": "The Register",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T23:24:30Z"
         },
         {
           "title": "Google reports cyber intrusion, says attacker copied code from two Gemini AI models",
@@ -77,6 +77,13 @@
           "published_at": "2026-12-30T05:54:05Z"
         },
         {
+          "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T09:16:32Z"
+        },
+        {
           "title": "Unauthorized exfiltration from a testing environment",
           "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
           "publisher": "Google",
@@ -84,9 +91,14 @@
           "published_at": "2026-12-29T14:16:35Z"
         }
       ],
+      "image": {
+        "url": "https://www.engadget.com/img/gallery/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/l-intro-1798560401.jpg",
+        "publisher": "Engadget",
+        "article_url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/"
+      },
       "newsroom_count": 9,
       "discussion_url": "https://news.ycombinator.com/item?id=51104011",
-      "discussion_points": 1656
+      "discussion_points": 1660
     },
     {
       "section": "Security",
@@ -148,9 +160,14 @@
           "published_at": "2026-12-29T01:18:53Z"
         }
       ],
+      "image": {
+        "url": "https://www.engadget.com/img/gallery/anthropic-removes-device-fingerprinting-code-from-claude-apps-following-public-backlash/l-intro-1798562369.jpg",
+        "publisher": "Engadget",
+        "article_url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
+      },
       "newsroom_count": 6,
       "discussion_url": "https://news.ycombinator.com/item?id=51097445",
-      "discussion_points": 1096
+      "discussion_points": 1097
     },
     {
       "section": "AI",
@@ -191,9 +208,14 @@
           "published_at": "2026-12-30T00:02:26Z"
         }
       ],
+      "image": {
+        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0,0,100,100",
+        "publisher": "The Verge",
+        "article_url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+      },
       "newsroom_count": 5,
       "discussion_url": "https://news.ycombinator.com/item?id=51109732",
-      "discussion_points": 119
+      "discussion_points": 122
     },
     {
       "section": "Policy",
@@ -234,36 +256,12 @@
           "published_at": "2026-12-30T01:52:42Z"
         }
       ],
-      "newsroom_count": 5,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Policy",
-      "headline": {
-        "title": "Singapore charges Megaspeed over Nvidia server shipments",
-        "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/",
-        "publisher": "SiliconANGLE",
-        "origin": "newsroom",
-        "published_at": "2026-12-28T23:30:45Z"
+      "image": {
+        "url": "https://www.engadget.com/img/gallery/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/l-intro-1798568561.jpg",
+        "publisher": "Engadget",
+        "article_url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/"
       },
-      "coverage": [
-        {
-          "title": "Megaspeed now faces criminal charges in Singapore",
-          "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
-          "publisher": "TechCrunch",
-          "origin": "newsroom",
-          "published_at": "2026-12-28T21:24:37Z"
-        },
-        {
-          "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
-          "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
-          "publisher": "The New York Times",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T21:30:47Z"
-        }
-      ],
-      "newsroom_count": 3,
+      "newsroom_count": 5,
       "discussion_url": null,
       "discussion_points": 0
     },
@@ -292,7 +290,35 @@
           "published_at": "2026-12-29T01:19:53Z"
         }
       ],
+      "image": {
+        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/code-1.png",
+        "publisher": "SiliconANGLE",
+        "article_url": "https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry/"
+      },
       "newsroom_count": 3,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Security",
+      "headline": {
+        "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T19:17:32Z"
+      },
+      "coverage": [
+        {
+          "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+          "publisher": "SecurityWeek",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T08:22:42Z"
+        }
+      ],
+      "image": null,
+      "newsroom_count": 2,
       "discussion_url": null,
       "discussion_points": 0
     },
@@ -314,28 +340,7 @@
           "published_at": "2026-12-29T16:32:43Z"
         }
       ],
-      "newsroom_count": 2,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Security",
-      "headline": {
-        "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
-        "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
-        "publisher": "SecurityWeek",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T08:22:42Z"
-      },
-      "coverage": [
-        {
-          "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-          "publisher": "BleepingComputer",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T19:17:32Z"
-        }
-      ],
+      "image": null,
       "newsroom_count": 2,
       "discussion_url": null,
       "discussion_points": 0
@@ -358,6 +363,34 @@
           "published_at": "2026-12-29T20:36:45Z"
         }
       ],
+      "image": null,
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Policy",
+      "headline": {
+        "title": "Singapore charges Megaspeed over Nvidia server shipments",
+        "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/",
+        "publisher": "SiliconANGLE",
+        "origin": "newsroom",
+        "published_at": "2026-12-28T23:30:45Z"
+      },
+      "coverage": [
+        {
+          "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
+          "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
+          "publisher": "The New York Times",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T21:30:47Z"
+        }
+      ],
+      "image": {
+        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/Hopper-Arch-H100-SXM-Image.jpg",
+        "publisher": "SiliconANGLE",
+        "article_url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/"
+      },
       "newsroom_count": 2,
       "discussion_url": null,
       "discussion_points": 0
@@ -365,21 +398,22 @@
     {
       "section": "Security",
       "headline": {
-        "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
-        "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
-        "publisher": "SecurityWeek",
+        "title": "Citrix discloses breach, urges customers to rotate credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+        "publisher": "BleepingComputer",
         "origin": "newsroom",
-        "published_at": "2026-12-29T10:50:00Z"
+        "published_at": "2026-12-29T08:14:58Z"
       },
       "coverage": [
         {
-          "title": "Citrix discloses breach, urges customers to rotate credentials",
-          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-          "publisher": "BleepingComputer",
+          "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+          "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+          "publisher": "SecurityWeek",
           "origin": "newsroom",
-          "published_at": "2026-12-29T08:14:58Z"
+          "published_at": "2026-12-29T10:50:00Z"
         }
       ],
+      "image": null,
       "newsroom_count": 2,
       "discussion_url": null,
       "discussion_points": 0
@@ -394,6 +428,7 @@
         "published_at": "2026-12-30T06:23:11Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -408,6 +443,11 @@
         "published_at": "2026-12-30T04:55:26Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://th-i.thgim.com/public/incoming/p63op/article71871214.ece/alternates/LANDSCAPE_1200/2026-12-29T095406Z_1835878798_RC2JSFA09YVT_RTRMADP_3_TESLA-NHTSA-DOORS.JPG",
+        "publisher": "The Hindu",
+        "article_url": "https://www.thehindu.com/sci-tech/technology/us-regulator-expands-tesla-door-handle-probe-to-37-million-vehicles/article71871211.ece"
+      },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -422,6 +462,7 @@
         "published_at": "2026-12-30T00:45:43Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -444,9 +485,14 @@
           "published_at": "2026-12-29T20:01:30Z"
         }
       ],
+      "image": {
+        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/glibclinuxbug.png",
+        "publisher": "SiliconANGLE",
+        "article_url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/"
+      },
       "newsroom_count": 1,
       "discussion_url": "https://news.ycombinator.com/item?id=51109070",
-      "discussion_points": 1097
+      "discussion_points": 1122
     },
     {
       "section": "Business",
@@ -458,6 +504,11 @@
         "published_at": "2026-12-29T17:15:06Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/robbyant-r2.png",
+        "publisher": "SiliconANGLE",
+        "article_url": "https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/"
+      },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -472,6 +523,11 @@
         "published_at": "2026-12-29T13:21:23Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://cdn.mos.cms.futurecdn.net/utQMXssZWExxsFnoYVBQL-1920-80.png",
+        "publisher": "Tom's Hardware",
+        "article_url": "https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas"
+      },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -486,6 +542,7 @@
         "published_at": "2026-12-29T13:13:40Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -500,6 +557,7 @@
         "published_at": "2026-12-29T10:58:18Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -514,20 +572,11 @@
         "published_at": "2026-12-30T09:00:00Z"
       },
       "coverage": [],
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Developers",
-      "headline": {
-        "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-        "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-        "publisher": "BleepingComputer",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T08:14:11Z"
+      "image": {
+        "url": "https://res.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/en/headerimage/swift-concurrency-stale-results-cancellation-races-header-1797933465394.jpg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
       },
-      "coverage": [],
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -542,20 +591,26 @@
         "published_at": "2026-12-29T04:10:16Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/Screenshot-from-2026-12-29-11-09-49.png",
+        "publisher": "SiliconANGLE",
+        "article_url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
+      },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Hardware",
+      "section": "Developers",
       "headline": {
-        "title": "Texas congressman challenges permitting process of SpaceX-linked gas plant",
-        "url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/",
-        "publisher": "Data Center Dynamics",
+        "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+        "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+        "publisher": "BleepingComputer",
         "origin": "newsroom",
-        "published_at": "2026-12-30T08:00:49Z"
+        "published_at": "2026-12-30T08:14:11Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -570,6 +625,30 @@
         "published_at": "2026-12-30T07:52:00Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://res.infoq.com/news/2026/12/parcel-3-alpha-rust/en/headerimage/generatedHeaderImage-1798044942573.jpg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Hardware",
+      "headline": {
+        "title": "Texas congressman challenges permitting process of SpaceX-linked gas plant",
+        "url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/",
+        "publisher": "Data Center Dynamics",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T08:00:49Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://media.datacenterdynamics.com/media/images/GettyImages-520620215.2e16d0ba.fill-750x500.jpg",
+        "publisher": "Data Center Dynamics",
+        "article_url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/"
+      },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -584,6 +663,11 @@
         "published_at": "2026-12-30T04:30:32Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://th-i.thgim.com/public/incoming/8gueqw/article71871210.ece/alternates/LANDSCAPE_1200/2026-12-29T110204Z_2076176537_RC2IGOAF3OVG_RTRMADP_3_AI-YEARENDER.JPG",
+        "publisher": "The Hindu",
+        "article_url": "https://www.thehindu.com/sci-tech/technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/article71871208.ece"
+      },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
@@ -598,26 +682,17 @@
         "published_at": "2026-12-30T04:05:41Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://th-i.thgim.com/public/incoming/of7uh6/article71871193.ece/alternates/LANDSCAPE_1200/2026-12-22T182909Z_671879628_RC2MICAKQJ7F_RTRMADP_3_NVIDIA-RATINGS-SPGLOBAL.JPG",
+        "publisher": "The Hindu",
+        "article_url": "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece"
+      },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
     }
   ],
   "wire": [
-    {
-      "section": "Security",
-      "headline": {
-        "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-        "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-        "publisher": "CISA",
-        "origin": "official",
-        "published_at": "2026-12-29T12:00:00Z"
-      },
-      "coverage": [],
-      "newsroom_count": 0,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
     {
       "section": "Developers",
       "headline": {
@@ -628,6 +703,7 @@
         "published_at": "2026-12-29T00:00:00Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 0,
       "discussion_url": null,
       "discussion_points": 0
@@ -642,6 +718,7 @@
         "published_at": "2026-12-29T11:37:46Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 0,
       "discussion_url": "https://news.ycombinator.com/item?id=51102198",
       "discussion_points": 708
@@ -656,6 +733,7 @@
         "published_at": "2026-12-29T18:30:00Z"
       },
       "coverage": [],
+      "image": null,
       "newsroom_count": 0,
       "discussion_url": null,
       "discussion_points": 0
@@ -670,6 +748,11 @@
         "published_at": "2026-12-29T17:27:16Z"
       },
       "coverage": [],
+      "image": {
+        "url": "https://www.eff.org/files/banner_library/2027-year-review-banners-meetingthemoment1_free_speech.jpg",
+        "publisher": "EFF",
+        "article_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one"
+      },
       "newsroom_count": 0,
       "discussion_url": null,
       "discussion_points": 0
