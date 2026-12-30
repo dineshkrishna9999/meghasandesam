@@ -1,0 +1,315 @@
+# Everything that makes this paper yours. Edit this file to print your own.
+
+name = "Name To Come"
+tagline = "Stay ahead."
+
+# A story goes to the first section with a matching keyword, so order matters.
+# Keywords match whole words. End one with * to match any ending.
+
+[[sections]]
+name = "Security"
+keywords = [
+    "breach*", "cyber*", "exfiltrat*", "hack", "hacks", "hacked", "hacker*", "ransomware",
+    "security flaw*", "vulnerab*", "malware", "phish*", "exploit*", "zero-day*", "zero day*",
+    "privacy", "fingerprinting", "intrusion*", "data collection", "stole", "spyware", "botnet*",
+]
+
+[[sections]]
+name = "Policy"
+keywords = [
+    "court*", "regulat*", "lawsuit*", "sues", "sued", "congress", "testif*", "antitrust",
+    "commission", "legislation", "probe", "charges", "ruling", "judge", "appeal*", "sanction*",
+    "lawmakers", "parliament", "ban", "bans", "privacy policy",
+]
+
+[[sections]]
+name = "Developers"
+keywords = [
+    "github", "linux", "kernel", "glibc", "kubernetes", "node.js", "compiler*", "postgres*", "rust",
+    "python", "programming", "open source", "open-source", "developer*", "database*", "api", "apis",
+    "javascript", "typescript", "docker",
+]
+
+[[sections]]
+name = "Business"
+keywords = [
+    "ipo", "acqui*", "investment*", "million", "billion", "raises", "funding", "layoff*", "stock",
+    "merger", "revenue", "financing", "valuation",
+]
+
+[[sections]]
+name = "AI"
+keywords = [
+    "ai", "claude", "openai", "anthropic", "gpt*", "gemini", "chatbot*", "llm", "llms", "copilot",
+    "deepmind",
+]
+
+[[sections]]
+name = "Hardware"
+keywords = [
+    "iphone*", "android", "laptop*", "headset*", "console*", "pixel", "chip*", "nvidia",
+    "processor*", "smartphone*", "robot*", "satellite*", "spacex", "tesla", "gpu*", "cpu*",
+    "macbook*", "playstation", "quantum", "camera*", "television*",
+]
+
+# kind:    "newsroom" counts towards a story's rank. "official" is a company or project blog.
+# site:    links to this address on Hacker News are credited to this source.
+# section: used when no keyword matches. Without it, an unmatched article is dropped.
+# owner:   newsrooms with the same owner count once.
+
+[[sources]]
+name = "TechCrunch"
+url = "https://techcrunch.com/feed/"
+site = "techcrunch.com"
+kind = "newsroom"
+
+[[sources]]
+name = "The Verge"
+url = "https://www.theverge.com/rss/index.xml"
+site = "theverge.com"
+kind = "newsroom"
+
+[[sources]]
+name = "Ars Technica"
+url = "https://feeds.arstechnica.com/arstechnica/index"
+site = "arstechnica.com"
+kind = "newsroom"
+owner = "Condé Nast"
+
+[[sources]]
+name = "Wired"
+url = "https://www.wired.com/feed/rss"
+site = "wired.com"
+kind = "newsroom"
+owner = "Condé Nast"
+
+[[sources]]
+name = "MIT Technology Review"
+url = "https://www.technologyreview.com/feed/"
+site = "technologyreview.com"
+kind = "newsroom"
+
+[[sources]]
+name = "The Register"
+url = "https://www.theregister.com/headlines.atom"
+site = "theregister.com"
+kind = "newsroom"
+
+[[sources]]
+name = "BBC"
+url = "https://feeds.bbci.co.uk/news/technology/rss.xml"
+kind = "newsroom"
+
+[[sources]]
+name = "The New York Times"
+url = "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"
+site = "nytimes.com"
+kind = "newsroom"
+
+[[sources]]
+name = "CNBC"
+url = "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+site = "cnbc.com"
+kind = "newsroom"
+section = "Business"
+
+[[sources]]
+name = "Engadget"
+url = "https://www.engadget.com/rss.xml"
+site = "engadget.com"
+kind = "newsroom"
+
+[[sources]]
+name = "404 Media"
+url = "https://www.404media.co/rss/"
+site = "404media.co"
+kind = "newsroom"
+
+[[sources]]
+name = "BleepingComputer"
+url = "https://www.bleepingcomputer.com/feed/"
+site = "bleepingcomputer.com"
+kind = "newsroom"
+section = "Security"
+
+[[sources]]
+name = "The Hindu"
+url = "https://www.thehindu.com/sci-tech/technology/feeder/default.rss"
+kind = "newsroom"
+
+[[sources]]
+name = "InfoQ"
+url = "https://feed.infoq.com/"
+kind = "newsroom"
+section = "Developers"
+
+[[sources]]
+name = "LWN"
+url = "https://lwn.net/headlines/rss"
+site = "lwn.net"
+kind = "newsroom"
+section = "Developers"
+
+[[sources]]
+name = "Krebs on Security"
+url = "https://krebsonsecurity.com/feed/"
+site = "krebsonsecurity.com"
+kind = "newsroom"
+section = "Security"
+
+[[sources]]
+name = "Phoronix"
+url = "https://www.phoronix.com/rss.php"
+site = "phoronix.com"
+kind = "newsroom"
+section = "Developers"
+
+[[sources]]
+name = "The New Stack"
+url = "https://thenewstack.io/feed/"
+kind = "newsroom"
+section = "Developers"
+
+[[sources]]
+name = "SecurityWeek"
+url = "https://www.securityweek.com/feed/"
+kind = "newsroom"
+section = "Security"
+
+[[sources]]
+name = "Rest of World"
+url = "https://restofworld.org/feed/"
+site = "restofworld.org"
+kind = "newsroom"
+
+[[sources]]
+name = "Tech.eu"
+url = "https://tech.eu/feed/"
+kind = "newsroom"
+section = "Business"
+
+[[sources]]
+name = "SiliconANGLE"
+url = "https://siliconangle.com/feed/"
+site = "siliconangle.com"
+kind = "newsroom"
+
+[[sources]]
+name = "Data Center Dynamics"
+url = "https://www.datacenterdynamics.com/en/rss/"
+kind = "newsroom"
+section = "Hardware"
+
+[[sources]]
+name = "Tom's Hardware"
+url = "https://www.tomshardware.com/feeds/all"
+site = "tomshardware.com"
+kind = "newsroom"
+section = "Hardware"
+
+[[sources]]
+name = "OpenAI"
+url = "https://openai.com/news/rss.xml"
+site = "openai.com"
+kind = "official"
+section = "AI"
+
+[[sources]]
+name = "Google"
+url = "https://blog.google/technology/ai/rss/"
+site = "blog.google"
+kind = "official"
+section = "AI"
+
+[[sources]]
+name = "GitHub"
+url = "https://github.blog/changelog/feed/"
+site = "github.blog"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "Cloudflare"
+url = "https://blog.cloudflare.com/rss/"
+site = "blog.cloudflare.com"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "Rust"
+url = "https://blog.rust-lang.org/feed.xml"
+site = "blog.rust-lang.org"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "Python"
+url = "https://blog.python.org/feeds/posts/default"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "Kubernetes"
+url = "https://kubernetes.io/feed.xml"
+site = "kubernetes.io"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "CISA"
+url = "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+kind = "official"
+section = "Security"
+
+[[sources]]
+name = "Node.js"
+url = "https://github.com/nodejs/node/releases.atom"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "Go"
+url = "https://go.dev/blog/feed.atom"
+site = "go.dev"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "PostgreSQL"
+url = "https://www.postgresql.org/news.rss"
+site = "postgresql.org"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "Mozilla"
+url = "https://blog.mozilla.org/en/feed/"
+site = "blog.mozilla.org"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "AWS"
+url = "https://aws.amazon.com/blogs/aws/feed/"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "Docker"
+url = "https://www.docker.com/blog/feed/"
+kind = "official"
+section = "Developers"
+
+[[sources]]
+name = "EFF"
+url = "https://www.eff.org/rss/updates.xml"
+site = "eff.org"
+kind = "official"
+section = "Policy"
+
+[[sources]]
+name = "Apple"
+url = "https://www.apple.com/newsroom/rss-feed.rss"
+site = "apple.com"
+kind = "official"
+section = "Hardware"
