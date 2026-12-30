@@ -1,39 +1,107 @@
 {
   "date": "2026-12-30",
-  "built_at": "2026-12-30T09:48:38.679609Z",
-  "lead_style": "banner",
+  "built_at": "2026-12-30T06:00:00+05:30",
+  "alerts": [
+    {
+      "package": "vnu-jar",
+      "ecosystem": "npm",
+      "severity": "critical",
+      "summary": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "url": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "fixed_in": "26.12.22",
+      "weekly_downloads": 219448,
+      "is_malware": false,
+      "is_exploited": true
+    },
+    {
+      "package": "tar",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
+      "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+      "fixed_in": "8.1.9",
+      "weekly_downloads": 112532193,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "node-forge",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": " Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
+      "url": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
+      "fixed_in": "1.4.5",
+      "weekly_downloads": 53498417,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "html-minifier-terser",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "HTML Minifier: Denial of service through quadratic processing time on crafted input",
+      "url": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+      "fixed_in": null,
+      "weekly_downloads": 16599625,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "bun",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
+      "url": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+      "fixed_in": "1.4.4",
+      "weekly_downloads": 7131157,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "vite-plus",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "Vite+: Code execution via project registry settings forwarded by npm",
+      "url": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+      "fixed_in": "1.12.0",
+      "weekly_downloads": 6916849,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "ua-parser-js",
+      "ecosystem": "npm",
+      "severity": "medium",
+      "summary": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
+      "url": "https://github.com/advisories/GHSA-xmcr-vgrj-vxj8",
+      "fixed_in": "2.0.11",
+      "weekly_downloads": 42005931,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "mongoose",
+      "ecosystem": "npm",
+      "severity": "medium",
+      "summary": "Mongoose: Own `__proto__` keys in query and aggregate options inject inherited options, bypassing application-side option filtering",
+      "url": "https://github.com/advisories/GHSA-5cx5-32j5-vrmm",
+      "fixed_in": "9.13.5",
+      "weekly_downloads": 7798631,
+      "is_malware": false,
+      "is_exploited": false
+    }
+  ],
   "stories": [
     {
-      "section": "Security",
+      "section": "AI",
       "headline": {
-        "title": "Google says a hacker stole code from two of its Gemini AI models",
-        "url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/",
-        "publisher": "Engadget",
+        "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+        "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+        "publisher": "BleepingComputer",
         "origin": "newsroom",
-        "published_at": "2026-12-29T16:10:24Z"
+        "published_at": "2026-12-29T15:00:16Z"
       },
       "coverage": [
-        {
-          "title": "Google says attacker stole code of Gemini AI models in cyber breach",
-          "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
-          "publisher": "CNBC",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T21:08:46Z"
-        },
-        {
-          "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
-          "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
-          "publisher": "The New York Times",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T19:17:00Z"
-        },
-        {
-          "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
-          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-          "publisher": "BleepingComputer",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T15:00:16Z"
-        },
         {
           "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
           "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
@@ -42,18 +110,11 @@
           "published_at": "2026-12-29T17:58:28Z"
         },
         {
-          "title": "Hackers steal code of Google’s Carbon and Hydrogen models",
-          "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/",
-          "publisher": "SiliconANGLE",
+          "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+          "publisher": "The Hacker News",
           "origin": "newsroom",
-          "published_at": "2026-12-29T23:24:25Z"
-        },
-        {
-          "title": "Google says cutting-edge AI code stolen in Christmas hack",
-          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-          "publisher": "BBC",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T03:43:45Z"
+          "published_at": "2026-12-29T16:11:48Z"
         },
         {
           "title": "Google cries thief as attacker steals code from two AI models",
@@ -61,27 +122,6 @@
           "publisher": "The Register",
           "origin": "newsroom",
           "published_at": "2026-12-29T23:24:30Z"
-        },
-        {
-          "title": "Google reports cyber intrusion, says attacker copied code from two Gemini AI models",
-          "url": "https://www.thehindu.com/sci-tech/technology/google-reports-cyber-intrusion-says-attacker-copied-code-from-two-gemini-ai-models/article71870178.ece",
-          "publisher": "The Hindu",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T23:22:23Z"
-        },
-        {
-          "title": "Google says hacker accessed code from two AI models",
-          "url": "https://www.thehindu.com/sci-tech/technology/google-says-hacker-accessed-code-from-two-ai-models/article71871462.ece",
-          "publisher": "The Hindu",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T05:54:05Z"
-        },
-        {
-          "title": "Coinbase says Christmas Day hack didn't affect customer funds",
-          "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
-          "publisher": "BleepingComputer",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T09:16:32Z"
         },
         {
           "title": "Unauthorized exfiltration from a testing environment",
@@ -92,215 +132,156 @@
         }
       ],
       "image": {
-        "url": "https://www.engadget.com/img/gallery/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/l-intro-1798560401.jpg",
-        "publisher": "Engadget",
-        "article_url": "https://www.engadget.com/2358887/google-says-a-hacker-stole-code-from-two-of-its-gemini-ai-models/"
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhE9QFtTmjKb5SuLFh7Q7spn_TsGsve0uD5MrPQfQNqhYyzHMxoQfCVGKJw8wm8v99RImL66TwSF2wvLsq1Ag4sKdQwO4bcC4SFz8GJ4tMxlDodX-K695o6XKPvcFXES97q6KGcY57tQoJigaKAplM8w9so7l4dr_-TWFweWD_hwA80S4m3mEbbUyUHdMq5/s1600/gemini-code.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
       },
-      "newsroom_count": 9,
+      "newsroom_count": 4,
       "discussion_url": "https://news.ycombinator.com/item?id=51104011",
-      "discussion_points": 1660
-    },
-    {
-      "section": "Security",
-      "headline": {
-        "title": "Anthropic removes device fingerprinting code from Claude apps following public backlash",
-        "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/",
-        "publisher": "Engadget",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T16:40:41Z"
-      },
-      "coverage": [
-        {
-          "title": "Anthropic under fire for hoovering up metadata on Claude users",
-          "url": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
-          "publisher": "The Register",
-          "origin": "newsroom",
-          "published_at": "2026-12-28T22:03:09Z"
-        },
-        {
-          "title": "Anthropic removes Claude feature that silently scanned your devices",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-          "publisher": "The Verge",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T11:12:53Z"
-        },
-        {
-          "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
-          "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
-          "publisher": "CNBC",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T22:24:58Z"
-        },
-        {
-          "title": "Anthropic removes Claude Desktop module that collected user device data",
-          "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
-          "publisher": "SiliconANGLE",
-          "origin": "newsroom",
-          "published_at": "2026-12-28T23:14:19Z"
-        },
-        {
-          "title": "Hidden Claude Code data collector used on less than 10% of users",
-          "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
-          "publisher": "BleepingComputer",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T14:43:10Z"
-        },
-        {
-          "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
-          "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
-          "publisher": "CNBC",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T04:37:33Z"
-        },
-        {
-          "title": "Removing a fraud prevention test from Claude",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-          "publisher": "support.claude.com",
-          "origin": "community",
-          "published_at": "2026-12-29T01:18:53Z"
-        }
-      ],
-      "image": {
-        "url": "https://www.engadget.com/img/gallery/anthropic-removes-device-fingerprinting-code-from-claude-apps-following-public-backlash/l-intro-1798562369.jpg",
-        "publisher": "Engadget",
-        "article_url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/"
-      },
-      "newsroom_count": 6,
-      "discussion_url": "https://news.ycombinator.com/item?id=51097445",
-      "discussion_points": 1097
+      "discussion_points": 1669
     },
     {
       "section": "AI",
       "headline": {
-        "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+        "title": "Anthropic removes Claude feature that silently scanned your devices",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
         "publisher": "The Verge",
         "origin": "newsroom",
-        "published_at": "2026-12-29T22:44:41Z"
+        "published_at": "2026-12-29T11:12:53Z"
       },
       "coverage": [
         {
-          "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
-          "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
-          "publisher": "The New York Times",
+          "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+          "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+          "publisher": "The Hacker News",
           "origin": "newsroom",
-          "published_at": "2026-12-29T22:24:29Z"
-        },
-        {
-          "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
-          "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
-          "publisher": "SiliconANGLE",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T02:13:26Z"
-        },
-        {
-          "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
-          "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
-          "publisher": "Engadget",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T22:49:58Z"
-        },
-        {
-          "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-          "publisher": "TechCrunch",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T00:02:26Z"
+          "published_at": "2026-12-29T16:11:45Z"
         }
       ],
       "image": {
-        "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0,0,100,100",
-        "publisher": "The Verge",
-        "article_url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9nyTdbG-fq6iN5KJYG5VZmL4FCPyFjr8IciYaIbJXtyMvm75GKZdDnmhAh7hpwJCGgQye9VvOEPAQIQniiY8ITckTKISSJrhALWcckerUxpDhWfmYGTCc0PcDA5mWI5yJ9BMSnu3dQH2hM6k61Q02YPti5cJ7j7BCfSFJGWspFBKkDETuPxgUDB2FMBoS/s1600/claude-ai.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
       },
-      "newsroom_count": 5,
-      "discussion_url": "https://news.ycombinator.com/item?id=51109732",
-      "discussion_points": 122
+      "newsroom_count": 2,
+      "discussion_url": "https://news.ycombinator.com/item?id=51101985",
+      "discussion_points": 649
     },
     {
-      "section": "Policy",
+      "section": "Fix now",
       "headline": {
-        "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-        "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
-        "publisher": "The New York Times",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T21:31:26Z"
+        "title": "A 26-year-old glibc bug that gives you root without a password",
+        "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+        "publisher": "wakefield.co",
+        "origin": "community",
+        "published_at": "2026-12-29T20:01:30Z"
       },
-      "coverage": [
-        {
-          "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
-          "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
-          "publisher": "Engadget",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T18:23:59Z"
-        },
-        {
-          "title": "Congress calls on top tech CEOs to testify on AI regulation",
-          "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
-          "publisher": "SiliconANGLE",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T02:02:42Z"
-        },
-        {
-          "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-          "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
-          "publisher": "CNBC",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T21:53:43Z"
-        },
-        {
-          "title": "Leaders of top AI companies set to testify before U.S. Congress in February as security fears grow",
-          "url": "https://www.thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece",
-          "publisher": "The Hindu",
-          "origin": "newsroom",
-          "published_at": "2026-12-30T01:52:42Z"
-        }
-      ],
-      "image": {
-        "url": "https://www.engadget.com/img/gallery/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/l-intro-1798568561.jpg",
-        "publisher": "Engadget",
-        "article_url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/"
-      },
-      "newsroom_count": 5,
-      "discussion_url": null,
-      "discussion_points": 0
+      "coverage": [],
+      "image": null,
+      "newsroom_count": 0,
+      "discussion_url": "https://news.ycombinator.com/item?id=51109070",
+      "discussion_points": 1138
     },
     {
-      "section": "Security",
+      "section": "AI",
       "headline": {
-        "title": "Red Hat takes Ansible Galaxy offline following security breach",
-        "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+        "title": "Removing a fraud prevention test from Claude",
+        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "publisher": "support.claude.com",
+        "origin": "community",
+        "published_at": "2026-12-29T01:18:53Z"
+      },
+      "coverage": [],
+      "image": null,
+      "newsroom_count": 0,
+      "discussion_url": "https://news.ycombinator.com/item?id=51097445",
+      "discussion_points": 1097
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+        "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
         "publisher": "BleepingComputer",
         "origin": "newsroom",
-        "published_at": "2026-12-29T12:28:42Z"
+        "published_at": "2026-12-29T20:36:45Z"
       },
       "coverage": [
         {
-          "title": "Red Hat Investigating Ansible Galaxy Hack",
-          "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
-          "publisher": "SecurityWeek",
+          "title": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+          "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+          "publisher": "The Hacker News",
           "origin": "newsroom",
-          "published_at": "2026-12-29T13:00:19Z"
+          "published_at": "2026-12-29T03:36:54Z"
         },
         {
-          "title": "Hackers breach Ansible Galaxy automation workflow registry",
-          "url": "https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry/",
-          "publisher": "SiliconANGLE",
+          "title": "PaperCut Rolls Out Patches for Exploited Zero-Days",
+          "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+          "publisher": "SecurityWeek",
           "origin": "newsroom",
-          "published_at": "2026-12-29T01:19:53Z"
+          "published_at": "2026-12-29T08:42:00Z"
         }
       ],
       "image": {
-        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/code-1.png",
-        "publisher": "SiliconANGLE",
-        "article_url": "https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry/"
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEim9AOV9Ds3vDeSAyQIhf64QMoqvnfmgLPKzymlgFXQ73u8RIQNOmz6T-ZMS9z_T1dc6oBy5Byd3kg6dE5dblN6yuBnFkfyK97U614YzJXZFWHKJkoNLzBcE19mPCBzQifIdyXY-m7aRtofe5mQW8KfWCd2QCXyV_DAj4bIYCwNYg4JCftER2XMioL-9Lw/s1600/papercut-exploits.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
       },
       "newsroom_count": 3,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Security",
+      "section": "Fix now",
+      "headline": {
+        "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+        "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2026-12-29T03:48:40Z"
+      },
+      "coverage": [
+        {
+          "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+          "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+          "publisher": "SecurityWeek",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T10:50:00Z"
+        },
+        {
+          "title": "Citrix discloses breach, urges customers to rotate credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-29T08:14:58Z"
+        }
+      ],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjzItkgrQdMSEi8Js9QP3v69889qLWwy-3pTdSvsnZcwPSPsSzQs11EUaBsDT0v-Ogdx_nSbYSarPjNqQxf7ZyEA5usfZeiNCPaCKSMh_9M7Om4gc3Be8_R5wWJo2MON8lcyTHcJxW9fNxtUmoafNyXY6GjxSLvUiKQb1qYRuOQ6275M-TO5rkuCBlRko/s1600/citrix-hacks.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+      },
+      "newsroom_count": 3,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "Every \"rogue AI\" incident was prompted to go rogue",
+        "url": "https://emeraldbook.org/news/dec-2526-2/",
+        "publisher": "emeraldbook.org",
+        "origin": "community",
+        "published_at": "2026-12-29T04:13:21Z"
+      },
+      "coverage": [],
+      "image": null,
+      "newsroom_count": 0,
+      "discussion_url": "https://news.ycombinator.com/item?id=51098769",
+      "discussion_points": 467
+    },
+    {
+      "section": "Fix now",
       "headline": {
         "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
         "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
@@ -310,230 +291,150 @@
       },
       "coverage": [
         {
-          "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
-          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
-          "publisher": "SecurityWeek",
+          "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+          "publisher": "The Hacker News",
           "origin": "newsroom",
-          "published_at": "2026-12-30T08:22:42Z"
+          "published_at": "2026-12-29T07:50:25Z"
         }
       ],
-      "image": null,
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWd0uL7sGy1-VZQHmPolv98vhTACJphpWo-LFw5O7iSR9pFzRuII_-EdHZ6FqUIP39U5DFSpYNal1v5kr6OGT29aT94KTkkCBPMDvsDWiObj4PnCExOWYdn0o85fxgfqZiQZsbwztY7j5AbWbyhH-UTUycpLfNdo4jc9X6e2dGREp0_BOKa35JFnvqJ84j/s1600/byte.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+      },
       "newsroom_count": 2,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Security",
+      "section": "Fix now",
       "headline": {
-        "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
-        "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
-        "publisher": "SecurityWeek",
+        "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
+        "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+        "publisher": "The Hacker News",
         "origin": "newsroom",
-        "published_at": "2026-12-30T09:03:21Z"
+        "published_at": "2026-12-29T12:03:05Z"
       },
       "coverage": [
         {
-          "title": "Wyoming declares state of emergency after flood of cyberattacks",
-          "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+          "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
           "publisher": "BleepingComputer",
           "origin": "newsroom",
-          "published_at": "2026-12-29T16:32:43Z"
+          "published_at": "2026-12-29T09:16:32Z"
         }
       ],
-      "image": null,
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjafgdqS3kdSM0LAuH29oY9hTpRX0JepDZHH612pRoqTiFCl5-MJvv7Z3LdiWEJj1AfjhLzplpfTc2cp45X8Afh3QRYH_8531vRKMZJnICr7ZRSbah-MQUMlMZksWVQQ7pDvyt0JTKpqnxk30YnKiaDHrk8QtjfD3bwag0oLppLcpchRvqOSFYzcDNAe1ZP/s1600/SONICWALL-cve.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+      },
       "newsroom_count": 2,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Security",
+      "section": "Fix now",
       "headline": {
-        "title": "PaperCut Rolls Out Patches for Exploited Zero-Days",
-        "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+        "title": "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
+        "url": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
         "publisher": "SecurityWeek",
         "origin": "newsroom",
-        "published_at": "2026-12-29T08:42:00Z"
+        "published_at": "2026-12-29T10:25:43Z"
       },
       "coverage": [
         {
-          "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-          "publisher": "BleepingComputer",
+          "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+          "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+          "publisher": "The Hacker News",
           "origin": "newsroom",
-          "published_at": "2026-12-29T20:36:45Z"
-        }
-      ],
-      "image": null,
-      "newsroom_count": 2,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Policy",
-      "headline": {
-        "title": "Singapore charges Megaspeed over Nvidia server shipments",
-        "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/",
-        "publisher": "SiliconANGLE",
-        "origin": "newsroom",
-        "published_at": "2026-12-28T23:30:45Z"
-      },
-      "coverage": [
-        {
-          "title": "How Megaspeed Became a Conduit for Nvidia Chips to China",
-          "url": "https://www.nytimes.com/2026/12/29/technology/nvidia-jensen-huang-megaspeed-china-ai-chips.html",
-          "publisher": "The New York Times",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T21:30:47Z"
+          "published_at": "2026-12-29T04:18:04Z"
         }
       ],
       "image": {
-        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/Hopper-Arch-H100-SXM-Image.jpg",
-        "publisher": "SiliconANGLE",
-        "article_url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/"
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPxaUQOIcWFYmMpbAc9xiLug0R7W2zdc10q95I2mjt-6q-r8BS-a_wxUzQU_YbdioReNLph2vwgdR8-G6r1uVz_uXktMS1n1K2cBDvYvy-nar4zqy1ZrTkckk-zsrkSWu5F9vFsp3RKpkQX75PYISRitWvtWUC4i7wad2gJ7KEYweeHNuD3v5cyLxotZqU/s1600/halo2shell.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
       },
       "newsroom_count": 2,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Security",
+      "section": "Releases",
       "headline": {
-        "title": "Citrix discloses breach, urges customers to rotate credentials",
-        "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-        "publisher": "BleepingComputer",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T08:14:58Z"
-      },
-      "coverage": [
-        {
-          "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
-          "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
-          "publisher": "SecurityWeek",
-          "origin": "newsroom",
-          "published_at": "2026-12-29T10:50:00Z"
-        }
-      ],
-      "image": null,
-      "newsroom_count": 2,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Business",
-      "headline": {
-        "title": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
-        "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
-        "publisher": "CNBC",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T06:23:11Z"
+        "title": "Laravel 13.50.0",
+        "url": "https://github.com/laravel/framework/releases/tag/v13.50.0",
+        "publisher": "Laravel",
+        "origin": "official",
+        "published_at": "2026-12-29T21:49:38Z"
       },
       "coverage": [],
       "image": null,
-      "newsroom_count": 1,
+      "newsroom_count": 0,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Policy",
+      "section": "AI",
       "headline": {
-        "title": "U.S. regulator expands Tesla door handle probe to 3.7 million vehicles",
-        "url": "https://www.thehindu.com/sci-tech/technology/us-regulator-expands-tesla-door-handle-probe-to-37-million-vehicles/article71871211.ece",
-        "publisher": "The Hindu",
+        "title": "OpenCode 2.7 changes what AI agents can do even when shell access is blocked",
+        "url": "https://thenewstack.io/opencode-code-mode-api/",
+        "publisher": "The New Stack",
         "origin": "newsroom",
-        "published_at": "2026-12-30T04:55:26Z"
+        "published_at": "2026-12-29T17:26:10Z"
       },
       "coverage": [],
       "image": {
-        "url": "https://th-i.thgim.com/public/incoming/p63op/article71871214.ece/alternates/LANDSCAPE_1200/2026-12-29T095406Z_1835878798_RC2JSFA09YVT_RTRMADP_3_TESLA-NHTSA-DOORS.JPG",
-        "publisher": "The Hindu",
-        "article_url": "https://www.thehindu.com/sci-tech/technology/us-regulator-expands-tesla-door-handle-probe-to-37-million-vehicles/article71871211.ece"
+        "url": "https://cdn.thenewstack.io/media/2026/12/19c33d22-milhad-67peepejqic-unsplash-1024x724.jpg",
+        "publisher": "The New Stack",
+        "article_url": "https://thenewstack.io/opencode-code-mode-api/"
       },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Developers",
+      "section": "Fix now",
       "headline": {
-        "title": "ReactOS Ends 2026 With Big Improvement Toward Booting On Modern Hardware & Driver Fixes",
-        "url": "https://www.phoronix.com/news/ReactOS-2026-Arbiter",
-        "publisher": "Phoronix",
+        "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+        "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+        "publisher": "The Hacker News",
         "origin": "newsroom",
-        "published_at": "2026-12-30T00:45:43Z"
-      },
-      "coverage": [],
-      "image": null,
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Developers",
-      "headline": {
-        "title": "26-year-old GNU C Library bug can give local users root on most major Linux distributions",
-        "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/",
-        "publisher": "SiliconANGLE",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T22:28:07Z"
-      },
-      "coverage": [
-        {
-          "title": "A 26-year-old glibc bug that gives you root without a password",
-          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
-          "publisher": "wakefield.co",
-          "origin": "community",
-          "published_at": "2026-12-29T20:01:30Z"
-        }
-      ],
-      "image": {
-        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/glibclinuxbug.png",
-        "publisher": "SiliconANGLE",
-        "article_url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/"
-      },
-      "newsroom_count": 1,
-      "discussion_url": "https://news.ycombinator.com/item?id=51109070",
-      "discussion_points": 1122
-    },
-    {
-      "section": "Business",
-      "headline": {
-        "title": "Robbyant raises $890M to build a general-purpose robot ‘brain’",
-        "url": "https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/",
-        "publisher": "SiliconANGLE",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T17:15:06Z"
+        "published_at": "2026-12-29T16:07:53Z"
       },
       "coverage": [],
       "image": {
-        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/robbyant-r2.png",
-        "publisher": "SiliconANGLE",
-        "article_url": "https://siliconangle.com/2026/12/29/robbyant-raises-890m-to-build-a-general-purpose-robot-brain/"
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8SlUaWVYy1PjYvrQMuTLc7Czj9mgLuKrAMqcO8uTcQxlD7NHprK8DlL_bW0r8XPwG287Rn89zqmoDvviqM4iy9-VLfvhDeuc9Mi1vPtD90y9rnTxO3oHdJIfnlvJVQHbwa_rlbAMKQAbxsTz62M0ZL5Mn9LPs7yhc4lLSJdlNWm36nMsISZ2zgKrF3uo/s1600/servers.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
       },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Policy",
+      "section": "Releases",
       "headline": {
-        "title": "China plans to ban Bitcoin mining hardware production, sales, and storage",
-        "url": "https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas",
-        "publisher": "Tom's Hardware",
+        "title": "Meet Blood, the new programming language from the company behind OpenCode",
+        "url": "https://thenewstack.io/opencode-blood-web-framework/",
+        "publisher": "The New Stack",
         "origin": "newsroom",
-        "published_at": "2026-12-29T13:21:23Z"
+        "published_at": "2026-12-29T16:00:00Z"
       },
       "coverage": [],
       "image": {
-        "url": "https://cdn.mos.cms.futurecdn.net/utQMXssZWExxsFnoYVBQL-1920-80.png",
-        "publisher": "Tom's Hardware",
-        "article_url": "https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas"
+        "url": "https://cdn.thenewstack.io/media/2026/12/41e83a37-screenshot-tool-20261229205148-1024x576.png",
+        "publisher": "The New Stack",
+        "article_url": "https://thenewstack.io/opencode-blood-web-framework/"
       },
       "newsroom_count": 1,
       "discussion_url": null,
       "discussion_points": 0
     },
     {
-      "section": "Developers",
+      "section": "Releases",
       "headline": {
         "title": "NTFS3 Driver Sees Fixes & New Improvements With Linux 7.5",
         "url": "https://www.phoronix.com/news/Linux-7.5-NTFS3",
@@ -548,7 +449,7 @@
       "discussion_points": 0
     },
     {
-      "section": "Developers",
+      "section": "Releases",
       "headline": {
         "title": "Con Kolivas Posts New MuQSS Scheduler Patches For The Linux Kernel",
         "url": "https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2",
@@ -563,51 +464,13 @@
       "discussion_points": 0
     },
     {
-      "section": "Developers",
+      "section": "Releases",
       "headline": {
-        "title": "Article: When Swift Actors Are Not Enough: Preventing Stale Results and Cancellation Races",
-        "url": "https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "publisher": "InfoQ",
+        "title": "Linux 7.5 Speeding Up IOremap, vmalloc & vmap With Contiguous Memory",
+        "url": "https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap",
+        "publisher": "Phoronix",
         "origin": "newsroom",
-        "published_at": "2026-12-30T09:00:00Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://res.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/en/headerimage/swift-concurrency-stale-results-cancellation-races-header-1797933465394.jpg",
-        "publisher": "InfoQ",
-        "article_url": "https://www.infoq.com/articles/swift-concurrency-stale-results-cancellation-races/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "AI",
-      "headline": {
-        "title": "OpenAI’s Codex Cloud adds support for live app previews on iPhones and iPads",
-        "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/",
-        "publisher": "SiliconANGLE",
-        "origin": "newsroom",
-        "published_at": "2026-12-29T04:10:16Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/Screenshot-from-2026-12-29-11-09-49.png",
-        "publisher": "SiliconANGLE",
-        "article_url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Developers",
-      "headline": {
-        "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-        "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-        "publisher": "BleepingComputer",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T08:14:11Z"
+        "published_at": "2026-12-29T10:45:06Z"
       },
       "coverage": [],
       "image": null,
@@ -616,115 +479,22 @@
       "discussion_points": 0
     },
     {
-      "section": "Developers",
+      "section": "Architecture",
       "headline": {
-        "title": "Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup",
-        "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "publisher": "InfoQ",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T07:52:00Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://res.infoq.com/news/2026/12/parcel-3-alpha-rust/en/headerimage/generatedHeaderImage-1798044942573.jpg",
-        "publisher": "InfoQ",
-        "article_url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "Hardware",
-      "headline": {
-        "title": "Texas congressman challenges permitting process of SpaceX-linked gas plant",
-        "url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/",
-        "publisher": "Data Center Dynamics",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T08:00:49Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://media.datacenterdynamics.com/media/images/GettyImages-520620215.2e16d0ba.fill-750x500.jpg",
-        "publisher": "Data Center Dynamics",
-        "article_url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "AI",
-      "headline": {
-        "title": "AI raced ahead in 2026 despite doomsday warnings and opposition to data centres",
-        "url": "https://www.thehindu.com/sci-tech/technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/article71871208.ece",
-        "publisher": "The Hindu",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T04:30:32Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://th-i.thgim.com/public/incoming/8gueqw/article71871210.ece/alternates/LANDSCAPE_1200/2026-12-29T110204Z_2076176537_RC2IGOAF3OVG_RTRMADP_3_AI-YEARENDER.JPG",
-        "publisher": "The Hindu",
-        "article_url": "https://www.thehindu.com/sci-tech/technology/ai-raced-ahead-in-2026-despite-doomsday-warnings-and-opposition-to-data-centres/article71871208.ece"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    },
-    {
-      "section": "AI",
-      "headline": {
-        "title": "Nvidia's grip on AI market loosens as Huang's troubles persist",
-        "url": "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece",
-        "publisher": "The Hindu",
-        "origin": "newsroom",
-        "published_at": "2026-12-30T04:05:41Z"
-      },
-      "coverage": [],
-      "image": {
-        "url": "https://th-i.thgim.com/public/incoming/of7uh6/article71871193.ece/alternates/LANDSCAPE_1200/2026-12-22T182909Z_671879628_RC2MICAKQJ7F_RTRMADP_3_NVIDIA-RATINGS-SPGLOBAL.JPG",
-        "publisher": "The Hindu",
-        "article_url": "https://www.thehindu.com/sci-tech/technology/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/article71871183.ece"
-      },
-      "newsroom_count": 1,
-      "discussion_url": null,
-      "discussion_points": 0
-    }
-  ],
-  "wire": [
-    {
-      "section": "Developers",
-      "headline": {
-        "title": "LibreDB Studio 2.5.0 released",
-        "url": "https://www.postgresql.org/about/news/libredb-studio-250-released-3501/",
-        "publisher": "PostgreSQL",
+        "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+        "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+        "publisher": "GitHub Engineering",
         "origin": "official",
-        "published_at": "2026-12-29T00:00:00Z"
+        "published_at": "2026-12-29T16:00:00Z"
       },
       "coverage": [],
       "image": null,
       "newsroom_count": 0,
-      "discussion_url": null,
-      "discussion_points": 0
+      "discussion_url": "https://news.ycombinator.com/item?id=51106096",
+      "discussion_points": 44
     },
     {
-      "section": "Security",
-      "headline": {
-        "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
-        "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
-        "publisher": "notebookcheck.net",
-        "origin": "community",
-        "published_at": "2026-12-29T11:37:46Z"
-      },
-      "coverage": [],
-      "image": null,
-      "newsroom_count": 0,
-      "discussion_url": "https://news.ycombinator.com/item?id=51102198",
-      "discussion_points": 708
-    },
-    {
-      "section": "Developers",
+      "section": "Releases",
       "headline": {
         "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
         "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
@@ -739,23 +509,216 @@
       "discussion_points": 0
     },
     {
-      "section": "Policy",
+      "section": "Architecture",
       "headline": {
-        "title": "Meeting the Moment: A Better Internet, Not a Smaller One",
-        "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
-        "publisher": "EFF",
+        "title": "Astryx: Building a Design System With the Community",
+        "url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/",
+        "publisher": "Meta Engineering",
         "origin": "official",
-        "published_at": "2026-12-29T17:27:16Z"
+        "published_at": "2026-12-28T17:00:17Z"
       },
       "coverage": [],
       "image": {
-        "url": "https://www.eff.org/files/banner_library/2027-year-review-banners-meetingthemoment1_free_speech.jpg",
-        "publisher": "EFF",
-        "article_url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one"
+        "url": "https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Astryx-image-1b.png",
+        "publisher": "Meta Engineering",
+        "article_url": "https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/"
       },
       "newsroom_count": 0,
       "discussion_url": null,
       "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+        "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+        "publisher": "Netflix",
+        "origin": "official",
+        "published_at": "2026-12-28T16:47:45Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://cdn-images-1.medium.com/max/1024/1*_v3FAo4-9mzPW4jx2v6BKA.gif",
+        "publisher": "Netflix",
+        "article_url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "How Meta’s Andromeda Evaluates More Than a Billion Ads per Second",
+        "url": "https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more",
+        "publisher": "ByteByteGo",
+        "origin": "official",
+        "published_at": "2026-12-28T16:30:59Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://substackcdn.com/image/fetch/$s_!UsCt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F396a847b-f80f-4de4-a99e-e79b355aa542_3376x2080.png",
+        "publisher": "ByteByteGo",
+        "article_url": "https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+        "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+        "publisher": "GitHub Engineering",
+        "origin": "official",
+        "published_at": "2026-12-28T16:00:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blog.github.com/media/blog/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/legacy-dns.png",
+        "publisher": "GitHub Engineering",
+        "article_url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Shaping how AI tools save files: Building the MCP upload standard with Claude",
+        "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp",
+        "publisher": "Dropbox",
+        "origin": "official",
+        "published_at": "2026-12-23T16:00:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://dropbox.tech/cms/content/dam/dropbox/tech-blog/en-us/2026/february/llm-and-human-labeling/headers/Machine%20Learning-Human%20Evaluations-1440x305-light.png",
+        "publisher": "Dropbox",
+        "article_url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "The Different Database Shapes and Why They Exist",
+        "url": "https://blog.bytebytego.com/p/the-different-database-shapes-and",
+        "publisher": "ByteByteGo",
+        "origin": "official",
+        "published_at": "2026-12-24T16:30:54Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://substackcdn.com/image/fetch/$s_!llty!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6f9932ff-43db-4d09-8f77-3f4e9ef30f51_2650x3068.png",
+        "publisher": "ByteByteGo",
+        "article_url": "https://blog.bytebytego.com/p/the-different-database-shapes-and"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Building partition-aware infrastructure as code for the AWS European Sovereign Cloud",
+        "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
+        "publisher": "AWS Architecture",
+        "origin": "official",
+        "published_at": "2026-12-23T21:49:43Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://d2908q01vomqb2.cloudfront.net/fc074d501302eb2b93e2554793fcaf50b3bf7291/2026/12/21/ARCHBLOG-1777-1.png",
+        "publisher": "AWS Architecture",
+        "article_url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    }
+  ],
+  "projects": [
+    {
+      "kind": "repository",
+      "name": "fursonek/smooth",
+      "about": "Rust: A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "url": "https://github.com/fursonek/smooth",
+      "likes": 12641
+    },
+    {
+      "kind": "repository",
+      "name": "yetone/alma",
+      "about": "Go: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "url": "https://github.com/yetone/alma",
+      "likes": 8185
+    },
+    {
+      "kind": "repository",
+      "name": "anomalyco/bloodshot",
+      "about": "C: A code-first film studio written in Blood",
+      "url": "https://github.com/anomalyco/bloodshot",
+      "likes": 7243
+    },
+    {
+      "kind": "repository",
+      "name": "context-dot-dev/blood-browser",
+      "about": "JavaScript: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "likes": 5186
+    },
+    {
+      "kind": "repository",
+      "name": "zhinea/tinydroid",
+      "about": "C: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser.",
+      "url": "https://github.com/zhinea/tinydroid",
+      "likes": 2991
+    },
+    {
+      "kind": "repository",
+      "name": "everettjf/PocketNT",
+      "about": "C++: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel.",
+      "url": "https://github.com/everettjf/PocketNT",
+      "likes": 2832
+    },
+    {
+      "kind": "model",
+      "name": "openbmb/MiniCPM-o-5_5",
+      "about": "Works with text, pictures and sound",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "likes": 516
+    },
+    {
+      "kind": "model",
+      "name": "inclusionAI/Ling-3.3-flash",
+      "about": "Reads pictures and text, and writes text",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "likes": 607
+    },
+    {
+      "kind": "model",
+      "name": "Sauers/daughter-eim1",
+      "about": "Writes text and code",
+      "url": "https://huggingface.co/Sauers/daughter-eim1",
+      "likes": 374
+    },
+    {
+      "kind": "model",
+      "name": "facebook/stem-fission",
+      "about": "Changes or separates sound",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "likes": 202
+    },
+    {
+      "kind": "model",
+      "name": "LoyalAI/Loyal-Puli-1.5-30B",
+      "about": "Writes text and code",
+      "url": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B",
+      "likes": 230
     }
   ]
 }
