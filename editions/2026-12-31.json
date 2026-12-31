@@ -1,0 +1,538 @@
+{
+  "date": "2026-12-31",
+  "built_at": "2026-12-31T06:00:00+05:30",
+  "alerts": [
+    {
+      "package": "debug",
+      "ecosystem": "Ruby",
+      "severity": "critical",
+      "summary": "debug: Remote debugger cookie is not checked for some kinds of clients",
+      "url": "https://github.com/advisories/GHSA-7r39-x8rp-x2hf",
+      "fixed_in": "1.11.2",
+      "weekly_downloads": null,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "wwbn/avideo",
+      "ecosystem": "PHP",
+      "severity": "critical",
+      "summary": "AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"`",
+      "url": "https://github.com/advisories/GHSA-rc5x-vh5v-473f",
+      "fixed_in": "29.1.0",
+      "weekly_downloads": null,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "ws",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+      "fixed_in": "8.23.4",
+      "weekly_downloads": 416264943,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "js-yaml",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "js-yaml: Uncontrolled Resource Consumption",
+      "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+      "fixed_in": "4.3.3",
+      "weekly_downloads": 374487446,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "node-forge",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "Forge: Denial of service via many signature checks in certificate chain verification",
+      "url": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+      "fixed_in": "1.5.0",
+      "weekly_downloads": 53498417,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "html-minifier-terser",
+      "ecosystem": "npm",
+      "severity": "high",
+      "summary": "HTML Minifier: Template injection through escaped template delimiters that minification decodes",
+      "url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
+      "fixed_in": null,
+      "weekly_downloads": 16599625,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "minimatch",
+      "ecosystem": "npm",
+      "severity": "medium",
+      "summary": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+      "fixed_in": "11.0.25",
+      "weekly_downloads": 940160510,
+      "is_malware": false,
+      "is_exploited": false
+    },
+    {
+      "package": "glob",
+      "ecosystem": "npm",
+      "severity": "medium",
+      "summary": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
+      "url": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
+      "fixed_in": "15.0.5",
+      "weekly_downloads": 474313096,
+      "is_malware": false,
+      "is_exploited": false
+    }
+  ],
+  "stories": [
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+        "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T08:22:42Z"
+      },
+      "coverage": [
+        {
+          "title": "ByteDance patched a critical AI agent flaw six months ago. The fix never reached npm.",
+          "url": "https://thenewstack.io/bytedance-ui-tars-npm-vulnerability/",
+          "publisher": "The New Stack",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T20:16:11Z"
+        },
+        {
+          "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+          "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+          "publisher": "The Hacker News",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T15:18:58Z"
+        }
+      ],
+      "image": {
+        "url": "https://www.securityweek.com/wp-content/uploads/2026/10/php-exploit-code.webp",
+        "publisher": "SecurityWeek",
+        "article_url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
+      },
+      "newsroom_count": 3,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Apache Software Foundation discloses breach, resets credentials",
+        "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T13:58:29Z"
+      },
+      "coverage": [
+        {
+          "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+          "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+          "publisher": "The Hacker News",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T02:38:42Z"
+        }
+      ],
+      "image": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/12/30/Apache-Software-Foundation.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/"
+      },
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "Google says Gemini 4 code was stolen. It hasn’t said whether the weights were, too.",
+        "url": "https://thenewstack.io/google-gemini-code-theft/",
+        "publisher": "The New Stack",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T13:30:00Z"
+      },
+      "coverage": [
+        {
+          "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+          "publisher": "The Verge",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T14:28:47Z"
+        }
+      ],
+      "image": {
+        "url": "https://cdn.thenewstack.io/media/2026/02/08eb79e4-mitchell-luo-jz4ca36oj_m-unsplash-scaled-1024x641.jpg",
+        "publisher": "The New Stack",
+        "article_url": "https://thenewstack.io/google-gemini-code-theft/"
+      },
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+        "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T17:34:33Z"
+      },
+      "coverage": [
+        {
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+          "publisher": "The Hacker News",
+          "origin": "newsroom",
+          "published_at": "2026-12-30T05:18:45Z"
+        }
+      ],
+      "image": {
+        "url": "https://www.securityweek.com/wp-content/uploads/2025/07/CISA-KEV.jpg",
+        "publisher": "SecurityWeek",
+        "article_url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
+      },
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Svelte 5.64.0",
+        "url": "https://github.com/sveltejs/svelte/releases/tag/svelte%405.64.0",
+        "publisher": "Svelte",
+        "origin": "official",
+        "published_at": "2026-12-30T13:53:45Z"
+      },
+      "coverage": [],
+      "image": null,
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Box64 0.4.6 Released With Scalability Fixes, Better Non-4K Pagesize Handling",
+        "url": "https://www.phoronix.com/news/Box64-0.4.6-Released",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T00:05:06Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=2026&image=box64ec",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/Box64-0.4.6-Released"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "The ‘No Claude’ license hit 25,000 GitHub stars in 10 days, but no longer names Anthropic",
+        "url": "https://thenewstack.io/no-claude-license-mitnc/",
+        "publisher": "The New Stack",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T16:42:24Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://cdn.thenewstack.io/media/2026/12/195898b4-screenshot-tool-20261230205955.png",
+        "publisher": "The New Stack",
+        "article_url": "https://thenewstack.io/no-claude-license-mitnc/"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Linux 7.5 Improves Support For 15 Year Old ASUS Transformer Tablets",
+        "url": "https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T16:19:11Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=2026&image=asus_tf300",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Uber Migrates its Huge Data Lake to the Cloud Without Halting Production",
+        "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+        "publisher": "InfoQ",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T17:00:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://res.infoq.com/news/2026/12/uber-data-lake-migration/en/headerimage/uber-breach-mfa-fatigue-1798646340918.jpeg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "How DoorDash Uses a Transformer to Decide Which Stores We See First",
+        "url": "https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to",
+        "publisher": "ByteByteGo",
+        "origin": "official",
+        "published_at": "2026-12-30T16:31:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://substackcdn.com/image/fetch/$s_!KzHN!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6a58df34-3cd0-4d04-9c22-3f81e42a382e_3294x3776.png",
+        "publisher": "ByteByteGo",
+        "article_url": "https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Proxmox VE CVE-2026-157312: Console Flaw Lets Container Users Run Commands as Root on the Host",
+        "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+        "publisher": "StepSecurity",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T21:14:41Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b2cefd792fabb0f07da7750_6b2ceed6546054dde6a84bef_cve-2026-157312-cover.png",
+        "publisher": "StepSecurity",
+        "article_url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+        "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T15:07:26Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixcawg2yWest-jrgYCUn3mLlVOfeXLFNH3xgwKgmzIbjBZkzcjrGKi-MbjcO4XgfvDLB_Y1Ut3mw4PKi_LltQyBK_3CS9Nuht9Mgb0peKYRHGXrK8r5CC09jH-uFYX7Nj_4qm48EWi5g7iOd-Mbb2V-dACHlgmEcO6qaQd2fbOng8mNe9c3Pd_1ZPAawIs/s1600/unifi.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+        "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T12:51:52Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2025/10/31/Linux.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Linux 7.5 Shows Up To 4.2x Improvement From Scalability Enhancements For Dentry Refcounts",
+        "url": "https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T11:56:18Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=2026&image=linux_75_dentry",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/Linux-7.5-Dentry-Refcounts"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+        "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T11:42:48Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgIMvNFeFYpTESKFed9mq736kzf_AsSvjVlPg3SkWI_fzVcGjirEIrABDmHguQ1pfiKnW2RN_ZhXB8QfHkMmbghZ0GIzYEFYfIka3pfAIhIG5e8hnRAXpUbZxfo_Nu2XDFEYYJwDZrU3no1HUwGroklmJnlMcd7l_8sBbPHXFBvqIWnjfwyTLSbeSuk2sT/s1600/chrome-macos.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+        "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T08:14:11Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/10/29/Linux.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Agoda Simplifies Complex Filter State Management with RSQL in URLs",
+        "url": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+        "publisher": "InfoQ",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T14:49:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.infoq.com/styles/static/images/logo/logo_bigger.jpg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution",
+        "url": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+        "publisher": "InfoQ",
+        "origin": "newsroom",
+        "published_at": "2026-12-30T11:00:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://res.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/en/mediumimage/medium-1795610225564.jpg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    }
+  ],
+  "projects": [
+    {
+      "kind": "repository",
+      "name": "NarYuki/Droidmony",
+      "about": "Kotlin: HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root",
+      "url": "https://github.com/NarYuki/Droidmony",
+      "likes": 2694
+    },
+    {
+      "kind": "repository",
+      "name": "rysana-os/ftlc",
+      "about": "C++: FTLC is a C and C++ compiler",
+      "url": "https://github.com/rysana-os/ftlc",
+      "likes": 2152
+    },
+    {
+      "kind": "repository",
+      "name": "andrew-babo/gflow4ai",
+      "about": "TypeScript: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
+      "url": "https://github.com/andrew-babo/gflow4ai",
+      "likes": 2126
+    },
+    {
+      "kind": "repository",
+      "name": "DeadInternetStudios/wet-pixels",
+      "about": "Python: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot.",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "likes": 1961
+    },
+    {
+      "kind": "repository",
+      "name": "brocketdesign/cat-cursor",
+      "about": "Swift: Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.",
+      "url": "https://github.com/brocketdesign/cat-cursor",
+      "likes": 1740
+    },
+    {
+      "kind": "repository",
+      "name": "AliSharjeell/BUADive",
+      "about": "Rust: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+      "url": "https://github.com/AliSharjeell/BUADive",
+      "likes": 1304
+    },
+    {
+      "kind": "model",
+      "name": "vllm-sr/mobius-1-flash",
+      "about": "Zero shot classification",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-flash",
+      "likes": 236
+    },
+    {
+      "kind": "model",
+      "name": "Alissonerdx/MAGI-2-ComfyUI",
+      "about": "Makes video from text",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI",
+      "likes": 210
+    },
+    {
+      "kind": "model",
+      "name": "subash/H3-Vanish-Anything",
+      "about": "Video to video",
+      "url": "https://huggingface.co/subash/H3-Vanish-Anything",
+      "likes": 237
+    }
+  ]
+}
