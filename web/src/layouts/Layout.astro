@@ -62,7 +62,7 @@ const shareImage = image ?? new URL(pagePath("share.png"), Astro.site);
       <p>
         {paper.native_name && <span lang="te">{paper.native_name}</span>}{" "}
         {paper.name_meaning && `${paper.name} is ${paper.name_meaning}.`}{" "}
-        Headlines and pictures belong to their publishers and link to the original articles. This
+        Headlines and pictures belong to their publishers. Each story links to the original. This
         paper is free and <a href={paper.repository}>open source</a>.
       </p>
       <p>

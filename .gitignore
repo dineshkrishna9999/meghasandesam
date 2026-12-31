@@ -8,4 +8,5 @@ playground/
 node_modules/
 dist/
 live.json
+.briefs/
 .astro/

@@ -1,4 +1,5 @@
 ---
+import { getEntry } from "astro:content";
 import StoryCard from "../../components/StoryCard.astro";
 import { formatDate, newestFirst, pagePath, type Story } from "../../editions";
 import Layout from "../../layouts/Layout.astro";
@@ -7,22 +8,27 @@ import "../../styles/front-page.css";
 
 interface Props {
   story: Story;
-  date: Date;
+  date?: Date;
 }
 
 export async function getStaticPaths() {
   const editions = await newestFirst();
-  return editions.flatMap(({ id, data }) =>
+  const live = await getEntry("live", "live");
+  const paths = editions.flatMap(({ id, data }) =>
     data.stories.map((story) => ({
       params: { date: id, story: storySlug(story) },
       props: { story, date: data.date },
     })),
   );
+  return [...paths, ...(live?.data.stories ?? []).map((story) => ({
+    params: { date: "live", story: storySlug(story) },
+    props: { story },
+  }))];
 }
 
 const { story, date } = Astro.props;
 const edition = Astro.params.date!;
-const description = `${story.section} · ${story.headline.publisher} · ${formatDate(date)}`;
+const description = `${story.section} · ${story.headline.publisher} · ${date ? formatDate(date) : "Live"}`;
 ---
 
 <Layout
@@ -35,7 +41,7 @@ const description = `${story.section} · ${story.headline.publisher} · ${format
   <div class="row lead">
     <StoryCard story={story} edition={edition} />
   </div>
-  <a class="edition-link" href={pagePath(`${edition}/`)}>Read the full edition for {formatDate(date)}</a>
+  <a class="edition-link" href={pagePath(`${edition}/`)}>{date ? `Read the full edition for ${formatDate(date)}` : "Back to Live"}</a>
 </Layout>
 
 <style>

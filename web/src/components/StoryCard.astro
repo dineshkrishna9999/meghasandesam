@@ -1,6 +1,7 @@
 ---
 import { formatDate, pagePath, type Link, type Story } from "../editions";
 import { storyPath } from "../storyPath";
+import Brief from "./Brief.astro";
 import Curiosity from "./Curiosity.astro";
 import Icon from "./Icon.astro";
 import Time from "./Time.astro";
@@ -17,6 +18,8 @@ const { story, rank, timed = false, folded = false, edition } = Astro.props;
 const standalone = edition !== undefined && rank === undefined;
 const Heading = standalone ? "h1" : "h2";
 const { headline, coverage, image, newsroom_count, discussion_url, discussion_points } = story;
+const reader = storyPath(edition ?? "live", story);
+const isLive = timed || edition === "live";
 
 function isOfficial(link: Link): boolean {
   return link.origin === "official";
@@ -28,7 +31,7 @@ const allSources = [headline, ...coverage].toSorted(
 const canZoom = story.section === "Architecture";
 ---
 
-<article data-topic={story.section} class:list={[{ "folded-story": folded }]}>
+<article data-topic={story.section} data-original={headline.url} data-live={isLive || undefined} class:list={[{ "folded-story": folded }]}>
   <p class="topic">
     {rank === 1 && <span class="top-story"><Icon name="sunrise" />Top story</span>}
     {rank !== undefined && rank > 1 && <span class="rank">{rank}</span>}
@@ -41,9 +44,9 @@ const canZoom = story.section === "Architecture";
     <span class="story-actions">
       <a
         class="share-story"
-        href={edition ? storyPath(edition, story) : headline.url}
+        href={isLive ? headline.url : reader}
         aria-label={`Share: ${headline.title}`}
-        title={edition ? "Share story" : "Share original article"}
+        title={isLive ? "Share original article" : "Share story"}
       >
         <Icon name="share" />
       </a>
@@ -52,11 +55,11 @@ const canZoom = story.section === "Architecture";
       </button>
     </span>
   </p>
-  <Heading><a href={headline.url}>{headline.title}</a></Heading>
+  <Heading>{standalone ? headline.title : <a href={reader}>{headline.title}</a>}</Heading>
   {
     image && (
       <figure>
-        <a href={image.article_url} aria-label={`Read the article from ${image.publisher}`}>
+        <a href={standalone ? "#brief" : reader} aria-label={`Read on Meghasandesam: ${headline.title}`}>
           <img
             src={image.url}
             alt=""
@@ -86,19 +89,17 @@ const canZoom = story.section === "Architecture";
     )
   }
   <div class="facts">
-    <a class="publisher" href={headline.url}>{headline.publisher}</a>
+    <span class="publisher">{headline.publisher}</span>
     {standalone && (
       <time datetime={headline.published_at.toISOString()} title={headline.published_at.toUTCString()}>
         Published {formatDate(headline.published_at)}
       </time>
     )}
-    {
-      (standalone || coverage.length === 0) && (
-        <a class="read-link" href={headline.url}>
-          Read article <Icon name="arrow" />
-        </a>
-      )
-    }
+    {standalone ? (
+      <Brief story={story} />
+    ) : (
+      <a class="read-link" href={reader}>Read story <Icon name="arrow" /></a>
+    )}
     {
       discussion_url && (
         <a href={discussion_url}>{discussion_points.toLocaleString("en")} points on Hacker News</a>

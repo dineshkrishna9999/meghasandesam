@@ -1,7 +1,7 @@
 [project]
 name = "pressroom"
 version = "0.1.0"
-description = "Builds a daily tech newspaper from public feeds. No AI."
+description = "Builds a daily tech newspaper from public feeds with rule-based ranking."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"

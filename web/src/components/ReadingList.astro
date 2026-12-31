@@ -98,11 +98,13 @@
     }
   }
 
-  for (const article of document.querySelectorAll("article")) {
-    const link = article.querySelector<HTMLAnchorElement>("h1 a, h2 a")!;
+  for (const article of document.querySelectorAll<HTMLElement>("article[data-original]")) {
+    const heading = article.querySelector("h1, h2")!;
+    const reader = heading.querySelector("a")?.href ?? location.href.split(/[?#]/)[0];
     const button = article.querySelector<HTMLButtonElement>(".save-story")!;
-    const entry = { url: link.href, title: link.textContent! };
-    reports.set(entry.url, entry.title);
+    // Live pages expire at press time. Keep the durable source for those bookmarks.
+    const entry = { url: article.hasAttribute("data-live") ? article.dataset.original! : reader, title: heading.textContent! };
+    reports.set(reader, entry.title);
     buttons.set(button, entry);
     button.hidden = false;
     button.onclick = () => toggle(entry);
@@ -117,8 +119,9 @@
     if (!link) return;
     const title = reports.get(link.href) ?? (dialog.contains(link) ? link.textContent : null);
     if (!title) return;
-    const others = read("recent").filter((entry) => entry.url !== link.href);
-    write("recent", [{ url: link.href, title }, ...others].slice(0, 20));
+    const url = link.closest<HTMLElement>("article[data-live]")?.dataset.original ?? link.href;
+    const others = read("recent").filter((entry) => entry.url !== url);
+    write("recent", [{ url, title }, ...others].slice(0, 20));
   }
 
   document.addEventListener("click", remember);

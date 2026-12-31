@@ -8,9 +8,10 @@ interface Props {
   stories: Story[];
   projects?: Project[];
   asOf: Date;
+  edition?: string;
 }
 
-const { alerts, stories, projects = [], asOf } = Astro.props;
+const { alerts, stories, projects = [], asOf, edition = "live" } = Astro.props;
 const since = asOf.getTime() - 7 * 86_400_000;
 const seen = new Set(stories.map(({ headline }) => headline.url));
 const recent = [];
@@ -36,11 +37,11 @@ const entries = [
     url: alert.url,
     terms: alert.ecosystem,
   })),
-  ...stories.map(({ headline, coverage, section }) => ({
-    type: section,
-    title: headline.title,
-    url: headline.url,
-    terms: [headline.publisher, ...coverage.map((link) => link.title)].join(" "),
+  ...stories.map((story) => ({
+    type: story.section,
+    title: story.headline.title,
+    url: storyPath(edition, story),
+    terms: [story.headline.publisher, ...story.coverage.map((link) => link.title)].join(" "),
   })),
   ...projects.map((project) => ({
     type: project.kind === "model" ? "Model" : "Project",
