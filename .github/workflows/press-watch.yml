@@ -1,0 +1,20 @@
+name: Press watch
+
+on:
+  push:
+    branches: [fix/github-publish-watch]
+
+permissions:
+  actions: write
+
+concurrency:
+  group: press-watch
+  cancel-in-progress: false
+
+jobs:
+  first:
+    if: github.repository == 'dineshkrishna9999/meghasandesam'
+    uses: ./.github/workflows/press-check.yml
+  second:
+    needs: first
+    uses: ./.github/workflows/press-check.yml

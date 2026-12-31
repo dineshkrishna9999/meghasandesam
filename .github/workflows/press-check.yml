@@ -1,0 +1,41 @@
+name: Check newspaper freshness
+
+on:
+  workflow_call:
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment:
+      name: press-clock
+      deployment: false
+    steps:
+      - name: Request Publish only when overdue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          runs=$(gh run list --workflow publish.yml --branch main --limit 10 \
+            --json status,conclusion,createdAt)
+          now=$(date +%s)
+          press=$(TZ=Asia/Kolkata date -d 'today 06:00' +%s)
+          if (( now < press )); then press=$((press - 86400)); fi
+          if jq -e 'any(.[]; .status != "completed")' <<< "$runs" >/dev/null; then
+            echo "Publish already queued or running."
+            exit 0
+          fi
+          if jq -e --argjson now "$now" --argjson press "$press" '
+            any(.[]; (.createdAt | fromdateiso8601) as $start |
+              $start >= $press and ($now - $start) <
+                (if .conclusion == "success" then 3300 else 900 end))
+          ' <<< "$runs" >/dev/null; then
+            echo "Recent Publish run. No refresh needed."
+            exit 0
+          fi
+          echo "Publish overdue. Requesting one refresh of main."
+          gh workflow run publish.yml --ref main
