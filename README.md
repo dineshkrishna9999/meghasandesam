@@ -11,8 +11,9 @@ Reports about the same event share one headline, with links to the original sour
 [Follow via RSS](https://dineshkrishna9999.github.io/meghasandesam/rss.xml)
 
 <a href="https://dineshkrishna9999.github.io/meghasandesam/">
+  <!-- "scheme:dark" has no space here on purpose. With a space, GitHub's theme script drops the width rule and shows the phone picture on desktop. -->
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/mobile-dark.png">
+    <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="docs/mobile-dark.png">
     <source media="(max-width: 600px)" srcset="docs/mobile-light.png">
     <source media="(prefers-color-scheme: dark)" srcset="docs/briefing-dark.png">
     <img src="docs/briefing.png" width="100%" alt="Morning briefing with My Stack showing an alert for node-forge and stories about Ansible and Kubernetes">
