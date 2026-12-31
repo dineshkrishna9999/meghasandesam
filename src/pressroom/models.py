@@ -116,3 +116,4 @@ class Live(_Published):
     built_at: datetime
     alerts: tuple[Alert, ...]
     stories: tuple[Story, ...]
+    preview: Edition | None = None

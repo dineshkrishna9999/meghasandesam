@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import { conceptFor } from "../curiosity";
+import { storyPath } from "../storyPath";
 import { findTopics, formatTime, pagePath, topicOf, Topic, type Edition } from "../editions";
 import { paper } from "../paper";
 import "../styles/front-page.css";
@@ -12,11 +13,13 @@ import Projects from "./Projects.astro";
 import StoryCard from "./StoryCard.astro";
 
 interface Props {
-  edition: Edition;
+  edition: Pick<Edition, "id" | "data">;
   archived?: boolean;
+  collected?: Date;
 }
 
-const { edition, archived = false } = Astro.props;
+const { edition, archived = false, collected } = Astro.props;
+const readerId = collected ? "live" : edition.id;
 const { alerts, stories, projects, built_at } = edition.data;
 const live = archived ? undefined : await getEntry("live", "live");
 const updates = live && live.data.built_at > built_at ? live.data.alerts : [];
@@ -64,11 +67,11 @@ function countForTopic(topic: Topic): number {
 
 <aside class="brief" aria-label="Edition briefing">
   <div>
-    <strong>{archived ? "From the archive" : "Morning briefing"}</strong>
+    <strong>{collected ? "Early briefing" : archived ? "From the archive" : "Morning briefing"}</strong>
     <span class="note">
       {stories.length} {stories.length === 1 ? "story" : "stories"} ·{" "}
-      {alerts.length > 0 ? <a href="#alerts">{alerts.length} {alerts.length === 1 ? "alert" : "alerts"}</a> : "0 alerts"} ·{" "}
-      {projects.length} {projects.length === 1 ? "project" : "projects"}
+      {alerts.length > 0 ? <a href="#alerts">{alerts.length} {alerts.length === 1 ? "alert" : "alerts"}</a> : "0 alerts"}
+      {!collected && <> · {projects.length} {projects.length === 1 ? "project" : "projects"}</>}
     </span>
     {archived && <a href={pagePath()}>Read the latest paper</a>}
     <span class="follow">
@@ -76,17 +79,17 @@ function countForTopic(topic: Topic): number {
       <a href={paper.repository}>View on GitHub</a>
     </span>
   </div>
-  {release && <div><strong>Releases</strong><a href={release.headline.url}>{release.headline.title}</a></div>}
+  {release && <div><strong>Releases</strong><a href={storyPath(readerId, release)}>{release.headline.title}</a></div>}
   {reading && (
     <div>
       <strong>Engineering read</strong>
-      <a href={reading.headline.url}>{reading.headline.title}</a>
+      <a href={storyPath(readerId, reading)}>{reading.headline.title}</a>
       <Curiosity title={reading.headline.title} />
     </div>
   )}
 </aside>
-<MyStack alerts={alerts} stories={stories} projects={projects} asOf={built_at} />
-<div class="row lead">{lead && <StoryCard story={lead} rank={1} edition={edition.id} />}</div>
+<MyStack alerts={alerts} stories={stories} projects={projects} asOf={collected ?? built_at} edition={readerId} />
+<div class="row lead">{lead && <StoryCard story={lead} rank={1} edition={readerId} />}</div>
 <Alerts alerts={alerts} updates={updates} archived={archived} />
 {
   rows.map((row) => (
@@ -103,7 +106,7 @@ function countForTopic(topic: Topic): number {
         {row.stories.map((story, i) => (
           <StoryCard
             story={story}
-            edition={edition.id}
+            edition={readerId}
             rank={row.first + i + 2}
             folded={row.name === "rest" && i >= INITIAL_REST_VISIBLE}
           />
@@ -150,7 +153,7 @@ function countForTopic(topic: Topic): number {
     <div class="source-links">
       <a href={pagePath("live/")}>
         <b>Live desk</b>
-        <span>{archived ? "See the latest updates" : `News since ${formatTime(built_at)}`}</span>
+        <span>{archived || collected ? "See the latest updates" : `News since ${formatTime(built_at)}`}</span>
       </a>
       <a href={pagePath("about/#sources")}>
         <b>All {paper.sources.length} sources</b>

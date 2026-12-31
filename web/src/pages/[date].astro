@@ -1,21 +1,29 @@
 ---
 import FrontPage from "../components/FrontPage.astro";
-import { findTopics, formatDate, newestFirst, type Edition } from "../editions";
+import { earlyCopy, findTopics, formatDate, formatTime, newestFirst, type Edition } from "../editions";
+import PressSwitch from "../components/PressSwitch.astro";
 import Layout from "../layouts/Layout.astro";
 
 interface Props {
-  edition: Edition;
+  edition: Pick<Edition, "id" | "data">;
   archived: boolean;
+  collected?: Date;
 }
 
 export async function getStaticPaths() {
   const editions = await newestFirst();
-  return editions.map((edition, index) => ({
+  const preview = await earlyCopy(editions[0]);
+  const paths = editions.map((edition, index) => ({
     params: { date: edition.id }, props: { edition, archived: index > 0 },
   }));
+  if (!preview) return paths;
+  return [...paths, {
+    params: { date: preview.id },
+    props: { edition: preview, archived: false, collected: preview.collected },
+  }];
 }
 
-const { edition, archived } = Astro.props;
+const { edition, archived, collected } = Astro.props;
 ---
 
 <Layout
@@ -24,5 +32,10 @@ const { edition, archived } = Astro.props;
   date={edition.data.date}
   topics={findTopics(edition.data)}
 >
-  <FrontPage edition={edition} archived={archived} />
+  {collected && (
+    <PressSwitch due={edition.data.built_at} mode="early">
+      Early edition · News through {formatTime(collected)}. The full paper will replace this copy.
+    </PressSwitch>
+  )}
+  <FrontPage edition={edition} archived={archived} collected={collected} />
 </Layout>

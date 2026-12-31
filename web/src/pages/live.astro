@@ -2,15 +2,18 @@
 import { getEntry } from "astro:content";
 import Alerts from "../components/Alerts.astro";
 import MyStack from "../components/MyStack.astro";
+import PressSwitch from "../components/PressSwitch.astro";
 import StoryCard from "../components/StoryCard.astro";
 import Time from "../components/Time.astro";
-import { findTopics, pagePath } from "../editions";
+import { findTopics, newestFirst, pagePath } from "../editions";
 import Layout from "../layouts/Layout.astro";
 import "../styles/front-page.css";
 
 const TOP_STORIES = 3;
 
 const live = await getEntry("live", "live");
+const [paper] = await newestFirst();
+const due = new Date(paper.data.built_at.getTime() + 86_400_000);
 const alerts = live?.data.alerts ?? [];
 const stories = live?.data.stories ?? [];
 const shared = stories.filter((story) => story.newsroom_count > 1).slice(0, TOP_STORIES);
@@ -21,6 +24,10 @@ const latest = stories
 ---
 
 <Layout title="Live tech news" page="live" topics={findTopics({ alerts, stories })}>
+  <PressSwitch mode="live" due={due}>
+    Waiting for the first Live update after press time. <a href={pagePath()}>Read the paper</a>
+  </PressSwitch>
+  <div id="live-content">
   <div class="intro">
     <h1>Live</h1>
     <p>
@@ -56,6 +63,7 @@ const latest = stories
       </div>
     )
   }
+  </div>
 </Layout>
 
 <script>

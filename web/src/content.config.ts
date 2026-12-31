@@ -40,15 +40,17 @@ const project = z.object({
   likes: z.number(),
 });
 
+const edition = z.object({
+  date: z.coerce.date(),
+  built_at: z.coerce.date(),
+  alerts: z.array(alert),
+  stories: z.array(story).min(1),
+  projects: z.array(project),
+});
+
 const editions = defineCollection({
   loader: glob({ base: "../editions", pattern: "*.json" }),
-  schema: z.object({
-    date: z.coerce.date(),
-    built_at: z.coerce.date(),
-    alerts: z.array(alert),
-    stories: z.array(story).min(1),
-    projects: z.array(project),
-  }),
+  schema: edition,
 });
 
 const live = defineCollection({
@@ -57,6 +59,7 @@ const live = defineCollection({
     built_at: z.coerce.date(),
     alerts: z.array(alert),
     stories: z.array(story),
+    preview: edition.nullish(),
   }),
 });
 

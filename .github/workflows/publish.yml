@@ -2,8 +2,8 @@ name: Publish
 
 on:
   schedule:
-    # Stagger Live refreshes. The 00:37 UTC run is the first after 06:00 in India.
-    - cron: "7,37 * * * *"
+    # Includes 04:07 and 05:07 IST early copies, then the 06:07 final edition.
+    - cron: "37 * * * *"
     # A second morning slot at 06:19 IST if GitHub skips the first one.
     - cron: "49 0 * * *"
   workflow_dispatch:
@@ -36,12 +36,30 @@ jobs:
             uv run --locked --no-dev pressroom
           fi
 
+      - uses: actions/cache@v5
+        with:
+          path: .briefs
+          key: briefs-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: briefs-v1-
+      - name: Prepare optional cited briefs
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: uv run --locked --no-dev python -m pressroom.briefs
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Build the website
         working-directory: web
         run: npm ci && npm run build
+
+      - name: Catch a press boundary crossed during the build
+        run: |
+          if ! uv run --locked --no-dev python .github/check_publication.py; then
+            uv run --locked --no-dev pressroom
+            npm --prefix web run build
+          fi
 
       - name: Verify the edition and Live before saving the paper
         run: |

@@ -14,6 +14,7 @@ from pressroom.edition import (
     build_live,
     find_printed,
     select_articles,
+    with_preview,
 )
 from pressroom.fetch import create_client, enrich_story_images, fetch_all
 from pressroom.models import Edition
@@ -69,7 +70,7 @@ async def _publish(config_path: Path, editions: Path, live_path: Path) -> None:
         live = live.model_copy(
             update={"stories": await enrich_story_images(client, live.stories, config.sources)}
         )
-        _write(live_path, live)
+        _write(live_path, with_preview(live, press_time + NEWS_WINDOW))
 
 
 def _write(path: Path, content: BaseModel) -> None:

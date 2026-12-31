@@ -51,7 +51,7 @@ Browse [Releases](https://dineshkrishna9999.github.io/meghasandesam/?topic=Relea
 *may-gha-sun-day-shum*.
 
 Funding, share prices, court cases and gadgets are left out. Every headline is the publisher's own
-and links to the original article.
+and opens a reading page with a link to the original article.
 
 ## Run locally
 
@@ -117,10 +117,42 @@ stars or likes. Each one is printed once. Popular does not mean safe.
 4. In the repo settings, open **Pages** and set the source to **GitHub Actions**.
 5. Open the **Actions** tab, turn on workflows, and run **Publish**.
 
-Live refreshes are scheduled at minutes 7 and 37 of each hour. The first run after the press
+Live refreshes are scheduled at minute 37 UTC each hour (minute 07 in India). The first run after the press
 hour prints the new edition. An extra run at 06:19 India time gives the morning paper a second
 chance if GitHub skips the 06:07 run. The workflow checks the front page, dated edition, RSS
 and Live before saving the paper. If the timer is late, run **Actions → Publish → Run workflow**.
+
+The 04:07 and 05:07 IST runs prepare an early copy from Live if stories are available.
+At 06:00, the browser switches to the dated page and shows the collection time.
+The next successful run replaces it with the full paper, including late stories and projects.
+Only final editions enter RSS and the archive. The switch needs JavaScript, a correct device
+clock and a successful early deployment. It is a display rule, not a private embargo.
+
+## Optional controls and reading briefs
+
+On a Mac with Homebrew Python and GitHub CLI in `/opt/homebrew/bin`, sign in with `gh auth login`.
+Run `python3 src/pressroom/publish_backup.py install` to create **Desktop/Meghasandesam**.
+The controls target `dineshkrishna9999/meghasandesam` on `main`. Installing does not start a timer.
+
+- **Publish Now** requests a GitHub build, even on battery. It refreshes Live and only prints
+  the morning edition if missing. It does not push local changes.
+- **Status** shows the local timer, recent checks and latest GitHub run.
+- **Start Hourly** replaces the local timer. Pick charger only or include battery. It checks
+  at minute 10 of each local hour, skipping active jobs and recent successes.
+- **Stop Mac Timer** removes the local schedule. GitHub's own schedule continues.
+
+The Mac must be logged in and online. Sleeping can delay a check until wake.
+No persistent worker or dummy commits are required.
+
+For optional briefs, set `GEMINI_API_KEY` in **Settings → Secrets and variables → Actions**
+on GitHub. Use a free-tier project without billing if you want to avoid charges. Do not put a
+key in a file or the website. With a key in the local environment, run
+`uv run python -m pressroom.briefs` after `uv run pressroom`, then rebuild the website.
+The generator submits public headline URLs to [Gemini URL Context](https://ai.google.dev/gemini-api/docs/url-context),
+not reader preferences or browsing history. Free-tier data may be used by Google to improve products.
+Only responses citing the requested URL are shown. A citation does not guarantee accuracy.
+The build tries up to 12 uncached articles per run and reuses `.briefs/` via GitHub Actions cache.
+Without a key, quota or readable source, the reader still shows available sources and learning notes.
 
 ## Development
 

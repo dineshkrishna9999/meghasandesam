@@ -1,0 +1,81 @@
+---
+import { pagePath } from "../editions";
+
+interface Props {
+  due: Date;
+  mode: "home" | "early" | "live";
+  ready?: string;
+}
+const { due, mode, ready } = Astro.props;
+---
+
+<p class="note" id="press-switch" data-due={due.getTime()} data-mode={mode}
+   data-ready={ready} data-root={pagePath()} hidden={mode !== "early"} role="status">
+  <slot />
+</p>
+
+<script>
+  const notice = document.getElementById("press-switch")!;
+  const { mode, root, ready } = notice.dataset;
+  const due = Number(notice.dataset.due);
+  const home = new URL(root!, location.origin);
+  let timer: number;
+
+  function navigate(path: string) {
+    const target = new URL(path, home);
+    target.search = location.search;
+    target.hash = location.hash;
+    location.replace(target);
+  }
+
+  async function check() {
+    clearTimeout(timer);
+    const remaining = due - Date.now();
+    if (remaining > 0) {
+      if (mode === "early") return navigate("./");
+      timer = window.setTimeout(check, remaining);
+      return;
+    }
+    notice.hidden = false;
+    if (mode === "live") document.querySelector<HTMLElement>("#live-content")!.hidden = true;
+    if (mode === "home" && ready) return navigate(`${ready}/`);
+    try {
+      // An open tab may predate both morning builds. Check only after press time.
+      const response = await fetch(new URL("press.json", home), {
+        cache: "no-store", signal: AbortSignal.timeout(8000),
+      });
+      if (response.ok) {
+        const status = await response.json();
+        if (status.final >= due) {
+          if (mode === "home") return navigate(`${status.date}/`);
+          if (!location.search.includes(`press=${status.final}`)) {
+            const target = new URL(location.href);
+            target.searchParams.set("press", String(status.final));
+            location.replace(target);
+            return;
+          }
+        }
+        if (mode === "home" && status.early === due) return navigate(`${status.date}/`);
+      }
+    } catch {
+      // Keep the available edition readable during a network interruption.
+    }
+    timer = window.setTimeout(check, 60_000);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) check();
+  });
+  check();
+</script>
+
+<style>
+  p {
+    padding: 0.75rem;
+    background: var(--tint);
+  }
+  p :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>

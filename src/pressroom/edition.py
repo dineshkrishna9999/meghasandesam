@@ -89,6 +89,27 @@ def build_live(articles: Sequence[Article], alerts: tuple[Alert, ...], now: date
     return Live(built_at=now, alerts=alerts, stories=tuple(map(_to_story, ranked)))
 
 
+def with_preview(live: Live, next_press: datetime) -> Live:
+    """Keep early copies in Live only. They must never satisfy the daily print check."""
+    if not next_press - timedelta(hours=2) <= live.built_at < next_press:
+        return live
+    stories = tuple(
+        story
+        for story in live.stories
+        if next_press - NEWS_WINDOW <= story.headline.published_at < live.built_at
+    )
+    if not stories:
+        return live
+    preview = Edition(
+        date=next_press.date(),
+        built_at=next_press,
+        alerts=live.alerts,
+        stories=stories[:_MAX_STORIES],
+        projects=(),
+    )
+    return live.model_copy(update={"preview": preview})
+
+
 def _pick(ranked: Iterable[RankedStory]) -> list[RankedStory]:
     picked: list[RankedStory] = []
     deferred: list[RankedStory] = []

@@ -66,9 +66,14 @@ function homepage(source: (typeof paper.sources)[number]): string {
       <li>
         A program reads {paper.sources.length} sources and Hacker News. The front page covers the 24
         hours before {pressTime}. Later news goes to the <a href={pagePath("live/")}>Live page</a>,
-        about every 30 minutes.
+        about once an hour.
       </li>
       <li>Engineering posts stay useful for longer, so the paper can print them for a week.</li>
+      <li>
+        During the two hours before press time, each refresh prepares an early edition from Live.
+        At press time browsers can show that copy until the full edition arrives.
+        Only the full edition enters the archive and RSS.
+      </li>
       <li>It puts articles about the same event together, by comparing their words.</li>
       <li>
         It ranks each story. More newsrooms, more Hacker News points, an official source and fresh news
@@ -81,10 +86,12 @@ function homepage(source: (typeof paper.sources)[number]): string {
       </li>
     </ol>
 
-    <h2>What it never does</h2>
+    <h2>Reading and privacy</h2>
     <p>
-      Headlines link to the original articles. Pictures come from feeds or article previews.
-      The paper does not use AI. It does not track you or ask
+      Headlines open a reading page here. Use “Read original” to visit the publisher.
+      When enabled, Gemini reads public article URLs to produce short, labeled briefs.
+      AI does not select or rank the news. Briefs can be wrong. Check the original before acting.
+      Pictures come from feeds or article previews. The paper does not track you or ask
       you to sign in. Pictures load from the publisher's server, so the publisher can see that visit.
     </p>
 

@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 import { paper } from "./paper";
 
 export type Edition = CollectionEntry<"editions">;
@@ -50,6 +50,13 @@ const clock = new Intl.DateTimeFormat("en-GB", {
 export async function newestFirst(): Promise<Edition[]> {
   const editions = await getCollection("editions");
   return editions.sort((a, b) => b.id.localeCompare(a.id));
+}
+
+export async function earlyCopy(latest: Edition) {
+  const live = await getEntry("live", "live");
+  const data = live?.data.preview;
+  if (!live || !data || data.built_at <= latest.data.built_at) return;
+  return { id: data.date.toISOString().slice(0, 10), data, collected: live.data.built_at };
 }
 
 export function formatDate(date: Date): string {
