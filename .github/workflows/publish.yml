@@ -1,9 +1,7 @@
 name: Publish
-run-name: "Publish | ${{ github.event.schedule || github.event_name }}"
 
 on:
   schedule:
-    - cron: "34 1 31 12 *"
     # Stagger Live refreshes. The 00:37 UTC run is the first after 06:00 in India.
     - cron: "7,37 * * * *"
     # A second morning slot at 06:19 IST if GitHub skips the first one.
