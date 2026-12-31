@@ -129,6 +129,24 @@ The next successful run replaces it with the full paper, including late stories 
 Only final editions enter RSS and the archive. The switch needs JavaScript, a correct device
 clock and a successful early deployment. It is a display rule, not a private embargo.
 
+## GitHub-only backup
+
+This paper does not require a computer to stay online. **Press watch** runs a batch of
+24 checks on GitHub. Each check waits on the `press-clock` environment for 59 minutes
+before getting a runner. It requests **Publish** only if there is no active run, no
+successful run started in the last 55 minutes and no recent failed attempt (15 minutes).
+Checks ignore runs started before 06:00 India time when a new edition is due.
+
+Pushes to `main`, a six-hour schedule and manual starts queue batches. Only one runs
+at a time. GitHub may replace an older pending batch. This is not an exact delivery
+guarantee: if no new batch starts, use **Actions → Press watch → Run workflow**.
+For an immediate refresh, use **Publish** instead. To turn the backup off, disable
+**Press watch** and cancel its active and pending runs. Leave **Publish** enabled.
+
+The backup targets this repository only. Its `press-clock` wait timer is configured
+in **Settings → Environments**, not in the checkout. It uses GitHub's built-in token
+with Actions write permission and does not check out code or need a personal token.
+
 ## Optional controls and reading briefs
 
 On a Mac with Homebrew Python and GitHub CLI in `/opt/homebrew/bin`, sign in with `gh auth login`.
@@ -142,7 +160,7 @@ The controls target `dineshkrishna9999/meghasandesam` on `main`. Installing does
   at minute 10 of each local hour, skipping active jobs and recent successes.
 - **Stop Mac Timer** removes the local schedule. GitHub's own schedule continues.
 
-The Mac must be logged in and online. Sleeping can delay a check until wake.
+Only the optional Mac controls require a logged-in, online Mac. Sleeping can delay a local check.
 No persistent worker or dummy commits are required.
 
 For optional briefs, set `GEMINI_API_KEY` in **Settings → Secrets and variables → Actions**

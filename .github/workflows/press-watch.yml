@@ -1,8 +1,12 @@
 name: Press watch
 
 on:
+  workflow_dispatch:
+  schedule:
+    # Queue the next batch well before this one ends, even if some slots are missed.
+    - cron: "23 */6 * * *"
   push:
-    branches: [fix/github-publish-watch]
+    branches: [main]
 
 permissions:
   actions: write
@@ -12,9 +16,100 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  first:
-    if: github.repository == 'dineshkrishna9999/meghasandesam'
+  # Each job waits on GitHub before acquiring a runner. Sequential dependencies
+  # start a fresh wait each time. Never dispatch this workflow from itself.
+  hour01:
+    if: github.repository == 'dineshkrishna9999/meghasandesam' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/press-check.yml
-  second:
-    needs: first
+  hour02:
+    needs: hour01
+    if: ${{ !cancelled() && needs.hour01.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour03:
+    needs: hour02
+    if: ${{ !cancelled() && needs.hour02.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour04:
+    needs: hour03
+    if: ${{ !cancelled() && needs.hour03.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour05:
+    needs: hour04
+    if: ${{ !cancelled() && needs.hour04.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour06:
+    needs: hour05
+    if: ${{ !cancelled() && needs.hour05.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour07:
+    needs: hour06
+    if: ${{ !cancelled() && needs.hour06.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour08:
+    needs: hour07
+    if: ${{ !cancelled() && needs.hour07.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour09:
+    needs: hour08
+    if: ${{ !cancelled() && needs.hour08.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour10:
+    needs: hour09
+    if: ${{ !cancelled() && needs.hour09.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour11:
+    needs: hour10
+    if: ${{ !cancelled() && needs.hour10.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour12:
+    needs: hour11
+    if: ${{ !cancelled() && needs.hour11.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour13:
+    needs: hour12
+    if: ${{ !cancelled() && needs.hour12.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour14:
+    needs: hour13
+    if: ${{ !cancelled() && needs.hour13.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour15:
+    needs: hour14
+    if: ${{ !cancelled() && needs.hour14.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour16:
+    needs: hour15
+    if: ${{ !cancelled() && needs.hour15.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour17:
+    needs: hour16
+    if: ${{ !cancelled() && needs.hour16.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour18:
+    needs: hour17
+    if: ${{ !cancelled() && needs.hour17.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour19:
+    needs: hour18
+    if: ${{ !cancelled() && needs.hour18.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour20:
+    needs: hour19
+    if: ${{ !cancelled() && needs.hour19.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour21:
+    needs: hour20
+    if: ${{ !cancelled() && needs.hour20.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour22:
+    needs: hour21
+    if: ${{ !cancelled() && needs.hour21.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour23:
+    needs: hour22
+    if: ${{ !cancelled() && needs.hour22.result != 'skipped' }}
+    uses: ./.github/workflows/press-check.yml
+  hour24:
+    needs: hour23
+    if: ${{ !cancelled() && needs.hour23.result != 'skipped' }}
     uses: ./.github/workflows/press-check.yml
