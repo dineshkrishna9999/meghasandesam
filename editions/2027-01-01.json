@@ -1,0 +1,385 @@
+{
+  "date": "2027-01-01",
+  "built_at": "2027-01-01T06:00:00+05:30",
+  "alerts": [],
+  "stories": [
+    {
+      "section": "AI",
+      "headline": {
+        "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T16:14:11Z"
+      },
+      "coverage": [
+        {
+          "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+          "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+          "publisher": "The Hacker News",
+          "origin": "newsroom",
+          "published_at": "2026-12-31T08:51:31Z"
+        },
+        {
+          "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+          "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+          "publisher": "SecurityWeek",
+          "origin": "newsroom",
+          "published_at": "2026-12-31T10:47:21Z"
+        }
+      ],
+      "image": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/12/01/anthropic.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+      },
+      "newsroom_count": 3,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+        "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T10:11:07Z"
+      },
+      "coverage": [
+        {
+          "title": "Zoho confirms data breach after hackers compromise employee accounts",
+          "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+          "publisher": "BleepingComputer",
+          "origin": "newsroom",
+          "published_at": "2026-12-31T14:45:30Z"
+        }
+      ],
+      "image": {
+        "url": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg",
+        "publisher": "SecurityWeek",
+        "article_url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/"
+      },
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+        "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T15:17:26Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKwIBLoVFPJQfW-Txeu4HEKZ0ieC2oBKZ0VlVUgDAtxZPtKfxiKN8KKqzTnp4snEHaKuxqkRpGvI7LupC99XHoTUagF8y0UaRpwwkqPccxIxEukWY4jWYjX9Gfde6gnIftp6kzVhmkqV8Vr3mqxj53sxUr_xtsVZWohBVyfva0gpbMfVzZgGUR9YelNEWZ/s1600/zero.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Niri 26.12 released",
+        "url": "https://lwn.net/Articles/1117144/",
+        "publisher": "LWN",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T14:17:58Z"
+      },
+      "coverage": [],
+      "image": null,
+      "newsroom_count": 1,
+      "discussion_url": "https://news.ycombinator.com/item?id=51133629",
+      "discussion_points": 175
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+        "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T20:56:54Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/12/31/virginia-flag.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+        "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+        "publisher": "SecurityWeek",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T10:30:44Z"
+      },
+      "coverage": [
+        {
+          "title": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+          "publisher": "The Hacker News",
+          "origin": "newsroom",
+          "published_at": "2026-12-31T08:48:35Z"
+        }
+      ],
+      "image": {
+        "url": "https://www.securityweek.com/wp-content/uploads/2022/08/VMWare.jpg",
+        "publisher": "SecurityWeek",
+        "article_url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/"
+      },
+      "newsroom_count": 2,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Linux 7.5 Introduces New Driver For RGB LEDs ON ASUS NVMe Enclosures",
+        "url": "https://www.phoronix.com/news/ASUS-Aura-RGB-LED-Linux-7.5",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T11:15:50Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=2026&image=asus_rgb_nvme",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/ASUS-Aura-RGB-LED-Linux-7.5"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+        "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T08:34:19Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4kBDc1L0uVWQcckRU5kBguwkkiYcZHGaSCRpElmkmdkR9wgzD6qlUCFQywVDQEdlSbVqZCtrNrU_56KmizjvaPNDdcYMEyj8mrPWDcGX8FFi3UglUdw-KV67l33U6pnZz3F_YaiQGCoFNyfw_ymU4lA0sAE6_SGGXOofoq64aVHcZlGMUKrs11rDhzcGJ/s1600/android-google.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+        "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T01:14:13Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1600/halo-tickets.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "DBTrail Uses DuckDB and Parquet for PostgreSQL Analytics",
+        "url": "https://www.infoq.com/news/2026/12/dbtrail-postgresql-analytics/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+        "publisher": "InfoQ",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T19:52:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://res.infoq.com/news/2026/12/dbtrail-postgresql-analytics/en/headerimage/generatedHeaderImage-1797537312992.jpg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/news/2026/12/dbtrail-postgresql-analytics/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Security Vulnerabilities, Vibe Coding & Arch Linux Malware Topping 2026 Open-Source News",
+        "url": "https://www.phoronix.com/news/Top-Linux-News-2026",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T14:35:38Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=2026&image=sashiko_performance",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/Top-Linux-News-2026"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+        "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+        "publisher": "BleepingComputer",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T08:15:23Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.bleepstatic.com/content/hl-images/2026/12/30/Document_triggers_terminal.jpg",
+        "publisher": "BleepingComputer",
+        "article_url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Kubernetes v1.38: Reporting Node Drain Progress",
+        "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+        "publisher": "Kubernetes",
+        "origin": "official",
+        "published_at": "2026-12-31T18:30:00Z"
+      },
+      "coverage": [],
+      "image": null,
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Rebuilding PayPal's Chargehound in One Week with a Coordinated Multi-Agent Workflow",
+        "url": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+        "publisher": "InfoQ",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T17:00:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://res.infoq.com/news/2026/12/paypal-multi-agent-workflow/en/headerimage/uber-open-search-semantic-1798733575140.jpeg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "The Hidden Infrastructure of the Internet",
+        "url": "https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the",
+        "publisher": "ByteByteGo",
+        "origin": "official",
+        "published_at": "2026-12-31T16:31:08Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://substackcdn.com/image/fetch/$s_!INgP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd2ac4eee-2bbf-4808-b16c-fd2dc2eab321_2650x3068.png",
+        "publisher": "ByteByteGo",
+        "article_url": "https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the"
+      },
+      "newsroom_count": 0,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Architecture",
+      "headline": {
+        "title": "Article: Building a Self-Service Performance Testing Platform",
+        "url": "https://www.infoq.com/articles/performance-testing-platform-self-service/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+        "publisher": "InfoQ",
+        "origin": "newsroom",
+        "published_at": "2026-12-31T09:00:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://res.infoq.com/articles/performance-testing-platform-self-service/en/headerimage/header-1798464428627.jpg",
+        "publisher": "InfoQ",
+        "article_url": "https://www.infoq.com/articles/performance-testing-platform-self-service/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    }
+  ],
+  "projects": [
+    {
+      "kind": "repository",
+      "name": "mino-minomushi/NatuPy",
+      "about": "Python: 自然な乳揺れを、科学する。Natural Breast Motion Physics in Python",
+      "url": "https://github.com/mino-minomushi/NatuPy",
+      "likes": 1392
+    },
+    {
+      "kind": "repository",
+      "name": "andrewtdiz/anime-pilot",
+      "about": "TypeScript: An anime character built from code in Clay Engine",
+      "url": "https://github.com/andrewtdiz/anime-pilot",
+      "likes": 1362
+    },
+    {
+      "kind": "repository",
+      "name": "colombo-77/Trapman",
+      "about": "JavaScript: Endless honeypot maze for AI attack agents",
+      "url": "https://github.com/colombo-77/Trapman",
+      "likes": 1347
+    },
+    {
+      "kind": "repository",
+      "name": "WindySha/WinDroid",
+      "about": "C++: Run unmodified Windows 10 Mobile (ARM64) natively on Android, inside an ordinary app. No root, no virtual machine.",
+      "url": "https://github.com/WindySha/WinDroid",
+      "likes": 1308
+    },
+    {
+      "kind": "repository",
+      "name": "EddizEge/nobody",
+      "about": "TypeScript: A man who does not exist, drawn live in your browser. Pull his cheek, splash him, make it snow, or drag him from 8 to 90. TypeScript, WebGPU and Web Audio: no image files, no 3D scans.",
+      "url": "https://github.com/EddizEge/nobody",
+      "likes": 1251
+    },
+    {
+      "kind": "repository",
+      "name": "farrashaykar/not-just-x",
+      "about": "JavaScript: Anti-slop and humanizer skill for every medium: English and Indonesian, with beta Mandarin, Japanese, Korean and French. Detects machine-made habits, keeps facts and voice. No frontier model required.",
+      "url": "https://github.com/farrashaykar/not-just-x",
+      "likes": 1171
+    },
+    {
+      "kind": "model",
+      "name": "inclusionAI/LLaDA3.0-Live",
+      "about": "Reads text aloud",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "likes": 206
+    }
+  ]
+}
