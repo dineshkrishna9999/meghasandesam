@@ -1,0 +1,288 @@
+{
+  "date": "2027-01-02",
+  "built_at": "2027-01-02T06:00:00+05:30",
+  "alerts": [],
+  "stories": [
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Meet Blood, an agent-first programming language coders actually enjoy",
+        "url": "https://www.theregister.com/devops/2027/01/01/meet-blood-an-agent-first-programming-language-coders-actually-enjoy/5318776",
+        "publisher": "The Register",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T16:30:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://image.theregister.com/?imageId=5318780&width=800",
+        "publisher": "The Register",
+        "article_url": "https://www.theregister.com/devops/2027/01/01/meet-blood-an-agent-first-programming-language-coders-actually-enjoy/5318776"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Meet the NSA's top secret hidden figures: the Queens of Code",
+        "url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/",
+        "publisher": "Ars Technica",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T16:21:15Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/codequeensTOP-1152x648.jpg",
+        "publisher": "Ars Technica",
+        "article_url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Linux 7.5 Continues Hardening The Network Code Against Malicious APs",
+        "url": "https://www.phoronix.com/news/Linux-7.5-More-Networking",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T14:58:27Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=153&image=dlink_108g_compare2",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/Linux-7.5-More-Networking"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Linux Mint and Deepin both turn 27 amid distro release flurry",
+        "url": "https://www.theregister.com/os-platforms/2027/01/01/linux-mint-and-deepin-both-turn-27-amid-distro-release-flurry/5318731",
+        "publisher": "The Register",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T03:55:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://image.theregister.com/?imageId=5318758&width=800",
+        "publisher": "The Register",
+        "article_url": "https://www.theregister.com/os-platforms/2027/01/01/linux-mint-and-deepin-both-turn-27-amid-distro-release-flurry/5318731"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "systemd's Security Model Documented With What Constitutes A Security Vulnerability",
+        "url": "https://www.phoronix.com/news/systemd-Security-Model",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T11:58:05Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=2027&image=systemd_security_model",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/systemd-Security-Model"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+        "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T11:30:00Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIw9b-L8QkocMTgsIrUYkcz1tBTZu4jhNIeT34U3Qipjdhm7tKFTAxzyM5D4dxLSdwojvQqAW4bnA1e5ShcyDwaAsjbpWKkiEyiJmG6nHuZdUhrRg_YiXcUkLFe6PuqCJlhBL4rD-aonmjQ0oLB-CkxyvcQw0PEyFZq2Lgyg-GNRSD2c5M-xzzcLMDwSo/s1600/breachlocks.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Releases",
+      "headline": {
+        "title": "Igalia Continues Improving AMDGPU HDR Linux Support",
+        "url": "https://www.phoronix.com/news/AMDGPU-HDR-Better-2027",
+        "publisher": "Phoronix",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T14:30:34Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://www.phoronix.net/image.php?id=2027&image=amd_hdr",
+        "publisher": "Phoronix",
+        "article_url": "https://www.phoronix.com/news/AMDGPU-HDR-Better-2027"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "AI",
+      "headline": {
+        "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+        "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T02:03:26Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPnbazKB4VuY65Vp3PzRDbZ_N-Cb41YjnQHlH71q8Ppv53zFqj6GV_R__oApE0bqlxXKVsCsK1eYpu5U9Y_EfMOvlbYzHZ2Gu4WWjZXlcNeGmXkb93VtdZQx_dMCsaZycT2pAsLoCWo2QdVD-4wDG4D4HqscmHisS4CXYQog7-4uSEkfnpOj-B6Y0SaLsR/s1600/tt-day.jpg",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "Malicious MCP Packages on PyPI and npm: Two Wallet Stealer Campaigns Within 48 Hours",
+        "url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns",
+        "publisher": "StepSecurity",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T09:44:49Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b37354779986650c353a3c0_6b3734c3814c871e2f8f6e05_mcp-wallet-stealers-cover.png",
+        "publisher": "StepSecurity",
+        "article_url": "https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+        "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
+        "publisher": "The Hacker News",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T11:20:28Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh1UeENH2qg1X8_9Hw18tTMEMdPh2O3aTgxf5s5v18h6d6kuMY2zvGw3JjhLOsld8DiUrfOUdExcDsrmjrHM8n3ZfcT2pDHtUDgFS7o4AZeV6gcT_XeVRh4_M6FIc0OCrWgmckUiL6QK0ZM8y5V9Ylni3PV9j3q6dL3P3agv0yvlf_M3FYT4ZyN8gFevs2R/s1600/1000136522.png",
+        "publisher": "The Hacker News",
+        "article_url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    },
+    {
+      "section": "Fix now",
+      "headline": {
+        "title": "ProjectDiscovery CI Compromise: Leaked Token, Backdoored GitHub Actions and Signed Probe Templates",
+        "url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+        "publisher": "StepSecurity",
+        "origin": "newsroom",
+        "published_at": "2027-01-01T09:23:14Z"
+      },
+      "coverage": [],
+      "image": {
+        "url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b375c8e80a853e86a02c578_6b375c828fe44c470e7e64e4_projectdiscovery-cover-v2.png",
+        "publisher": "StepSecurity",
+        "article_url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+      },
+      "newsroom_count": 1,
+      "discussion_url": null,
+      "discussion_points": 0
+    }
+  ],
+  "projects": [
+    {
+      "kind": "repository",
+      "name": "anomalyco/bleed",
+      "about": "A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for people and agents. Free, no account.",
+      "url": "https://github.com/anomalyco/bleed",
+      "likes": 2103
+    },
+    {
+      "kind": "repository",
+      "name": "anomalyco/switchblade",
+      "about": "C: A native keyboard launcher for macOS, Windows, and Linux, written in Blood.",
+      "url": "https://github.com/anomalyco/switchblade",
+      "likes": 1409
+    },
+    {
+      "kind": "repository",
+      "name": "34306/jinsb",
+      "about": "Assembly: a random injection tool for sb and apps",
+      "url": "https://github.com/34306/jinsb",
+      "likes": 1292
+    },
+    {
+      "kind": "repository",
+      "name": "AffPapa/Kaban",
+      "about": "Swift: Kaban: Browser & Workspace — a Mac browser on WebKit where every window is a separate profile with its own cookies, proxy and passwords. Documents, spreadsheets, notes and mail included.",
+      "url": "https://github.com/AffPapa/Kaban",
+      "likes": 1242
+    },
+    {
+      "kind": "repository",
+      "name": "xraymemory/shrooms.md",
+      "about": "LOG IN, TURN ON, FREAK OUT",
+      "url": "https://github.com/xraymemory/shrooms.md",
+      "likes": 1157
+    },
+    {
+      "kind": "repository",
+      "name": "yasirnoori/unslop-dashboard",
+      "about": "CSS: A Claude skill that turns a vibecoded dashboard into one that looks designed.",
+      "url": "https://github.com/yasirnoori/unslop-dashboard",
+      "likes": 1151
+    },
+    {
+      "kind": "model",
+      "name": "riverai-org/River-1-Base",
+      "about": "Writes text and code",
+      "url": "https://huggingface.co/riverai-org/River-1-Base",
+      "likes": 407
+    },
+    {
+      "kind": "model",
+      "name": "Agnes-AI/Agnes-3.1-Flash",
+      "about": "Reads pictures and text, and writes text",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "likes": 325
+    },
+    {
+      "kind": "model",
+      "name": "Agnes-AI/Agnes-3.1-Pro",
+      "about": "Reads pictures and text, and writes text",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "likes": 239
+    },
+    {
+      "kind": "model",
+      "name": "Ash-Eriga/Inkling-2-Mini-Thinkingless",
+      "about": "Reads pictures and text, and writes text",
+      "url": "https://huggingface.co/Ash-Eriga/Inkling-2-Mini-Thinkingless",
+      "likes": 200
+    }
+  ]
+}
